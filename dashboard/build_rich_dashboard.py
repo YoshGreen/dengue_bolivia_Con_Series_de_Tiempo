@@ -90,10 +90,27 @@ def build():
 
     # 5. Cargar datos de backtesting test comparativo
     test_comp_path = os.path.join(tab_dir, "predicciones_test_comparativa.csv")
-    test_comp = []
+    test_comp = {
+        'Nacional': {'fechas': [], 'real': [], 'lm': [], 'holt_winters': [], 'sarima': [], 'sarimax': []},
+        'Santa Cruz': {'fechas': [], 'real': [], 'lm': [], 'holt_winters': [], 'sarima': [], 'sarimax': []}
+    }
     if os.path.exists(test_comp_path):
         df_tc = pd.read_csv(test_comp_path)
-        test_comp = df_tc.to_dict(orient="records")
+        for s in ['Nacional', 'Santa Cruz']:
+            if 'Serie' in df_tc.columns:
+                sub = df_tc[df_tc['Serie'] == s]
+            else:
+                sub = df_tc
+            if not sub.empty:
+                piv = sub.pivot(index='Fecha', columns='Modelo', values='Casos').reset_index()
+                test_comp[s] = {
+                    'fechas': piv['Fecha'].tolist(),
+                    'real': [round(x, 1) for x in piv['Observado Real'].tolist()] if 'Observado Real' in piv else [],
+                    'lm': [round(x, 1) for x in piv['1. Regresión Lineal'].tolist()] if '1. Regresión Lineal' in piv else [],
+                    'holt_winters': [round(x, 1) for x in piv['2. Holt-Winters'].tolist()] if '2. Holt-Winters' in piv else [],
+                    'sarima': [round(x, 1) for x in piv['3. SARIMA (Box-Cox)'].tolist()] if '3. SARIMA (Box-Cox)' in piv else [],
+                    'sarimax': [round(x, 1) for x in piv['4. SARIMAX Climático'].tolist()] if '4. SARIMAX Climático' in piv else []
+                }
 
     # 6. Extraer y formatear datos de los Boletines 2025-2026
     semanas_2025 = boletines_25_26.get('series', {}).get('2025', {}).get('semanas', [])

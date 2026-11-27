@@ -172,9 +172,26 @@ df_comp_nat <- data.frame(
     pmax(as.numeric(fc4_sarimax_nat$mean), 0)
   ),
   Modelo = rep(c("Observado Real", "1. Regresión Lineal", "2. Holt-Winters", "3. SARIMA (Box-Cox)", "4. SARIMAX Climático"), each = n_test),
+  Serie = "Nacional",
   stringsAsFactors = FALSE
 )
-write.csv(df_comp_nat, file.path(tab_dir, "predicciones_test_comparativa.csv"), row.names = FALSE)
+
+df_comp_sc <- data.frame(
+  Fecha = rep(test_dates, 5),
+  Casos = c(
+    as.numeric(test_ts_sc),
+    pmax(as.numeric(fc1_lm_sc$mean), 0),
+    pmax(as.numeric(fc2_hw_sc), 0),
+    pmax(as.numeric(fc3_arima_sc$mean), 0),
+    pmax(as.numeric(fc4_sarimax_sc$mean), 0)
+  ),
+  Modelo = rep(c("Observado Real", "1. Regresión Lineal", "2. Holt-Winters", "3. SARIMA (Box-Cox)", "4. SARIMAX Climático"), each = n_test),
+  Serie = "Santa Cruz",
+  stringsAsFactors = FALSE
+)
+
+df_comp_all <- bind_rows(df_comp_nat, df_comp_sc)
+write.csv(df_comp_all, file.path(tab_dir, "predicciones_test_comparativa.csv"), row.names = FALSE)
 
 p_comp <- ggplot(df_comp_nat, aes(x = Fecha, y = Casos, color = Modelo, linetype = Modelo)) +
   geom_line(aes(linewidth = Modelo == "Observado Real")) +

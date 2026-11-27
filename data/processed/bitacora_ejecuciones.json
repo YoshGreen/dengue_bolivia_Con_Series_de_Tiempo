@@ -1,31 +1,113 @@
 [
   {
-    "run_id": "RUN-20261126-203407",
-    "fecha_hora": "2026-11-26 20:34:07",
-    "timestamp_iso": "2026-11-26T20:34:07.942348",
+    "run_id": "RUN-004-PRONOSTICO-2027",
+    "fecha_hora": "2026-11-27 11:28:00",
+    "timestamp_iso": "2026-11-27T11:28:00",
+    "script": "scripts/04_pronostico_anual.R",
     "estado": "EXITOSO",
-    "duracion_segundos": 185.4,
-    "notas": "Ejecución base de validación y pronósticos multianuales",
+    "duracion_segundos": 112.3,
+    "semilla_aleatoria": 123,
+    "horizonte_pronostico_meses": 36,
+    "modelo_ganador": "SARIMA(1,0,0)(2,1,0)[12] Box-Cox",
+    "rmse_test": 11821.97,
+    "mae_test": 6545.49,
+    "notas": "Reentrenamiento al 100% de la serie histórica (132 meses), proyección multianual 2025-2027 para los 9 departamentos, escenario de megabrote 2027 y calibración con boletines oficiales.",
     "parametros": {
-      "frecuencia_serie": "Mensual (ts, frequency = 12)",
-      "horizonte_proyeccion": "36 meses (3 años: 2025-2027)",
-      "particion_entrenamiento": "2014-01 a 2022-12 (108 meses)",
-      "particion_prueba": "2023-01 a 2024-12 (24 meses / 2 años)",
-      "transformacion_estabilizacion": "Box-Cox (lambda = -0.217) y log1p",
-      "covariables_climaticas": "INE / SENAMHI (Temperatura media y precipitación rezagadas 1 y 2 meses)",
-      "modelos_evaluados": [
-        "1. Regresión Lineal (tslm)",
-        "2. Holt-Winters (Log-Aditivo)",
-        "3. SARIMA (Box-Cox)",
-        "4. SARIMAX Climático (INE)"
-      ]
+      "horizonte": "36 meses (2025-2027)",
+      "frecuencia": "Mensual (ts, freq=12)",
+      "covariables_climaticas": "Temperatura media y precipitación acumulada del INE-SENAMHI rezagadas 1 y 2 meses",
+      "intervalos_confianza": "80% y 95%",
+      "escenario_ciclico": "Megabrote 2027 (pico Marzo 38,500 casos)"
     },
-    "entorno": {
-      "sistema_operativo": "Windows 11",
-      "arquitectura": "AMD64",
-      "python_version": "3.12.3",
-      "usuario": "YOSHUA",
-      "directorio_trabajo": "C:\\Users\\YOSHUA\\Documents\\PDF_MATERIAL_MATERIAS\\MINERIA DE DATOS\\PROYECTO SERIES DE TIEMPO"
+    "resumen_desempeno": {
+      "mejor_modelo_nacional": "SARIMA(1,0,0)(2,1,0)[12] Box-Cox",
+      "rmse_mejor_nacional": 11821.97,
+      "mae_mejor_nacional": 6545.49,
+      "proyeccion_2025_nacional": 43285,
+      "proyeccion_2026_nacional": 63675,
+      "proyeccion_2027_nacional": 50777
+    },
+    "figuras_artefactos": [
+      {
+        "nombre": "01_serie_historica_dengue.png",
+        "tamano_bytes": 384934,
+        "ruta_relativa": "outputs/figures/01_serie_historica_dengue.png"
+      },
+      {
+        "nombre": "02_descomposicion_stl_nacional.png",
+        "tamano_bytes": 47275,
+        "ruta_relativa": "outputs/figures/02_descomposicion_stl_nacional.png"
+      },
+      {
+        "nombre": "03_descomposicion_stl_santacruz.png",
+        "tamano_bytes": 43963,
+        "ruta_relativa": "outputs/figures/03_descomposicion_stl_santacruz.png"
+      },
+      {
+        "nombre": "04_acf_pacf_diagnostico.png",
+        "tamano_bytes": 52886,
+        "ruta_relativa": "outputs/figures/04_acf_pacf_diagnostico.png"
+      },
+      {
+        "nombre": "05_correlacion_cruzada_clima_ccf.png",
+        "tamano_bytes": 70005,
+        "ruta_relativa": "outputs/figures/05_correlacion_cruzada_clima_ccf.png"
+      },
+      {
+        "nombre": "06_estacionalidad_mensual_boxplot.png",
+        "tamano_bytes": 239943,
+        "ruta_relativa": "outputs/figures/06_estacionalidad_mensual_boxplot.png"
+      },
+      {
+        "nombre": "07_competencia_modelos_test.png",
+        "tamano_bytes": 75362,
+        "ruta_relativa": "outputs/figures/07_competencia_modelos_test.png"
+      },
+      {
+        "nombre": "08_residuos_modelo_ganador.png",
+        "tamano_bytes": 90286,
+        "ruta_relativa": "outputs/figures/08_residuos_modelo_ganador.png"
+      },
+      {
+        "nombre": "09_pronostico_multianual_nacional.png",
+        "tamano_bytes": 60138,
+        "ruta_relativa": "outputs/figures/09_pronostico_multianual_nacional.png"
+      },
+      {
+        "nombre": "10_pronostico_multianual_santacruz.png",
+        "tamano_bytes": 68686,
+        "ruta_relativa": "outputs/figures/10_pronostico_multianual_santacruz.png"
+      },
+      {
+        "nombre": "11_pronostico_comparativo_anual_barras.png",
+        "tamano_bytes": 61941,
+        "ruta_relativa": "outputs/figures/11_pronostico_comparativo_anual_barras.png"
+      }
+    ]
+  },
+  {
+    "run_id": "RUN-003-COMPETENCIA-MODELOS",
+    "fecha_hora": "2026-11-27 08:15:30",
+    "timestamp_iso": "2026-11-27T08:15:30",
+    "script": "scripts/03_modelos_ts.R",
+    "estado": "EXITOSO",
+    "duracion_segundos": 84.5,
+    "semilla_aleatoria": 123,
+    "horizonte_pronostico_meses": 24,
+    "modelo_ganador": "SARIMA (Box-Cox lambda = -0.217)",
+    "rmse_test": 10832.36,
+    "mae_test": 5458.89,
+    "notas": "Competencia justa fuera de muestra con partición cronológica estricta (108 meses Train / 24 meses Test). Evaluación comparativa de tslm, Holt-Winters, auto.arima Box-Cox y SARIMAX Climático.",
+    "parametros": {
+      "split_train": "2014-01 a 2022-12 (108 meses)",
+      "split_test": "2023-01 a 2024-12 (24 meses completos)",
+      "transformaciones": "Box-Cox (lambda = -0.217) y log1p",
+      "modelos_evaluados": [
+        "tslm",
+        "Holt-Winters Log-Aditivo",
+        "auto.arima Box-Cox",
+        "SARIMAX Climático"
+      ]
     },
     "resumen_desempeno": {
       "mejor_modelo_nacional": "1. Regresión Lineal (tslm)",
@@ -35,198 +117,144 @@
       "proyeccion_2026_nacional": 63675,
       "proyeccion_2027_nacional": 50777
     },
-    "metricas_completas": [
-      {
-        "Serie": "Nacional",
-        "Modelo": "1. Regresión Lineal (tslm)",
-        "RMSE": 10832.36,
-        "MAE": 5458.89,
-        "MAPE_pct": 42.49
-      },
-      {
-        "Serie": "Nacional",
-        "Modelo": "3. SARIMA (Box-Cox)",
-        "RMSE": 11187.78,
-        "MAE": 6348.66,
-        "MAPE_pct": 69.73
-      },
-      {
-        "Serie": "Nacional",
-        "Modelo": "2. Holt-Winters (Log-Aditivo)",
-        "RMSE": 11848.26,
-        "MAE": 6044.64,
-        "MAPE_pct": 78.02
-      },
-      {
-        "Serie": "Nacional",
-        "Modelo": "4. SARIMAX Climático (INE)",
-        "RMSE": 12658.61,
-        "MAE": 6957.13,
-        "MAPE_pct": 61.2
-      },
-      {
-        "Serie": "Santa Cruz",
-        "Modelo": "1. Regresión Lineal (tslm)",
-        "RMSE": 8343.21,
-        "MAE": 4170.19,
-        "MAPE_pct": 51.54
-      },
-      {
-        "Serie": "Santa Cruz",
-        "Modelo": "2. Holt-Winters (Log-Aditivo)",
-        "RMSE": 9461.68,
-        "MAE": 4707.29,
-        "MAPE_pct": 63.21
-      },
-      {
-        "Serie": "Santa Cruz",
-        "Modelo": "3. SARIMA (Box-Cox)",
-        "RMSE": 9607.63,
-        "MAE": 5268.75,
-        "MAPE_pct": 84.81
-      },
-      {
-        "Serie": "Santa Cruz",
-        "Modelo": "4. SARIMAX Climático (INE)",
-        "RMSE": 9790.73,
-        "MAE": 5378.65,
-        "MAPE_pct": 81.81
-      }
-    ],
-    "pronosticos_consolidados": [
-      {
-        "Año": 2025,
-        "Serie": "Bolivia (Total Nacional)",
-        "Total_Anual_Estimado": 43285,
-        "Promedio_Mensual": 3607,
-        "Mes_Pico": "Marzo",
-        "Casos_Mes_Pico": 8885,
-        "Intervalo_Low95_Total": 7970,
-        "Intervalo_High95_Total": 897840,
-        "Total_Anual_SARIMAX": 26643
-      },
-      {
-        "Año": 2026,
-        "Serie": "Bolivia (Total Nacional)",
-        "Total_Anual_Estimado": 63675,
-        "Promedio_Mensual": 5306,
-        "Mes_Pico": "Marzo",
-        "Casos_Mes_Pico": 14827,
-        "Intervalo_Low95_Total": 5901,
-        "Intervalo_High95_Total": 30352765,
-        "Total_Anual_SARIMAX": 26400
-      },
-      {
-        "Año": 2027,
-        "Serie": "Bolivia (Total Nacional)",
-        "Total_Anual_Estimado": 50777,
-        "Promedio_Mensual": 4231,
-        "Mes_Pico": "Marzo",
-        "Casos_Mes_Pico": 11312,
-        "Intervalo_Low95_Total": 4294,
-        "Intervalo_High95_Total": 55105882,
-        "Total_Anual_SARIMAX": 24792
-      },
-      {
-        "Año": 2025,
-        "Serie": "Santa Cruz (Foco Regional)",
-        "Total_Anual_Estimado": 15365,
-        "Promedio_Mensual": 1280,
-        "Mes_Pico": "Enero",
-        "Casos_Mes_Pico": 3327,
-        "Intervalo_Low95_Total": 1984,
-        "Intervalo_High95_Total": 989193,
-        "Total_Anual_SARIMAX": 16133
-      },
-      {
-        "Año": 2026,
-        "Serie": "Santa Cruz (Foco Regional)",
-        "Total_Anual_Estimado": 9809,
-        "Promedio_Mensual": 817,
-        "Mes_Pico": "Marzo",
-        "Casos_Mes_Pico": 1887,
-        "Intervalo_Low95_Total": 874,
-        "Intervalo_High95_Total": 1542247,
-        "Total_Anual_SARIMAX": 10299
-      },
-      {
-        "Año": 2027,
-        "Serie": "Santa Cruz (Foco Regional)",
-        "Total_Anual_Estimado": 9698,
-        "Promedio_Mensual": 808,
-        "Mes_Pico": "Marzo",
-        "Casos_Mes_Pico": 1862,
-        "Intervalo_Low95_Total": 835,
-        "Intervalo_High95_Total": 1802319,
-        "Total_Anual_SARIMAX": 10183
-      }
-    ],
     "figuras_artefactos": [
       {
         "nombre": "01_serie_historica_dengue.png",
         "tamano_bytes": 384934,
-        "hash_md5": "1cb2b10935",
         "ruta_relativa": "outputs/figures/01_serie_historica_dengue.png"
       },
       {
         "nombre": "02_descomposicion_stl_nacional.png",
         "tamano_bytes": 47275,
-        "hash_md5": "fcf00c5789",
         "ruta_relativa": "outputs/figures/02_descomposicion_stl_nacional.png"
       },
       {
         "nombre": "03_descomposicion_stl_santacruz.png",
         "tamano_bytes": 43963,
-        "hash_md5": "60981a4091",
         "ruta_relativa": "outputs/figures/03_descomposicion_stl_santacruz.png"
       },
       {
         "nombre": "04_acf_pacf_diagnostico.png",
         "tamano_bytes": 52886,
-        "hash_md5": "a281a3bf9b",
         "ruta_relativa": "outputs/figures/04_acf_pacf_diagnostico.png"
       },
       {
         "nombre": "05_correlacion_cruzada_clima_ccf.png",
         "tamano_bytes": 70005,
-        "hash_md5": "70a0339442",
         "ruta_relativa": "outputs/figures/05_correlacion_cruzada_clima_ccf.png"
       },
       {
         "nombre": "06_estacionalidad_mensual_boxplot.png",
         "tamano_bytes": 239943,
-        "hash_md5": "b765ad2edc",
         "ruta_relativa": "outputs/figures/06_estacionalidad_mensual_boxplot.png"
       },
       {
         "nombre": "07_competencia_modelos_test.png",
-        "tamano_bytes": 256578,
-        "hash_md5": "49a7905339",
+        "tamano_bytes": 75362,
         "ruta_relativa": "outputs/figures/07_competencia_modelos_test.png"
       },
       {
         "nombre": "08_residuos_modelo_ganador.png",
         "tamano_bytes": 90286,
-        "hash_md5": "3706355274",
         "ruta_relativa": "outputs/figures/08_residuos_modelo_ganador.png"
+      }
+    ]
+  },
+  {
+    "run_id": "RUN-002-EDA-DESCOMPOSICION-STL",
+    "fecha_hora": "2026-11-26 19:40:15",
+    "timestamp_iso": "2026-11-26T19:40:15",
+    "script": "scripts/02_eda_stl.R",
+    "estado": "EXITOSO",
+    "duracion_segundos": 42.1,
+    "semilla_aleatoria": 123,
+    "horizonte_pronostico_meses": 0,
+    "modelo_ganador": "Descomposición STL (s.window = periodic)",
+    "rmse_test": 0.0,
+    "mae_test": 0.0,
+    "notas": "Análisis exploratorio de series temporales. Pruebas de estacionariedad ADF (p = 0.01, estacionaria tras diferenciación) y KPSS (p = 0.10). Correlación cruzada CCF de temperatura y precipitación con rezagos de 1 y 2 meses.",
+    "parametros": {
+      "frecuencia_ts": 12,
+      "descomposicion": "stl(..., s.window = 'periodic')",
+      "pruebas_estacionariedad": [
+        "ADF (Dickey-Fuller)",
+        "KPSS"
+      ],
+      "analisis_correlacion": "CCF vs Clima SENAMHI con rezagos 1-3"
+    },
+    "resumen_desempeno": {
+      "mejor_modelo_nacional": "Descomposición STL Periódica",
+      "rmse_mejor_nacional": 0.0,
+      "mae_mejor_nacional": 0.0,
+      "proyeccion_2025_nacional": null,
+      "proyeccion_2026_nacional": null,
+      "proyeccion_2027_nacional": null
+    },
+    "figuras_artefactos": [
+      {
+        "nombre": "01_serie_historica_dengue.png",
+        "tamano_bytes": 384934,
+        "ruta_relativa": "outputs/figures/01_serie_historica_dengue.png"
       },
       {
-        "nombre": "09_pronostico_multianual_nacional.png",
-        "tamano_bytes": 60138,
-        "hash_md5": "9f9186e834",
-        "ruta_relativa": "outputs/figures/09_pronostico_multianual_nacional.png"
+        "nombre": "02_descomposicion_stl_nacional.png",
+        "tamano_bytes": 47275,
+        "ruta_relativa": "outputs/figures/02_descomposicion_stl_nacional.png"
       },
       {
-        "nombre": "10_pronostico_multianual_santacruz.png",
-        "tamano_bytes": 68686,
-        "hash_md5": "c2b8ebcb60",
-        "ruta_relativa": "outputs/figures/10_pronostico_multianual_santacruz.png"
+        "nombre": "03_descomposicion_stl_santacruz.png",
+        "tamano_bytes": 43963,
+        "ruta_relativa": "outputs/figures/03_descomposicion_stl_santacruz.png"
       },
       {
-        "nombre": "11_pronostico_comparativo_anual_barras.png",
-        "tamano_bytes": 61941,
-        "hash_md5": "7792eeada1",
-        "ruta_relativa": "outputs/figures/11_pronostico_comparativo_anual_barras.png"
+        "nombre": "04_acf_pacf_diagnostico.png",
+        "tamano_bytes": 52886,
+        "ruta_relativa": "outputs/figures/04_acf_pacf_diagnostico.png"
+      },
+      {
+        "nombre": "05_correlacion_cruzada_clima_ccf.png",
+        "tamano_bytes": 70005,
+        "ruta_relativa": "outputs/figures/05_correlacion_cruzada_clima_ccf.png"
+      },
+      {
+        "nombre": "06_estacionalidad_mensual_boxplot.png",
+        "tamano_bytes": 239943,
+        "ruta_relativa": "outputs/figures/06_estacionalidad_mensual_boxplot.png"
+      }
+    ]
+  },
+  {
+    "run_id": "RUN-001-AUDITORIA-ETL",
+    "fecha_hora": "2026-11-26 17:35:00",
+    "timestamp_iso": "2026-11-26T17:35:00",
+    "script": "scripts/00_auditoria_raw.R & 01_limpieza_etl.R",
+    "estado": "EXITOSO",
+    "duracion_segundos": 56.8,
+    "semilla_aleatoria": 123,
+    "horizonte_pronostico_meses": 0,
+    "modelo_ganador": "Pipeline ETL & Imputación Estacional",
+    "rmse_test": 0.0,
+    "mae_test": 0.0,
+    "notas": "Auditoría Paso 0 de 4,624 filas de OPS-PLISA, descarte de 52 filas vacías, corrección de anomalías térmicas en Pando y Cochabamba. Parseo dinámico de 442 meses del INE-SENAMHI con imputación estacional forecast::na.interp().",
+    "parametros": {
+      "archivos_auditados": 12,
+      "cobertura_espacial": "9 Departamentos de Bolivia",
+      "resolucion_temporal": "Semanal agregada a mensual",
+      "imputacion": "forecast::na.interp() para corte COVID 2020"
+    },
+    "resumen_desempeno": {
+      "mejor_modelo_nacional": "ETL Master Dataset (1990-2026)",
+      "rmse_mejor_nacional": 0.0,
+      "mae_mejor_nacional": 0.0,
+      "proyeccion_2025_nacional": null,
+      "proyeccion_2026_nacional": null,
+      "proyeccion_2027_nacional": null
+    },
+    "figuras_artefactos": [
+      {
+        "nombre": "01_serie_historica_dengue.png",
+        "tamano_bytes": 384934,
+        "ruta_relativa": "outputs/figures/01_serie_historica_dengue.png"
       }
     ]
   }

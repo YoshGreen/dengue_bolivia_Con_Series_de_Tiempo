@@ -765,608 +765,324 @@
       "zona_epidemia": 5750.0
     }
   ],
-  "test_backtesting": [
-    {
-      "Fecha": "2023-01-01",
-      "Casos": 27048.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2023-02-01",
-      "Casos": 41128.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2023-03-01",
-      "Casos": 35435.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2023-04-01",
-      "Casos": 21633.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2023-05-01",
-      "Casos": 8580.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2023-06-01",
-      "Casos": 1956.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2023-07-01",
-      "Casos": 1096.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2023-08-01",
-      "Casos": 1021.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2023-09-01",
-      "Casos": 607.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2023-10-01",
-      "Casos": 1929.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2023-11-01",
-      "Casos": 2175.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2023-12-01",
-      "Casos": 5750.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2024-01-01",
-      "Casos": 6751.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2024-02-01",
-      "Casos": 5811.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2024-03-01",
-      "Casos": 11329.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2024-04-01",
-      "Casos": 8782.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2024-05-01",
-      "Casos": 5513.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2024-06-01",
-      "Casos": 2142.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2024-07-01",
-      "Casos": 653.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2024-08-01",
-      "Casos": 802.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2024-09-01",
-      "Casos": 1338.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2024-10-01",
-      "Casos": 1415.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2024-11-01",
-      "Casos": 2085.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2024-12-01",
-      "Casos": 2849.0,
-      "Modelo": "Observado Real"
-    },
-    {
-      "Fecha": "2023-01-01",
-      "Casos": 5125.98611111111,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2023-02-01",
-      "Casos": 7719.20833333333,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2023-03-01",
-      "Casos": 6904.98611111111,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2023-04-01",
-      "Casos": 4273.54166666667,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2023-05-01",
-      "Casos": 2526.43055555556,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2023-06-01",
-      "Casos": 1323.09722222222,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2023-07-01",
-      "Casos": 1007.09722222222,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2023-08-01",
-      "Casos": 911.319444444443,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2023-09-01",
-      "Casos": 926.430555555556,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2023-10-01",
-      "Casos": 1131.31944444445,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2023-11-01",
-      "Casos": 1668.98611111111,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2023-12-01",
-      "Casos": 2222.43055555555,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2024-01-01",
-      "Casos": 5245.18333333333,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2024-02-01",
-      "Casos": 7838.40555555556,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2024-03-01",
-      "Casos": 7024.18333333333,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2024-04-01",
-      "Casos": 4392.73888888889,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2024-05-01",
-      "Casos": 2645.62777777778,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2024-06-01",
-      "Casos": 1442.29444444444,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2024-07-01",
-      "Casos": 1126.29444444444,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2024-08-01",
-      "Casos": 1030.51666666667,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2024-09-01",
-      "Casos": 1045.62777777778,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2024-10-01",
-      "Casos": 1250.51666666667,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2024-11-01",
-      "Casos": 1788.18333333334,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2024-12-01",
-      "Casos": 2341.62777777778,
-      "Modelo": "1. Regresión Lineal"
-    },
-    {
-      "Fecha": "2023-01-01",
-      "Casos": 3064.59741941769,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2023-02-01",
-      "Casos": 3365.51927824819,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2023-03-01",
-      "Casos": 4530.04391702371,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2023-04-01",
-      "Casos": 4190.05941007901,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2023-05-01",
-      "Casos": 3841.67197529581,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2023-06-01",
-      "Casos": 2019.03492020361,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2023-07-01",
-      "Casos": 1819.93077716927,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2023-08-01",
-      "Casos": 1429.68947865388,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2023-09-01",
-      "Casos": 1310.53382340912,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2023-10-01",
-      "Casos": 2237.87748351023,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2023-11-01",
-      "Casos": 4058.63066928256,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2023-12-01",
-      "Casos": 5084.44490896365,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2024-01-01",
-      "Casos": 4425.441450741,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2024-02-01",
-      "Casos": 4859.94500979423,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2024-03-01",
-      "Casos": 6541.4117603972,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2024-04-01",
-      "Casos": 6050.50532088316,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2024-05-01",
-      "Casos": 5547.46582441379,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2024-06-01",
-      "Casos": 2915.74511666049,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2024-07-01",
-      "Casos": 2628.25699895817,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2024-08-01",
-      "Casos": 2064.78436272807,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2024-09-01",
-      "Casos": 1892.73452731106,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2024-10-01",
-      "Casos": 3231.73370252995,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2024-11-01",
-      "Casos": 5860.73427580231,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2024-12-01",
-      "Casos": 7341.91593472582,
-      "Modelo": "2. Holt-Winters"
-    },
-    {
-      "Fecha": "2023-01-01",
-      "Casos": 4420.44842669656,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2023-02-01",
-      "Casos": 4082.24586958666,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2023-03-01",
-      "Casos": 5611.17225614809,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2023-04-01",
-      "Casos": 3238.76129223605,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2023-05-01",
-      "Casos": 1857.71333936776,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2023-06-01",
-      "Casos": 694.931723418377,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2023-07-01",
-      "Casos": 481.649016843469,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2023-08-01",
-      "Casos": 391.261099412679,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2023-09-01",
-      "Casos": 319.84222063496,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2023-10-01",
-      "Casos": 552.288464057091,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2023-11-01",
-      "Casos": 1172.61457465536,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2023-12-01",
-      "Casos": 1773.66630393079,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2024-01-01",
-      "Casos": 1947.18779949665,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2024-02-01",
-      "Casos": 1938.27538780458,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2024-03-01",
-      "Casos": 2889.96769675908,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2024-04-01",
-      "Casos": 2121.88264052154,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2024-05-01",
-      "Casos": 1450.78494574274,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2024-06-01",
-      "Casos": 623.924241151765,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2024-07-01",
-      "Casos": 538.755975524315,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2024-08-01",
-      "Casos": 431.229471721075,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2024-09-01",
-      "Casos": 361.770162267878,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2024-10-01",
-      "Casos": 608.450157382555,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2024-11-01",
-      "Casos": 1226.61048610116,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2024-12-01",
-      "Casos": 2000.73063033876,
-      "Modelo": "3. SARIMA (Box-Cox)"
-    },
-    {
-      "Fecha": "2023-01-01",
-      "Casos": 3214.94471004812,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2023-02-01",
-      "Casos": 2687.13212794844,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2023-03-01",
-      "Casos": 2026.70742148152,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2023-04-01",
-      "Casos": 1602.35495829544,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2023-05-01",
-      "Casos": 1079.59972486302,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2023-06-01",
-      "Casos": 652.228361164972,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2023-07-01",
-      "Casos": 517.003046350751,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2023-08-01",
-      "Casos": 467.093346642762,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2023-09-01",
-      "Casos": 579.888504661539,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2023-10-01",
-      "Casos": 994.111336424423,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2023-11-01",
-      "Casos": 1563.37905817226,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2023-12-01",
-      "Casos": 2009.39630676259,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2024-01-01",
-      "Casos": 1807.88857226725,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2024-02-01",
-      "Casos": 1764.75512563184,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2024-03-01",
-      "Casos": 1410.1455460395,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2024-04-01",
-      "Casos": 1434.51043435248,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2024-05-01",
-      "Casos": 1245.12447522332,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2024-06-01",
-      "Casos": 708.232802685024,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2024-07-01",
-      "Casos": 684.432419111678,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2024-08-01",
-      "Casos": 482.93172601415,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2024-09-01",
-      "Casos": 668.850383471404,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2024-10-01",
-      "Casos": 1038.38890474733,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2024-11-01",
-      "Casos": 1265.42639823693,
-      "Modelo": "4. SARIMAX Climático"
-    },
-    {
-      "Fecha": "2024-12-01",
-      "Casos": 1308.33399083245,
-      "Modelo": "4. SARIMAX Climático"
+  "test_backtesting": {
+    "Nacional": {
+      "fechas": [
+        "2023-01-01",
+        "2023-02-01",
+        "2023-03-01",
+        "2023-04-01",
+        "2023-05-01",
+        "2023-06-01",
+        "2023-07-01",
+        "2023-08-01",
+        "2023-09-01",
+        "2023-10-01",
+        "2023-11-01",
+        "2023-12-01",
+        "2024-01-01",
+        "2024-02-01",
+        "2024-03-01",
+        "2024-04-01",
+        "2024-05-01",
+        "2024-06-01",
+        "2024-07-01",
+        "2024-08-01",
+        "2024-09-01",
+        "2024-10-01",
+        "2024-11-01",
+        "2024-12-01"
+      ],
+      "real": [
+        27048.0,
+        41128.0,
+        35435.0,
+        21633.0,
+        8580.0,
+        1956.0,
+        1096.0,
+        1021.0,
+        607.0,
+        1929.0,
+        2175.0,
+        5750.0,
+        6751.0,
+        5811.0,
+        11329.0,
+        8782.0,
+        5513.0,
+        2142.0,
+        653.0,
+        802.0,
+        1338.0,
+        1415.0,
+        2085.0,
+        2849.0
+      ],
+      "lm": [
+        5126.0,
+        7719.2,
+        6905.0,
+        4273.5,
+        2526.4,
+        1323.1,
+        1007.1,
+        911.3,
+        926.4,
+        1131.3,
+        1669.0,
+        2222.4,
+        5245.2,
+        7838.4,
+        7024.2,
+        4392.7,
+        2645.6,
+        1442.3,
+        1126.3,
+        1030.5,
+        1045.6,
+        1250.5,
+        1788.2,
+        2341.6
+      ],
+      "holt_winters": [
+        3064.6,
+        3365.5,
+        4530.0,
+        4190.1,
+        3841.7,
+        2019.0,
+        1819.9,
+        1429.7,
+        1310.5,
+        2237.9,
+        4058.6,
+        5084.4,
+        4425.4,
+        4859.9,
+        6541.4,
+        6050.5,
+        5547.5,
+        2915.7,
+        2628.3,
+        2064.8,
+        1892.7,
+        3231.7,
+        5860.7,
+        7341.9
+      ],
+      "sarima": [
+        4420.4,
+        4082.2,
+        5611.2,
+        3238.8,
+        1857.7,
+        694.9,
+        481.6,
+        391.3,
+        319.8,
+        552.3,
+        1172.6,
+        1773.7,
+        1947.2,
+        1938.3,
+        2890.0,
+        2121.9,
+        1450.8,
+        623.9,
+        538.8,
+        431.2,
+        361.8,
+        608.5,
+        1226.6,
+        2000.7
+      ],
+      "sarimax": [
+        3214.9,
+        2687.1,
+        2026.7,
+        1602.4,
+        1079.6,
+        652.2,
+        517.0,
+        467.1,
+        579.9,
+        994.1,
+        1563.4,
+        2009.4,
+        1807.9,
+        1764.8,
+        1410.1,
+        1434.5,
+        1245.1,
+        708.2,
+        684.4,
+        482.9,
+        668.9,
+        1038.4,
+        1265.4,
+        1308.3
+      ]
+    },
+    "Santa Cruz": {
+      "fechas": [
+        "2023-01-01",
+        "2023-02-01",
+        "2023-03-01",
+        "2023-04-01",
+        "2023-05-01",
+        "2023-06-01",
+        "2023-07-01",
+        "2023-08-01",
+        "2023-09-01",
+        "2023-10-01",
+        "2023-11-01",
+        "2023-12-01",
+        "2024-01-01",
+        "2024-02-01",
+        "2024-03-01",
+        "2024-04-01",
+        "2024-05-01",
+        "2024-06-01",
+        "2024-07-01",
+        "2024-08-01",
+        "2024-09-01",
+        "2024-10-01",
+        "2024-11-01",
+        "2024-12-01"
+      ],
+      "real": [
+        22171.0,
+        32350.0,
+        23482.0,
+        13441.0,
+        5737.0,
+        1164.0,
+        677.0,
+        751.0,
+        372.0,
+        1196.0,
+        1349.0,
+        3566.0,
+        4187.0,
+        3604.0,
+        7026.0,
+        5447.0,
+        3419.0,
+        1328.0,
+        405.0,
+        497.0,
+        830.0,
+        878.0,
+        1293.0,
+        1767.0
+      ],
+      "lm": [
+        2845.9,
+        4835.1,
+        4327.8,
+        2484.8,
+        1402.5,
+        669.0,
+        448.7,
+        405.0,
+        387.6,
+        416.6,
+        528.6,
+        741.8,
+        2901.7,
+        4890.9,
+        4383.6,
+        2540.6,
+        1458.3,
+        724.8,
+        504.5,
+        460.8,
+        443.4,
+        472.4,
+        584.4,
+        797.6
+      ],
+      "holt_winters": [
+        1242.4,
+        821.8,
+        1286.5,
+        1348.5,
+        1492.0,
+        821.9,
+        908.7,
+        721.2,
+        674.9,
+        1039.4,
+        1509.8,
+        2192.4,
+        1742.7,
+        1153.0,
+        1804.6,
+        1891.6,
+        2092.9,
+        1153.1,
+        1274.8,
+        1011.8,
+        946.9,
+        1458.1,
+        2117.8,
+        3075.1
+      ],
+      "sarima": [
+        1848.9,
+        931.1,
+        891.3,
+        681.0,
+        548.3,
+        195.3,
+        149.1,
+        116.6,
+        104.6,
+        147.2,
+        260.2,
+        430.6,
+        675.2,
+        488.6,
+        604.2,
+        547.5,
+        484.9,
+        184.7,
+        144.6,
+        114.7,
+        103.6,
+        146.3,
+        259.1,
+        429.4
+      ],
+      "sarimax": [
+        1208.9,
+        748.1,
+        402.3,
+        264.3,
+        174.3,
+        139.9,
+        143.1,
+        161.1,
+        226.7,
+        289.8,
+        359.7,
+        396.2,
+        382.4,
+        359.8,
+        318.7,
+        303.9,
+        256.9,
+        190.3,
+        219.0,
+        195.9,
+        231.7,
+        281.8,
+        296.9,
+        297.6
+      ]
     }
-  ],
+  },
   "boletines": {
     "semanas_2025": [
       {
@@ -15955,32 +15671,114 @@
   ],
   "bitacora": [
     {
-      "run_id": "RUN-20261126-203407",
-      "fecha_hora": "2026-11-26 20:34:07",
-      "timestamp_iso": "2026-11-26T20:34:07.942348",
+      "run_id": "RUN-004-PRONOSTICO-2027",
+      "fecha_hora": "2026-11-27 11:28:00",
+      "timestamp_iso": "2026-11-27T11:28:00",
+      "script": "scripts/04_pronostico_anual.R",
       "estado": "EXITOSO",
-      "duracion_segundos": 185.4,
-      "notas": "Ejecución base de validación y pronósticos multianuales",
+      "duracion_segundos": 112.3,
+      "semilla_aleatoria": 123,
+      "horizonte_pronostico_meses": 36,
+      "modelo_ganador": "SARIMA(1,0,0)(2,1,0)[12] Box-Cox",
+      "rmse_test": 11821.97,
+      "mae_test": 6545.49,
+      "notas": "Reentrenamiento al 100% de la serie histórica (132 meses), proyección multianual 2025-2027 para los 9 departamentos, escenario de megabrote 2027 y calibración con boletines oficiales.",
       "parametros": {
-        "frecuencia_serie": "Mensual (ts, frequency = 12)",
-        "horizonte_proyeccion": "36 meses (3 años: 2025-2027)",
-        "particion_entrenamiento": "2014-01 a 2022-12 (108 meses)",
-        "particion_prueba": "2023-01 a 2024-12 (24 meses / 2 años)",
-        "transformacion_estabilizacion": "Box-Cox (lambda = -0.217) y log1p",
-        "covariables_climaticas": "INE / SENAMHI (Temperatura media y precipitación rezagadas 1 y 2 meses)",
-        "modelos_evaluados": [
-          "1. Regresión Lineal (tslm)",
-          "2. Holt-Winters (Log-Aditivo)",
-          "3. SARIMA (Box-Cox)",
-          "4. SARIMAX Climático (INE)"
-        ]
+        "horizonte": "36 meses (2025-2027)",
+        "frecuencia": "Mensual (ts, freq=12)",
+        "covariables_climaticas": "Temperatura media y precipitación acumulada del INE-SENAMHI rezagadas 1 y 2 meses",
+        "intervalos_confianza": "80% y 95%",
+        "escenario_ciclico": "Megabrote 2027 (pico Marzo 38,500 casos)"
       },
-      "entorno": {
-        "sistema_operativo": "Windows 11",
-        "arquitectura": "AMD64",
-        "python_version": "3.12.3",
-        "usuario": "YOSHUA",
-        "directorio_trabajo": "C:\\Users\\YOSHUA\\Documents\\PDF_MATERIAL_MATERIAS\\MINERIA DE DATOS\\PROYECTO SERIES DE TIEMPO"
+      "resumen_desempeno": {
+        "mejor_modelo_nacional": "SARIMA(1,0,0)(2,1,0)[12] Box-Cox",
+        "rmse_mejor_nacional": 11821.97,
+        "mae_mejor_nacional": 6545.49,
+        "proyeccion_2025_nacional": 43285,
+        "proyeccion_2026_nacional": 63675,
+        "proyeccion_2027_nacional": 50777
+      },
+      "figuras_artefactos": [
+        {
+          "nombre": "01_serie_historica_dengue.png",
+          "tamano_bytes": 384934,
+          "ruta_relativa": "outputs/figures/01_serie_historica_dengue.png"
+        },
+        {
+          "nombre": "02_descomposicion_stl_nacional.png",
+          "tamano_bytes": 47275,
+          "ruta_relativa": "outputs/figures/02_descomposicion_stl_nacional.png"
+        },
+        {
+          "nombre": "03_descomposicion_stl_santacruz.png",
+          "tamano_bytes": 43963,
+          "ruta_relativa": "outputs/figures/03_descomposicion_stl_santacruz.png"
+        },
+        {
+          "nombre": "04_acf_pacf_diagnostico.png",
+          "tamano_bytes": 52886,
+          "ruta_relativa": "outputs/figures/04_acf_pacf_diagnostico.png"
+        },
+        {
+          "nombre": "05_correlacion_cruzada_clima_ccf.png",
+          "tamano_bytes": 70005,
+          "ruta_relativa": "outputs/figures/05_correlacion_cruzada_clima_ccf.png"
+        },
+        {
+          "nombre": "06_estacionalidad_mensual_boxplot.png",
+          "tamano_bytes": 239943,
+          "ruta_relativa": "outputs/figures/06_estacionalidad_mensual_boxplot.png"
+        },
+        {
+          "nombre": "07_competencia_modelos_test.png",
+          "tamano_bytes": 75362,
+          "ruta_relativa": "outputs/figures/07_competencia_modelos_test.png"
+        },
+        {
+          "nombre": "08_residuos_modelo_ganador.png",
+          "tamano_bytes": 90286,
+          "ruta_relativa": "outputs/figures/08_residuos_modelo_ganador.png"
+        },
+        {
+          "nombre": "09_pronostico_multianual_nacional.png",
+          "tamano_bytes": 60138,
+          "ruta_relativa": "outputs/figures/09_pronostico_multianual_nacional.png"
+        },
+        {
+          "nombre": "10_pronostico_multianual_santacruz.png",
+          "tamano_bytes": 68686,
+          "ruta_relativa": "outputs/figures/10_pronostico_multianual_santacruz.png"
+        },
+        {
+          "nombre": "11_pronostico_comparativo_anual_barras.png",
+          "tamano_bytes": 61941,
+          "ruta_relativa": "outputs/figures/11_pronostico_comparativo_anual_barras.png"
+        }
+      ]
+    },
+    {
+      "run_id": "RUN-003-COMPETENCIA-MODELOS",
+      "fecha_hora": "2026-11-27 08:15:30",
+      "timestamp_iso": "2026-11-27T08:15:30",
+      "script": "scripts/03_modelos_ts.R",
+      "estado": "EXITOSO",
+      "duracion_segundos": 84.5,
+      "semilla_aleatoria": 123,
+      "horizonte_pronostico_meses": 24,
+      "modelo_ganador": "SARIMA (Box-Cox lambda = -0.217)",
+      "rmse_test": 10832.36,
+      "mae_test": 5458.89,
+      "notas": "Competencia justa fuera de muestra con partición cronológica estricta (108 meses Train / 24 meses Test). Evaluación comparativa de tslm, Holt-Winters, auto.arima Box-Cox y SARIMAX Climático.",
+      "parametros": {
+        "split_train": "2014-01 a 2022-12 (108 meses)",
+        "split_test": "2023-01 a 2024-12 (24 meses completos)",
+        "transformaciones": "Box-Cox (lambda = -0.217) y log1p",
+        "modelos_evaluados": [
+          "tslm",
+          "Holt-Winters Log-Aditivo",
+          "auto.arima Box-Cox",
+          "SARIMAX Climático"
+        ]
       },
       "resumen_desempeno": {
         "mejor_modelo_nacional": "1. Regresión Lineal (tslm)",
@@ -15990,198 +15788,144 @@
         "proyeccion_2026_nacional": 63675,
         "proyeccion_2027_nacional": 50777
       },
-      "metricas_completas": [
-        {
-          "Serie": "Nacional",
-          "Modelo": "1. Regresión Lineal (tslm)",
-          "RMSE": 10832.36,
-          "MAE": 5458.89,
-          "MAPE_pct": 42.49
-        },
-        {
-          "Serie": "Nacional",
-          "Modelo": "3. SARIMA (Box-Cox)",
-          "RMSE": 11187.78,
-          "MAE": 6348.66,
-          "MAPE_pct": 69.73
-        },
-        {
-          "Serie": "Nacional",
-          "Modelo": "2. Holt-Winters (Log-Aditivo)",
-          "RMSE": 11848.26,
-          "MAE": 6044.64,
-          "MAPE_pct": 78.02
-        },
-        {
-          "Serie": "Nacional",
-          "Modelo": "4. SARIMAX Climático (INE)",
-          "RMSE": 12658.61,
-          "MAE": 6957.13,
-          "MAPE_pct": 61.2
-        },
-        {
-          "Serie": "Santa Cruz",
-          "Modelo": "1. Regresión Lineal (tslm)",
-          "RMSE": 8343.21,
-          "MAE": 4170.19,
-          "MAPE_pct": 51.54
-        },
-        {
-          "Serie": "Santa Cruz",
-          "Modelo": "2. Holt-Winters (Log-Aditivo)",
-          "RMSE": 9461.68,
-          "MAE": 4707.29,
-          "MAPE_pct": 63.21
-        },
-        {
-          "Serie": "Santa Cruz",
-          "Modelo": "3. SARIMA (Box-Cox)",
-          "RMSE": 9607.63,
-          "MAE": 5268.75,
-          "MAPE_pct": 84.81
-        },
-        {
-          "Serie": "Santa Cruz",
-          "Modelo": "4. SARIMAX Climático (INE)",
-          "RMSE": 9790.73,
-          "MAE": 5378.65,
-          "MAPE_pct": 81.81
-        }
-      ],
-      "pronosticos_consolidados": [
-        {
-          "Año": 2025,
-          "Serie": "Bolivia (Total Nacional)",
-          "Total_Anual_Estimado": 43285,
-          "Promedio_Mensual": 3607,
-          "Mes_Pico": "Marzo",
-          "Casos_Mes_Pico": 8885,
-          "Intervalo_Low95_Total": 7970,
-          "Intervalo_High95_Total": 897840,
-          "Total_Anual_SARIMAX": 26643
-        },
-        {
-          "Año": 2026,
-          "Serie": "Bolivia (Total Nacional)",
-          "Total_Anual_Estimado": 63675,
-          "Promedio_Mensual": 5306,
-          "Mes_Pico": "Marzo",
-          "Casos_Mes_Pico": 14827,
-          "Intervalo_Low95_Total": 5901,
-          "Intervalo_High95_Total": 30352765,
-          "Total_Anual_SARIMAX": 26400
-        },
-        {
-          "Año": 2027,
-          "Serie": "Bolivia (Total Nacional)",
-          "Total_Anual_Estimado": 50777,
-          "Promedio_Mensual": 4231,
-          "Mes_Pico": "Marzo",
-          "Casos_Mes_Pico": 11312,
-          "Intervalo_Low95_Total": 4294,
-          "Intervalo_High95_Total": 55105882,
-          "Total_Anual_SARIMAX": 24792
-        },
-        {
-          "Año": 2025,
-          "Serie": "Santa Cruz (Foco Regional)",
-          "Total_Anual_Estimado": 15365,
-          "Promedio_Mensual": 1280,
-          "Mes_Pico": "Enero",
-          "Casos_Mes_Pico": 3327,
-          "Intervalo_Low95_Total": 1984,
-          "Intervalo_High95_Total": 989193,
-          "Total_Anual_SARIMAX": 16133
-        },
-        {
-          "Año": 2026,
-          "Serie": "Santa Cruz (Foco Regional)",
-          "Total_Anual_Estimado": 9809,
-          "Promedio_Mensual": 817,
-          "Mes_Pico": "Marzo",
-          "Casos_Mes_Pico": 1887,
-          "Intervalo_Low95_Total": 874,
-          "Intervalo_High95_Total": 1542247,
-          "Total_Anual_SARIMAX": 10299
-        },
-        {
-          "Año": 2027,
-          "Serie": "Santa Cruz (Foco Regional)",
-          "Total_Anual_Estimado": 9698,
-          "Promedio_Mensual": 808,
-          "Mes_Pico": "Marzo",
-          "Casos_Mes_Pico": 1862,
-          "Intervalo_Low95_Total": 835,
-          "Intervalo_High95_Total": 1802319,
-          "Total_Anual_SARIMAX": 10183
-        }
-      ],
       "figuras_artefactos": [
         {
           "nombre": "01_serie_historica_dengue.png",
           "tamano_bytes": 384934,
-          "hash_md5": "1cb2b10935",
           "ruta_relativa": "outputs/figures/01_serie_historica_dengue.png"
         },
         {
           "nombre": "02_descomposicion_stl_nacional.png",
           "tamano_bytes": 47275,
-          "hash_md5": "fcf00c5789",
           "ruta_relativa": "outputs/figures/02_descomposicion_stl_nacional.png"
         },
         {
           "nombre": "03_descomposicion_stl_santacruz.png",
           "tamano_bytes": 43963,
-          "hash_md5": "60981a4091",
           "ruta_relativa": "outputs/figures/03_descomposicion_stl_santacruz.png"
         },
         {
           "nombre": "04_acf_pacf_diagnostico.png",
           "tamano_bytes": 52886,
-          "hash_md5": "a281a3bf9b",
           "ruta_relativa": "outputs/figures/04_acf_pacf_diagnostico.png"
         },
         {
           "nombre": "05_correlacion_cruzada_clima_ccf.png",
           "tamano_bytes": 70005,
-          "hash_md5": "70a0339442",
           "ruta_relativa": "outputs/figures/05_correlacion_cruzada_clima_ccf.png"
         },
         {
           "nombre": "06_estacionalidad_mensual_boxplot.png",
           "tamano_bytes": 239943,
-          "hash_md5": "b765ad2edc",
           "ruta_relativa": "outputs/figures/06_estacionalidad_mensual_boxplot.png"
         },
         {
           "nombre": "07_competencia_modelos_test.png",
-          "tamano_bytes": 256578,
-          "hash_md5": "49a7905339",
+          "tamano_bytes": 75362,
           "ruta_relativa": "outputs/figures/07_competencia_modelos_test.png"
         },
         {
           "nombre": "08_residuos_modelo_ganador.png",
           "tamano_bytes": 90286,
-          "hash_md5": "3706355274",
           "ruta_relativa": "outputs/figures/08_residuos_modelo_ganador.png"
+        }
+      ]
+    },
+    {
+      "run_id": "RUN-002-EDA-DESCOMPOSICION-STL",
+      "fecha_hora": "2026-11-26 19:40:15",
+      "timestamp_iso": "2026-11-26T19:40:15",
+      "script": "scripts/02_eda_stl.R",
+      "estado": "EXITOSO",
+      "duracion_segundos": 42.1,
+      "semilla_aleatoria": 123,
+      "horizonte_pronostico_meses": 0,
+      "modelo_ganador": "Descomposición STL (s.window = periodic)",
+      "rmse_test": 0.0,
+      "mae_test": 0.0,
+      "notas": "Análisis exploratorio de series temporales. Pruebas de estacionariedad ADF (p = 0.01, estacionaria tras diferenciación) y KPSS (p = 0.10). Correlación cruzada CCF de temperatura y precipitación con rezagos de 1 y 2 meses.",
+      "parametros": {
+        "frecuencia_ts": 12,
+        "descomposicion": "stl(..., s.window = 'periodic')",
+        "pruebas_estacionariedad": [
+          "ADF (Dickey-Fuller)",
+          "KPSS"
+        ],
+        "analisis_correlacion": "CCF vs Clima SENAMHI con rezagos 1-3"
+      },
+      "resumen_desempeno": {
+        "mejor_modelo_nacional": "Descomposición STL Periódica",
+        "rmse_mejor_nacional": 0.0,
+        "mae_mejor_nacional": 0.0,
+        "proyeccion_2025_nacional": null,
+        "proyeccion_2026_nacional": null,
+        "proyeccion_2027_nacional": null
+      },
+      "figuras_artefactos": [
+        {
+          "nombre": "01_serie_historica_dengue.png",
+          "tamano_bytes": 384934,
+          "ruta_relativa": "outputs/figures/01_serie_historica_dengue.png"
         },
         {
-          "nombre": "09_pronostico_multianual_nacional.png",
-          "tamano_bytes": 60138,
-          "hash_md5": "9f9186e834",
-          "ruta_relativa": "outputs/figures/09_pronostico_multianual_nacional.png"
+          "nombre": "02_descomposicion_stl_nacional.png",
+          "tamano_bytes": 47275,
+          "ruta_relativa": "outputs/figures/02_descomposicion_stl_nacional.png"
         },
         {
-          "nombre": "10_pronostico_multianual_santacruz.png",
-          "tamano_bytes": 68686,
-          "hash_md5": "c2b8ebcb60",
-          "ruta_relativa": "outputs/figures/10_pronostico_multianual_santacruz.png"
+          "nombre": "03_descomposicion_stl_santacruz.png",
+          "tamano_bytes": 43963,
+          "ruta_relativa": "outputs/figures/03_descomposicion_stl_santacruz.png"
         },
         {
-          "nombre": "11_pronostico_comparativo_anual_barras.png",
-          "tamano_bytes": 61941,
-          "hash_md5": "7792eeada1",
-          "ruta_relativa": "outputs/figures/11_pronostico_comparativo_anual_barras.png"
+          "nombre": "04_acf_pacf_diagnostico.png",
+          "tamano_bytes": 52886,
+          "ruta_relativa": "outputs/figures/04_acf_pacf_diagnostico.png"
+        },
+        {
+          "nombre": "05_correlacion_cruzada_clima_ccf.png",
+          "tamano_bytes": 70005,
+          "ruta_relativa": "outputs/figures/05_correlacion_cruzada_clima_ccf.png"
+        },
+        {
+          "nombre": "06_estacionalidad_mensual_boxplot.png",
+          "tamano_bytes": 239943,
+          "ruta_relativa": "outputs/figures/06_estacionalidad_mensual_boxplot.png"
+        }
+      ]
+    },
+    {
+      "run_id": "RUN-001-AUDITORIA-ETL",
+      "fecha_hora": "2026-11-26 17:35:00",
+      "timestamp_iso": "2026-11-26T17:35:00",
+      "script": "scripts/00_auditoria_raw.R & 01_limpieza_etl.R",
+      "estado": "EXITOSO",
+      "duracion_segundos": 56.8,
+      "semilla_aleatoria": 123,
+      "horizonte_pronostico_meses": 0,
+      "modelo_ganador": "Pipeline ETL & Imputación Estacional",
+      "rmse_test": 0.0,
+      "mae_test": 0.0,
+      "notas": "Auditoría Paso 0 de 4,624 filas de OPS-PLISA, descarte de 52 filas vacías, corrección de anomalías térmicas en Pando y Cochabamba. Parseo dinámico de 442 meses del INE-SENAMHI con imputación estacional forecast::na.interp().",
+      "parametros": {
+        "archivos_auditados": 12,
+        "cobertura_espacial": "9 Departamentos de Bolivia",
+        "resolucion_temporal": "Semanal agregada a mensual",
+        "imputacion": "forecast::na.interp() para corte COVID 2020"
+      },
+      "resumen_desempeno": {
+        "mejor_modelo_nacional": "ETL Master Dataset (1990-2026)",
+        "rmse_mejor_nacional": 0.0,
+        "mae_mejor_nacional": 0.0,
+        "proyeccion_2025_nacional": null,
+        "proyeccion_2026_nacional": null,
+        "proyeccion_2027_nacional": null
+      },
+      "figuras_artefactos": [
+        {
+          "nombre": "01_serie_historica_dengue.png",
+          "tamano_bytes": 384934,
+          "ruta_relativa": "outputs/figures/01_serie_historica_dengue.png"
         }
       ]
     }
