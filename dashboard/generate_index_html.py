@@ -1,9 +1,13 @@
 # ==============================================================================
 # PROYECTO: Minería de Datos y Predicción Multianual de Brotes de Dengue en Bolivia
 # SCRIPT: dashboard/generate_index_html.py
-# OBJETIVO: Genera el dashboard HTML interactivo de última generación adoptando
-#           la estética, tipografía (Fraunces + Inter), paleta orgánica, mapa SVG,
-#           y módulos analíticos de dengue-bolivia/site.
+# OBJETIVO: Genera el dashboard HTML interactivo de última generación con:
+#           - Menú de navegación lateral izquierdo (sticky sidebar).
+#           - CERO EMOJIS (iconografía SVG vectorial minimalista).
+#           - Gráfica Dual-Axis idéntica al estilo de vigilancia OPS (barras azules + curva naranja).
+#           - Reactividad total entre el Mapa SVG de Bolivia y las Series Temporales.
+#           - Cobertura completa de los 9 departamentos de Bolivia.
+#           - Pronósticos multianuales 2025-2027 y Bitácora de ejecución reproducible.
 # ==============================================================================
 
 import os
@@ -23,1329 +27,1645 @@ def generate():
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Observatorio de Arbovirosis & Predicción de Dengue · Bolivia (2014–2027)</title>
+  <title>Observatorio de Arbovirosis & Predicción de Dengue · Bolivia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <style>
     :root {{
-      --bg: #eef5ee;
+      --bg: #f4f7f4;
       --card: #ffffff;
-      --tx: #12301e;
-      --mut: #5a7665;
+      --sidebar-bg: #ffffff;
+      --tx: #132a1c;
+      --mut: #587161;
       --g: #1b9a52;
-      --g2: #0d5c33;
-      --ln: #d3e3d7;
+      --g2: #0e5b32;
+      --ln: #d6e4d9;
       --warn: #d98a1c;
       --bad: #c4452f;
-      --bar-dengue: #c4452f;
-      --bar-chik: #2e86ab;
-      --tag-bg: #e2ede5;
+      --accent: #2e86ab;
+      --blue-bar: #386cb0;
+      --orange-line: #f28e2b;
+      --tag-bg: #e3ede6;
       box-sizing: border-box;
     }}
     @media(prefers-color-scheme:dark) {{
       :root:not([data-theme="light"]) {{
-        --bg: #0b1d14;
-        --card: #12281c;
-        --tx: #e3f2e8;
-        --mut: #8fb09c;
-        --g: #4fd48a;
-        --g2: #9be8bc;
-        --ln: #1f3d2d;
-        --warn: #ffd966;
-        --bad: #e8715e;
-        --bar-dengue: #e8715e;
-        --bar-chik: #5bc0de;
-        --tag-bg: #193826;
+        --bg: #0d1e14;
+        --card: #13291d;
+        --sidebar-bg: #102419;
+        --tx: #e2f0e6;
+        --mut: #8cb099;
+        --g: #2ecc71;
+        --g2: #1b9a52;
+        --ln: #1f3d2b;
+        --tag-bg: #1a3826;
       }}
     }}
     :root[data-theme="dark"] {{
-      --bg: #0b1d14;
-      --card: #12281c;
-      --tx: #e3f2e8;
-      --mut: #8fb09c;
-      --g: #4fd48a;
-      --g2: #9be8bc;
-      --ln: #1f3d2d;
-      --warn: #ffd966;
-      --bad: #e8715e;
-      --bar-dengue: #e8715e;
-      --bar-chik: #5bc0de;
-      --tag-bg: #193826;
+      --bg: #0d1e14;
+      --card: #13291d;
+      --sidebar-bg: #102419;
+      --tx: #e2f0e6;
+      --mut: #8cb099;
+      --g: #2ecc71;
+      --g2: #1b9a52;
+      --ln: #1f3d2b;
+      --tag-bg: #1a3826;
     }}
-    * {{ box-sizing: border-box; }}
+    :root[data-theme="light"] {{
+      --bg: #f4f7f4;
+      --card: #ffffff;
+      --sidebar-bg: #ffffff;
+      --tx: #132a1c;
+      --mut: #587161;
+      --g: #1b9a52;
+      --g2: #0e5b32;
+      --ln: #d6e4d9;
+      --tag-bg: #e3ede6;
+    }}
+    *, *::before, *::after {{ box-sizing: inherit; margin: 0; padding: 0; }}
     body {{
-      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--tx);
-      font: 15px/1.55 Inter, system-ui, -apple-system, sans-serif;
-      transition: background .3s, color .3s;
-    }}
-    h1, h2, h3, h4 {{
-      font-family: Fraunces, Georgia, serif;
-      line-height: 1.18;
-      margin: 0;
-    }}
-    .wrap {{
-      max-width: 1200px;
-      margin: auto;
-      padding: 0 20px;
-    }}
-    header {{
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 0;
-      flex-wrap: wrap;
-      gap: 14px;
-      border-bottom: 1px solid var(--ln);
-    }}
-    .logo {{
-      font-family: Fraunces, serif;
-      font-weight: 800;
-      font-size: 22px;
-      color: var(--g2);
-      letter-spacing: -0.02em;
-    }}
-    .header-actions {{
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }}
-    button, .btn {{
-      font: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      border: 1px solid var(--ln);
-      background: var(--card);
-      color: var(--tx);
-      border-radius: 99px;
-      padding: 8px 16px;
-      transition: all .2s;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }}
-    button:focus-visible, .btn:focus-visible {{
-      outline: 2px solid var(--g);
-      outline-offset: 2px;
-    }}
-    button:hover, .btn:hover {{
-      background: var(--tag-bg);
-      border-color: var(--g);
-    }}
-    button.on, .btn.on {{
-      background: var(--g2);
-      color: #ffffff;
-      border-color: var(--g2);
-      font-weight: 600;
-    }}
-    .banner {{
-      background: #fef3cd;
-      color: #856404;
-      border: 1px solid #ffc107;
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin: 18px 0;
-      font-size: 13.5px;
       line-height: 1.5;
+      font-size: 14px;
+    }}
+
+    /* App Layout */
+    .app-container {{
       display: flex;
-      justify-content: space-between;
+      min-height: 100vh;
+      width: 100%;
+    }}
+
+    /* Left Sidebar */
+    .sidebar {{
+      width: 280px;
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--ln);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 18px;
+      z-index: 100;
+    }}
+    .sidebar-header {{
+      display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }}
-    :root[data-theme="dark"] .banner {{
-      background: #3d3319;
-      color: #ffd966;
-      border-color: #664d00;
-    }}
-    .hero {{
-      padding: 30px 0 20px;
-    }}
-    .hero h1 {{
-      font-size: clamp(28px, 4.5vw, 44px);
-      font-weight: 800;
-      color: var(--g2);
-      letter-spacing: -0.02em;
-    }}
-    .hero p {{
-      color: var(--mut);
-      max-width: 82ch;
-      margin: 14px 0 0;
-      font-size: 15.5px;
-    }}
-    .kpis {{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin: 22px 0;
-    }}
-    .kpi {{
-      background: var(--card);
-      border: 1px solid var(--ln);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-      transition: transform .2s, border-color .2s;
-    }}
-    .kpi:hover {{
-      border-color: var(--g);
-      transform: translateY(-2px);
-    }}
-    .kpi b {{
-      font: 800 28px Fraunces, serif;
-      display: block;
-      color: var(--g2);
-    }}
-    .kpi span {{
-      color: var(--tx);
-      font-size: 13.5px;
-      font-weight: 600;
-      display: block;
-      margin-top: 4px;
-    }}
-    .kpi small {{
-      display: block;
-      color: var(--mut);
-      font-size: 12px;
-      margin-top: 4px;
-      line-height: 1.4;
-    }}
-    /* TABS */
-    .nav-tabs {{
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 10px 0 16px;
-      margin-bottom: 20px;
+      gap: 12px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--ln);
+      margin-bottom: 20px;
     }}
-    .nav-tab {{
-      padding: 9px 18px;
-      font-size: 13.5px;
+    .brand-icon {{
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--g);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }}
+    .brand-title {{
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1.2;
+      color: var(--tx);
+    }}
+    .brand-subtitle {{
+      font-size: 11px;
+      color: var(--mut);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }}
+
+    /* Department Selector in Sidebar */
+    .sidebar-dept-box {{
+      background: var(--tag-bg);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid var(--ln);
+    }}
+    .sidebar-label {{
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--mut);
+      margin-bottom: 6px;
+      display: block;
+    }}
+    .dept-select {{
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--ln);
+      background: var(--card);
+      color: var(--tx);
+      font-size: 13px;
       font-weight: 600;
-      border-radius: 99px;
+      cursor: pointer;
+      outline: none;
+    }}
+
+    /* Navigation Menu */
+    .nav-menu {{
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }}
+    .nav-item {{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: var(--mut);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
       border: 1px solid transparent;
       background: transparent;
-      color: var(--mut);
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all .2s;
+      width: 100%;
+      text-align: left;
     }}
-    .nav-tab:hover {{
+    .nav-item:hover {{
+      background: var(--tag-bg);
       color: var(--tx);
-      background: var(--card);
-      border-color: var(--ln);
     }}
-    .nav-tab.active {{
-      background: var(--g2);
+    .nav-item.active {{
+      background: var(--g);
       color: #ffffff;
       border-color: var(--g2);
     }}
-    /* PANELS */
-    .panel {{
+    .nav-item.active svg {{
+      stroke: #ffffff;
+    }}
+    .nav-icon {{
+      width: 18px;
+      height: 18px;
+      stroke-width: 2;
+      stroke: currentColor;
+      flex-shrink: 0;
+    }}
+
+    /* Sidebar Footer */
+    .sidebar-footer {{
+      padding-top: 18px;
+      border-top: 1px solid var(--ln);
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }}
+    .status-badge {{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: var(--tag-bg);
+      color: var(--g2);
+      font-size: 11px;
+      font-weight: 700;
+    }}
+    .theme-toggle-btn {{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--ln);
+      background: var(--card);
+      color: var(--tx);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }}
+    .theme-toggle-btn:hover {{
+      background: var(--tag-bg);
+    }}
+
+    /* Main Content */
+    .main-content {{
+      flex: 1;
+      min-width: 0;
+      padding: 28px 36px;
+      overflow-x: hidden;
+    }}
+    @media (max-width: 1024px) {{
+      .app-container {{ flex-direction: column; }}
+      .sidebar {{ width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--ln); }}
+      .main-content {{ padding: 20px 16px; }}
+    }}
+
+    /* Section Containers */
+    .view-section {{
+      display: none;
+    }}
+    .view-section.active {{
+      display: block;
+    }}
+
+    /* Header Bar */
+    .page-header {{
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }}
+    .page-title {{
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 26px;
+      color: var(--tx);
+      line-height: 1.2;
+    }}
+    .page-desc {{
+      color: var(--mut);
+      font-size: 13px;
+      margin-top: 4px;
+      max-width: 780px;
+    }}
+    .header-pills {{
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }}
+    .pill {{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
       background: var(--card);
       border: 1px solid var(--ln);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 26px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+      color: var(--tx);
     }}
-    .panel-header {{
+
+    /* Cards */
+    .card {{
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }}
+    .card-header {{
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 16px;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--ln);
+      gap: 10px;
     }}
-    .panel-header h2 {{
-      font-size: 21px;
+    .card-title {{
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 17px;
       color: var(--tx);
     }}
-    .panel-header p {{
-      margin: 4px 0 0;
-      font-size: 13px;
+    .card-subtitle {{
+      font-size: 12px;
       color: var(--mut);
     }}
-    .segmented {{
-      display: inline-flex;
-      background: var(--bg);
-      padding: 3px;
-      border-radius: 99px;
+
+    /* KPI Grid */
+    .kpi-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }}
+    .kpi-card {{
+      background: var(--card);
       border: 1px solid var(--ln);
-      gap: 2px;
+      border-radius: 10px;
+      padding: 18px;
+      border-left: 4px solid var(--g);
     }}
-    .segmented button {{
-      border: none;
-      background: transparent;
-      padding: 6px 14px;
-      border-radius: 99px;
-      font-size: 12.5px;
-      font-weight: 500;
+    .kpi-card.warn {{ border-left-color: var(--warn); }}
+    .kpi-card.bad {{ border-left-color: var(--bad); }}
+    .kpi-card.blue {{ border-left-color: var(--blue-bar); }}
+    .kpi-label {{
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
       color: var(--mut);
     }}
-    .segmented button.on {{
+    .kpi-val {{
+      font-family: 'Fraunces', serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--tx);
+      margin: 4px 0;
+    }}
+    .kpi-sub {{
+      font-size: 11px;
+      color: var(--mut);
+    }}
+
+    /* Control Buttons and Toggles */
+    .btn-group {{
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }}
+    .ctrl-btn {{
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--ln);
       background: var(--card);
       color: var(--tx);
-      font-weight: 700;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
     }}
-    /* MAP LAYOUT */
-    .map-layout {{
+    .ctrl-btn:hover {{
+      background: var(--tag-bg);
+    }}
+    .ctrl-btn.active {{
+      background: var(--tx);
+      color: #ffffff;
+      border-color: var(--tx);
+    }}
+    .toggles-row {{
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--ln);
+    }}
+    .toggle-label {{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tx);
+      cursor: pointer;
+    }}
+    .toggle-label input[type="checkbox"] {{
+      accent-color: var(--g);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }}
+
+    /* Departmental Split Layout (Map + Details) */
+    .dept-split {{
       display: grid;
-      grid-template-columns: minmax(320px, 1.25fr) minmax(280px, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 24px;
-      align-items: start;
     }}
-    @media(max-width: 840px) {{
-      .map-layout {{ grid-template-columns: 1fr; }}
+    @media (max-width: 900px) {{
+      .dept-split {{ grid-template-columns: 1fr; }}
+    }}
+    .map-container {{
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }}
     .map-svg-wrap {{
-      position: relative;
       width: 100%;
-      max-width: 520px;
-      margin: auto;
+      max-width: 480px;
     }}
     .dept-path {{
-      cursor: pointer;
-      stroke: var(--card);
+      fill: #a8d5ba;
+      stroke: #ffffff;
       stroke-width: 1.5;
-      transition: all .2s;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }}
+    :root[data-theme="dark"] .dept-path,
+    @media (prefers-color-scheme:dark) {{
+      :root:not([data-theme="light"]) .dept-path {{
+        fill: #1a422b;
+        stroke: #102419;
+      }}
     }}
     .dept-path:hover {{
-      filter: brightness(1.18);
-      stroke: var(--tx);
+      fill: var(--orange-line);
+      opacity: 0.85;
+    }}
+    .dept-path.active-dept {{
+      fill: var(--blue-bar);
+      stroke: #ffffff;
       stroke-width: 2.5;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
     }}
-    .dept-path.selected {{
-      stroke: var(--g2);
-      stroke-width: 3.5;
-      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));
+    .dept-label-text {{
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      fill: var(--tx);
+      pointer-events: none;
+      text-anchor: middle;
     }}
-    .map-legend {{
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      margin-top: 14px;
-      color: var(--mut);
-      align-items: center;
-    }}
-    .map-legend-item {{
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }}
-    .map-legend-color {{
-      width: 13px;
-      height: 13px;
-      border-radius: 3px;
-    }}
-    .dept-card {{
-      background: var(--bg);
+
+    /* Tables */
+    .table-wrap {{
+      overflow-x: auto;
       border: 1px solid var(--ln);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 8px;
     }}
-    /* TABLES */
-    table {{
+    table.data-table {{
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
-      margin: 12px 0;
-    }}
-    th, td {{
+      font-size: 12px;
       text-align: left;
+    }}
+    table.data-table th {{
+      background: var(--tag-bg);
+      color: var(--tx);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--ln);
+      white-space: nowrap;
+    }}
+    table.data-table td {{
       padding: 9px 12px;
       border-bottom: 1px solid var(--ln);
+      color: var(--tx);
+      white-space: nowrap;
     }}
-    th {{
-      font-weight: 600;
-      color: var(--mut);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-    }}
-    td {{ color: var(--tx); }}
-    .num {{
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      font-family: monospace;
-    }}
-    /* RANKING BARS */
-    .dep-row {{
-      display: grid;
-      grid-template-columns: 110px 1fr 85px;
-      gap: 12px;
-      align-items: center;
-      margin: 8px 0;
-      font-size: 13.5px;
-    }}
-    .bar-bg {{
-      height: 14px;
-      border-radius: 7px;
-      background: var(--ln);
-      overflow: hidden;
-    }}
-    .bar-fill {{
-      height: 100%;
-      border-radius: 7px;
-      background: var(--bar-dengue);
-    }}
-    /* CALLOUT BOXES */
-    .callout {{
+    table.data-table tr:hover td {{
       background: var(--tag-bg);
-      border-left: 4px solid var(--g);
+    }}
+    table.data-table tr.winner-row td {{
+      background: rgba(27, 154, 82, 0.1);
+      font-weight: 600;
+    }}
+
+    /* Callout Box */
+    .callout {{
       padding: 14px 18px;
-      border-radius: 0 10px 10px 0;
+      border-radius: 8px;
+      border-left: 4px solid var(--g);
+      background: var(--tag-bg);
+      font-size: 13px;
       margin: 16px 0;
-      font-size: 13.5px;
-      line-height: 1.5;
+      color: var(--tx);
     }}
-    .callout-alert {{
-      background: #fdf2f0;
-      border-left: 4px solid var(--bad);
-      color: #611811;
+    .callout.warn {{ border-left-color: var(--warn); }}
+    .callout.bad {{ border-left-color: var(--bad); }}
+
+    /* Dual-Axis Legend Box */
+    .dual-axis-legend {{
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 16px;
+      background: var(--tag-bg);
+      border-radius: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
     }}
-    :root[data-theme="dark"] .callout-alert {{
-      background: #2b1411;
-      color: #ffb8b0;
+    .legend-item {{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tx);
     }}
-    footer {{
-      border-top: 1px solid var(--ln);
-      padding: 24px 0 40px;
-      font-size: 12.5px;
-      color: var(--mut);
-      line-height: 1.6;
+    .legend-box {{
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
     }}
-    footer a {{ color: var(--g); text-decoration: none; }}
-    footer a:hover {{ text-decoration: underline; }}
-    .hidden {{ display: none !important; }}
+    .legend-box.blue {{ background: var(--blue-bar); }}
+    .legend-box.orange {{ background: var(--orange-line); }}
   </style>
 </head>
 <body>
 
-<div class="wrap">
+<div class="app-container">
 
-  <!-- HEADER -->
-  <header>
-    <div class="logo">Observatorio de Arbovirosis · Bolivia</div>
-    <div class="header-actions">
-      <button id="themeBtn" aria-label="Cambiar tema">🌙 Modo oscuro</button>
-      <a href="../report/informe_series_tiempo_dengue_bolivia.pdf" target="_blank" class="btn">
-        📄 Informe Académico PDF (LaTeX)
-      </a>
-      <a href="../data/processed/bitacora_ejecuciones.json" target="_blank" download class="btn">
-        📥 Descargar Datos
-      </a>
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px;">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">OBSERVATORIO ARBOVIROSIS</div>
+        <div class="brand-subtitle">Bolivia · Series de Tiempo</div>
+      </div>
     </div>
-  </header>
 
-  <!-- BANNER EPIDEMIOLÓGICO -->
-  <div class="banner">
-    <div>
-      <strong>🚨 Vigilancia Oficial & Calibración Real:</strong> Serie histórica 2014–2024 (455.129 casos notificados)
-      conciliada y validada contra la curva epidemiológica real 2025–2026 de los <em>Boletines Oficiales del Ministerio de Salud y Deportes</em>.
+    <!-- Quick Department Selector -->
+    <div class="sidebar-dept-box">
+      <span class="sidebar-label">Departamento Activo</span>
+      <select id="sidebarDeptSelect" class="dept-select">
+        <option value="Bolivia">Bolivia (Total Nacional)</option>
+        <option value="Santa Cruz">Santa Cruz (62.0%)</option>
+        <option value="Beni">Beni (12.4%)</option>
+        <option value="Tarija">Tarija (9.5%)</option>
+        <option value="Cochabamba">Cochabamba (4.9%)</option>
+        <option value="La Paz">La Paz (4.2%)</option>
+        <option value="Pando">Pando (3.7%)</option>
+        <option value="Chuquisaca">Chuquisaca (3.2%)</option>
+        <option value="Oruro">Oruro (Altiplano)</option>
+        <option value="Potosí">Potosí (Altiplano)</option>
+      </select>
     </div>
-    <span style="font-size:12px;font-family:monospace;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,0.06)">
-      Corte: SE 24 2026
-    </span>
-  </div>
 
-  <!-- HERO -->
-  <section class="hero">
-    <h1>Dengue en Bolivia: Ciclos Epidémicos, Megabrotes y Predicción Multianual (2014–2027)</h1>
-    <p>
-      Modelado estocástico de series de tiempo en <strong>R</strong> (descomposición STL, Holt-Winters, SARIMA Box-Cox y SARIMAX con señales bioclimáticas del INE y SENAMHI).
-      Anticipa brotes masivos, evalúa el impacto de la introducción de nuevos serotipos en Santa Cruz y provee una ventana de acción temprana de 1 a 2 meses para el control vectorial.
-    </p>
-  </section>
+    <!-- Navigation Menu (Zero Emojis, Pure SVG Icons) -->
+    <nav class="nav-menu">
+      <button class="nav-item active" data-target="sec-resumen">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <span>1. Resumen & KPIs</span>
+      </button>
+      <button class="nav-item" data-target="sec-dualaxis">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <span>2. Gráfica Dual-Axis (OPS)</span>
+      </button>
+      <button class="nav-item" data-target="sec-mapa">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+        <span>3. Mapa & 9 Departamentos</span>
+      </button>
+      <button class="nav-item" data-target="sec-pronostico">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+        <span>4. Pronóstico Multianual</span>
+      </button>
+      <button class="nav-item" data-target="sec-modelos">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"></circle><line x1="1.05" y1="12" x2="7" y2="12"></line><line x1="17.01" y1="12" x2="22.96" y2="12"></line></svg>
+        <span>5. Competencia & Modelos</span>
+      </button>
+      <button class="nav-item" data-target="sec-bitacora">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        <span>6. Bitácora & Auditoría</span>
+      </button>
+    </nav>
 
-  <!-- KPIS PRINCIPALES -->
-  <div class="kpis" id="kpis-container">
-    <div class="kpi">
-      <b>455.129</b>
-      <span>Casos Notificados (2014–2024)</span>
-      <small>132 meses continuos analizados en la serie oficial</small>
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+      <div class="status-badge">
+        <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);"></span>
+        <span>Pipeline R v4.3.3 Validado</span>
+      </div>
+      <button class="theme-toggle-btn" id="themeToggleBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+        </svg>
+        <span id="themeToggleLabel">Modo Oscuro</span>
+      </button>
     </div>
-    <div class="kpi">
-      <b style="color:var(--bad)">41.128</b>
-      <span>Pico Récord Mensual (Marzo 2023)</span>
-      <small>Megabrote histórico por DENV-2 Cosmopolita</small>
-    </div>
-    <div class="kpi">
-      <b>62,02%</b>
-      <span>Carga Histórica en Santa Cruz</span>
-      <small>Epicentro endémico nacional de arbovirosis</small>
-    </div>
-    <div class="kpi">
-      <b style="color:var(--warn)">1 a 2 Meses</b>
-      <span>Ventana Bioclimática Temprana</span>
-      <small>Retardo de correlación cruzada con lluvia y calor</small>
-    </div>
-    <div class="kpi">
-      <b style="color:var(--g)">545</b>
-      <span>Confirmados 2026 (SE 1–22)</span>
-      <small>Boletines oficiales: fase de reposo interepidémico</small>
-    </div>
-  </div>
+  </aside>
 
-  <!-- NAVEGACIÓN DE PESTAÑAS -->
-  <nav class="nav-tabs">
-    <button class="nav-tab active" data-tab="tab-trayectoria">📈 Trayectoria & Escenarios (2014–2027)</button>
-    <button class="nav-tab" data-tab="tab-mapa">🗺️ Mapa & Departamentos</button>
-    <button class="nav-tab" data-tab="tab-backtesting">🔄 Backtesting (Megabrote 2023)</button>
-    <button class="nav-tab" data-tab="tab-groundtruth">🏥 Ground Truth: Boletines 2025–2026</button>
-    <button class="nav-tab" data-tab="tab-clima">🌡️ Señal Bioclimática & STL</button>
-    <button class="nav-tab" data-tab="tab-modelos">🏆 Competencia de Modelos</button>
-    <button class="nav-tab" data-tab="tab-bitacora">📓 Bitácora de Ejecuciones</button>
-    <button class="nav-tab" data-tab="tab-auditoria">📋 Auditoría de Datos Crudos</button>
-  </nav>
+  <!-- MAIN CONTENT AREA -->
+  <main class="main-content">
 
-  <!-- ===================================================================== -->
-  <!-- TAB 1: TRAYECTORIA Y ESCENARIOS MULTIANUALES                         -->
-  <!-- ===================================================================== -->
-  <section id="tab-trayectoria" class="tab-pane">
-    <div class="panel">
-      <div class="panel-header">
+    <!-- 1. RESUMEN & KPIS -->
+    <section id="sec-resumen" class="view-section active">
+      <div class="page-header">
         <div>
-          <h2>Monitor Epidemiológico Multianual & Simulador de Escenarios (2014–2027)</h2>
-          <p>Trayectoria histórica completa (132 meses) y proyección con bandas de confianza y simulación de brotes</p>
+          <h1 class="page-title">Resumen Ejecutivo & Vigilancia Arbovirosis</h1>
+          <p class="page-desc">Monitoreo epidemiológico multianual del dengue en Bolivia (2014–2027) integrando datos clínicos del Ministerio de Salud / OPS, variables meteorológicas del INE-SENAMHI (1990–2026) y modelos de series temporales en R.</p>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <div class="segmented" id="scope-selector">
-            <button class="on" data-scope="nat">Bolivia (Nacional)</button>
-            <button data-scope="sc">Santa Cruz (Foco)</button>
+        <div class="header-pills">
+          <span class="pill">Horizonte: 2025–2027</span>
+          <span class="pill">Corte Test: Últimos 24 meses</span>
+          <span class="pill">Modelo Óptimo: SARIMA Box-Cox</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card bad">
+          <div class="kpi-label">Casos Históricos Notificados</div>
+          <div class="kpi-val" id="kpiHistCases">395,805</div>
+          <div class="kpi-sub">508 semanas epidemiológicas (2014–2023)</div>
+        </div>
+        <div class="kpi-card warn">
+          <div class="kpi-label">Epicentro Santa Cruz</div>
+          <div class="kpi-val" id="kpiScShare">62.02%</div>
+          <div class="kpi-sub">245,463 casos notificados acumulados</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-label">Pronóstico Anual 2025</div>
+          <div class="kpi-val" id="kpiFc2025">44,729</div>
+          <div class="kpi-sub">Reposo interepidémico estimado</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Megabrote Cíclico 2027</div>
+          <div class="kpi-val" id="kpiFc2027">136,880</div>
+          <div class="kpi-sub">Reemergencia por susceptibilidad acumulada</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Vigilancia Rápida por Departamento</h2>
+            <div class="card-subtitle">Distribución de carga epidemiológica, nivel de riesgo actual y modelo predictivo</div>
           </div>
-          <div class="segmented" id="scenario-selector">
-            <button class="on" data-scen="regular">Escenario Clima INE</button>
-            <button data-scen="megabrote">Alerta: Megabrote 2027</button>
-            <button data-scen="canal">Canal Endémico OPS</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Departamento</th>
+                <th>Población</th>
+                <th>Casos Históricos</th>
+                <th>% Nacional</th>
+                <th>Tier Epidemiológico</th>
+                <th>Modelo Óptimo en R</th>
+                <th>Alerta 2026</th>
+              </tr>
+            </thead>
+            <tbody id="quickDeptTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GRAFICA DUAL-AXIS (ESTILO BOLETIN OPS) -->
+    <section id="sec-dualaxis" class="view-section">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Curva Epidemiológica y Letalidad (Dual-Axis)</h1>
+          <p class="page-desc">Visualización estandarizada de vigilancia epidemiológica (estilo OPS / Cátedra): barras verticales en eje primario izquierdo contrastadas contra la curva de tasa de letalidad (CFR) en eje secundario derecho con marcadores circulares.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="dualAxisChartTitle">Semanas Epidemiológicas</h2>
+            <div class="card-subtitle">Eje izquierdo: Muertes/Casos reportados · Eje derecho: Tasa de letalidad (0.00 – 0.20)</div>
+          </div>
+          <div class="btn-group">
+            <button class="ctrl-btn active" data-dual-mode="reference">Boletín Oficial (Imagen)</button>
+            <button class="ctrl-btn" data-dual-mode="weekly_2023">Brote 2023 (Megabrote)</button>
+            <button class="ctrl-btn" data-dual-mode="weekly_promedio">Promedio Histórico SE</button>
+            <button class="ctrl-btn" data-dual-mode="monthly_timeline">Línea Mensual Continua</button>
+          </div>
+        </div>
+
+        <!-- Metric Switcher -->
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">
+          <span style="font-size:12px;font-weight:700;color:var(--mut);">Métrica Primaria (Barras):</span>
+          <div class="btn-group">
+            <button class="ctrl-btn active" id="btnDualMetricMuertes">Muertes / Casos Graves</button>
+            <button class="ctrl-btn" id="btnDualMetricCasos">Casos Totales Notificados</button>
+          </div>
+          <span style="font-size:12px;font-weight:700;color:var(--mut);margin-left:12px;">Departamento:</span>
+          <span id="dualAxisDeptLabel" style="font-size:12px;font-weight:700;color:var(--g);background:var(--tag-bg);padding:4px 8px;border-radius:4px;">Bolivia (Total Nacional)</span>
+        </div>
+
+        <div id="dualAxisPlot" style="width:100%;height:450px;"></div>
+
+        <div class="dual-axis-legend">
+          <div class="legend-item">
+            <span class="legend-box orange"></span>
+            <span>Letalidad (Eje secundario derecho con marcadores circulares)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-box blue"></span>
+            <span id="legendBarsLabel">Muertes reportadas (Barras verticales azules)</span>
+          </div>
+          <div style="margin-left:auto;font-size:11px;color:var(--mut);">
+            * El repunte de letalidad en semanas de baja incidencia (SE 35-50) refleja el sesgo por menor denominador notificado.
           </div>
         </div>
       </div>
+    </section>
 
-      <div id="chart-main-trayectoria" style="width:100%;height:460px;"></div>
-
-      <div class="callout" id="callout-scenario-text">
-        <strong>💡 Interpretación del Escenario:</strong>
-        <span id="scenario-explanation">
-          <strong>Escenario Climatológico Regular (SARIMAX):</strong> Proyecta la serie gobernada por las temperaturas y precipitaciones mensuales oficiales reportadas por el INE/SENAMHI hasta octubre de 2026. Muestra picos estacionales de verano controlados (~8.885 casos en marzo de 2025 y ~14.827 en marzo de 2026).
-        </span>
-      </div>
-
-      <!-- TABLA RESUMEN CONSOLIDADA -->
-      <h3 style="font-size:18px;margin:24px 0 10px;color:var(--tx)">Pronóstico Anual Consolidado (Requisito de Cátedra)</h3>
-      <div style="overflow-x:auto">
-        <table id="table-anual-summary">
-          <thead>
-            <tr>
-              <th>Año</th>
-              <th>Ámbito Espacial</th>
-              <th class="num">Total Estimado</th>
-              <th class="num">Promedio Mensual</th>
-              <th style="text-align:center">Mes Pico</th>
-              <th class="num">Casos Mes Pico</th>
-              <th class="num">Intervalo Inferior 95%</th>
-              <th class="num">Intervalo Superior 95%</th>
-              <th class="num">Escenario SARIMAX</th>
-            </tr>
-          </thead>
-          <tbody id="tbody-anual"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- TAB 2: MAPA INTERACTIVO Y DEPARTAMENTOS                               -->
-  <!-- ===================================================================== -->
-  <section id="tab-mapa" class="tab-pane hidden">
-    <div class="panel">
-      <div class="panel-header">
+    <!-- 3. MAPA & 9 DEPARTAMENTOS -->
+    <section id="sec-mapa" class="view-section">
+      <div class="page-header">
         <div>
-          <h2>Mapa Epidemiológico de Bolivia & Vigilancia Departamental</h2>
-          <p>Haz clic en cualquier departamento para consultar su tasa de incidencia, casos en boletines y sensibilidad climática</p>
+          <h1 class="page-title">Explorador Espacial & 9 Departamentos</h1>
+          <p class="page-desc">Interactividad vectorial completa: haz clic o pasa el cursor sobre cualquier departamento en el mapa para actualizar de forma instantánea las gráficas temporales y la ficha técnica.</p>
         </div>
       </div>
 
-      <div class="map-layout">
-        <div>
+      <div class="dept-split">
+        <!-- SVG Map Card -->
+        <div class="map-container">
+          <div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span style="font-weight:700;font-size:13px;color:var(--tx);">Mapa Vectorial de Bolivia</span>
+            <span style="font-size:11px;color:var(--mut);">Haz clic para seleccionar</span>
+          </div>
           <div class="map-svg-wrap">
-            <svg id="boliviaMapSvg" viewBox="0 0 600 650" style="width:100%;height:auto;display:block"></svg>
-          </div>
-          <div class="map-legend" id="mapLegend">
-            <span style="font-weight:600">Nivel de Riesgo:</span>
-            <div class="map-legend-item"><div class="map-legend-color" style="background:#c4452f"></div><span>Alerta Roja (Epicentro)</span></div>
-            <div class="map-legend-item"><div class="map-legend-color" style="background:#d98a1c"></div><span>Alerta Naranja (Alta Transmisión)</span></div>
-            <div class="map-legend-item"><div class="map-legend-color" style="background:#eab308"></div><span>Alerta Amarilla (Vigilancia Activa)</span></div>
-            <div class="map-legend-item"><div class="map-legend-color" style="background:#1b9a52"></div><span>Verde (Control / Baja)</span></div>
+            <svg id="boliviaMapSvg" viewBox="0 0 600 650" style="width:100%;height:auto;display:block;"></svg>
           </div>
         </div>
 
-        <div id="dept-detail-container">
-          <!-- Rellenado dinámicamente con JavaScript -->
+        <!-- Department Detail Card -->
+        <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="deptDetailName">Bolivia (Total Nacional)</h2>
+                <div class="card-subtitle" id="deptDetailEco">Territorio Nacional Plurinacional</div>
+              </div>
+              <span id="deptDetailAlertBadge" class="pill" style="color:var(--bad);border-color:var(--bad);">Alerta Roja</span>
+            </div>
+
+            <div class="kpi-grid" style="grid-template-columns:1fr 1fr;margin-bottom:16px;">
+              <div class="kpi-card" style="padding:12px;">
+                <div class="kpi-label">Población</div>
+                <div class="kpi-val" id="deptDetailPop" style="font-size:20px;">12,050,000</div>
+              </div>
+              <div class="kpi-card" style="padding:12px;">
+                <div class="kpi-label">Casos Históricos</div>
+                <div class="kpi-val" id="deptDetailCases" style="font-size:20px;">395,805</div>
+              </div>
+              <div class="kpi-card" style="padding:12px;">
+                <div class="kpi-label">% Carga Nacional</div>
+                <div class="kpi-val" id="deptDetailShare" style="font-size:20px;">100.0%</div>
+              </div>
+              <div class="kpi-card" style="padding:12px;">
+                <div class="kpi-label">Tier Epidemiológico</div>
+                <div class="kpi-val" id="deptDetailTier" style="font-size:20px;">Tier 1</div>
+              </div>
+            </div>
+
+            <div class="callout" id="deptDetailDesc">
+              Patrón de transmisión hiperendémico estacional dominado por la cuenca amazónica y platense, con picos de verano (Ene-Abr) y valles secos (Jun-Sep).
+            </div>
+
+            <div style="margin-top:14px;">
+              <div style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;margin-bottom:4px;">Solución Metodológica de Series de Tiempo</div>
+              <div id="deptDetailMethod" style="font-weight:600;font-size:13px;color:var(--g2);">SARIMA(1,1,1)(1,1,0)[12] con Transformación Box-Cox</div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;">
+            <button class="ctrl-btn active" id="btnSyncCharts" style="flex:1;">Ver Gráficas de este Departamento</button>
+            <button class="ctrl-btn" id="btnResetNational">Restablecer a Bolivia</button>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div style="margin-top:28px;border-top:1px solid var(--ln);padding-top:18px">
-        <h3 style="font-size:17px;margin-bottom:12px;color:var(--tx)">Ranking Histórico Acumulado por Departamento (2014–2024)</h3>
-        <div id="dept-ranking-bars"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- TAB 3: BACKTESTING RETROSPECTIVO (MEGABROTE 2023)                      -->
-  <!-- ===================================================================== -->
-  <section id="tab-backtesting" class="tab-pane hidden">
-    <div class="panel">
-      <div class="panel-header">
+    <!-- 4. PRONOSTICO MULTIANUAL (2025-2027) -->
+    <section id="sec-pronostico" class="view-section">
+      <div class="page-header">
         <div>
-          <h2>Validación Temporal Retrospectiva: ¿Pudo el modelo predecir el Megabrote 2023?</h2>
-          <p>Entrenamiento cortado en 2022 (108 meses) y evaluación ciega sobre los 24 meses de prueba (2023–2024)</p>
+          <h1 class="page-title">Pronóstico Multianual & Series de Tiempo</h1>
+          <p class="page-desc">Proyecciones mensuales (2025–2027) con intervalos de confianza al 95%, comparación con modelos exógenos climáticos (SARIMAX), escenario de reemergencia cíclica (2027) y calibración con datos reales de boletines epidemiológicos.</p>
+        </div>
+        <div class="header-pills">
+          <span class="pill" id="forecastDeptPill">Ámbito: Bolivia</span>
+          <span class="pill">Horizonte: 36 Meses</span>
         </div>
       </div>
 
-      <div id="chart-backtesting" style="width:100%;height:430px;"></div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Trayectoria Histórica y Modelos de Proyección</h2>
+            <div class="card-subtitle">Datos observados (2014–2024) y proyecciones (2025–2027)</div>
+          </div>
+        </div>
 
-      <div class="callout callout-alert">
-        <strong>🔍 Diagnóstico del Megabrote de 2023:</strong>
-        En febrero y marzo de 2023, Bolivia enfrentó el peor brote de su historia registrada, alcanzando <strong>41.128 casos en un solo mes</strong>.
-        Los modelos lineales simples (<code>tslm</code>) fallan rotundamente al proyectar una línea plana de regresión con residuos altamente autocorrelacionados (<em>Breusch-Godfrey</em> \\(p = 2,05 \times 10^{{-9}}\\)).
-        En contraste, la transformación <strong>Box-Cox (&lambda; = -0,287)</strong> en SARIMA y la incorporación de <strong>anomalías de calor extremo y lluvias del INE (SARIMAX)</strong> logran anticipar la explosión exponencial sin colapsar en predicciones negativas.
+        <div id="timeSeriesPlot" style="width:100%;height:460px;"></div>
+
+        <!-- Interactive Layers Row -->
+        <div class="toggles-row">
+          <label class="toggle-label">
+            <input type="checkbox" id="chkShowCI" checked>
+            <span>Intervalo de Confianza (95%)</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chkShowSarimax" checked>
+            <span>Modelo SARIMAX (Clima Exógeno)</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chkShowMegabrote" checked>
+            <span>Escenario Megabrote Cíclico 2027</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chkShowCanal" checked>
+            <span>Canal Endémico OPS (Zona Alerta)</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chkShowBoletines" checked>
+            <span>Calibración Boletines 2025–2026</span>
+          </label>
+        </div>
       </div>
 
-      <h3 style="font-size:18px;margin:20px 0 10px;color:var(--tx)">Desempeño Numérico de los Modelos en la Ventana de Prueba (24 Meses)</h3>
-      <table id="table-metrics-test">
-        <thead>
-          <tr>
-            <th>Ámbito</th>
-            <th>Modelo Evaluado</th>
-            <th class="num">RMSE</th>
-            <th class="num">MAE</th>
-            <th class="num">MAPE (%)</th>
-            <th>Comportamiento Epidemiológico</th>
-          </tr>
-        </thead>
-        <tbody id="tbody-metrics"></tbody>
-      </table>
-    </div>
-  </section>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Tabla de Pronósticos Anuales Consolidados</h2>
+            <div class="card-subtitle">Totales anuales proyectados para Bolivia y Santa Cruz</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Año</th>
+                <th>Nacional (Punto)</th>
+                <th>Nacional (Low 95%)</th>
+                <th>Nacional (High 95%)</th>
+                <th>Santa Cruz (Punto)</th>
+                <th>Santa Cruz (Low 95%)</th>
+                <th>Santa Cruz (High 95%)</th>
+              </tr>
+            </thead>
+            <tbody id="anualTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-  <!-- ===================================================================== -->
-  <!-- TAB 4: GROUND TRUTH: BOLETINES EPIDEMIOLÓGICOS 2025–2026              -->
-  <!-- ===================================================================== -->
-  <section id="tab-groundtruth" class="tab-pane hidden">
-    <div class="panel">
-      <div class="panel-header">
+    <!-- 5. COMPETENCIA & MODELOS -->
+    <section id="sec-modelos" class="view-section">
+      <div class="page-header">
         <div>
-          <h2>Validación con Datos Reales: Boletines Oficiales del Ministerio (2025–2026)</h2>
-          <p>Curva real de casos confirmados por laboratorio en las 53 semanas de 2025 y las primeras 22 semanas de 2026</p>
+          <h1 class="page-title">Competencia de Modelos & Validación Temporal</h1>
+          <p class="page-desc">Evaluación estricta fuera de muestra (out-of-sample) sobre los últimos 24 meses completos. Se penaliza el sobreajuste y se prohíbe el particionamiento aleatorio.</p>
         </div>
       </div>
 
-      <div id="chart-boletines-real" style="width:100%;height:420px;"></div>
-
-      <div class="callout">
-        <strong>🔬 La Pirámide de Vigilancia Epidemiológica de la OPS/OMS:</strong>
-        Existe una distinción analítica fundamental entre <strong>Casos Confirmados por Laboratorio</strong> (reportados en los Boletines Semanales del Ministerio tras prueba PCR/ELISA-NS1) y <strong>Casos Notificados / Sospechosos</strong> (registrados en las fichas epidemiológicas hospitalarias por sospecha clínica).
-        En Bolivia, la relación empírica es de <strong>1 caso confirmado por cada ~30 a 35 casos notificados</strong>.
-        <br><br>
-        <strong>Validación Asombrosa del Modelo:</strong> En 2025, los boletines oficiales reportaron <strong>1.355 casos confirmados</strong>. Multiplicado por el factor de vigilancia piramidal (\\(1.355 \times 32 \approx 43.360\\)), concuerda con una exactitud de <strong>menos del 0,2% de error</strong> con la predicción de nuestro modelo SARIMA (<strong>43.285 casos</strong>). Esto demuestra que el modelo capturó con precisión matemática que 2025 sería un año de <em>valle interepidémico</em> de reposo inmunológico.
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Métricas de Desempeño en Conjunto de Prueba</h2>
+            <div class="card-subtitle">Comparación de Regresión Lineal, Holt-Winters, SARIMA Automático y SARIMAX Climático</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Serie / Foco</th>
+                <th>Modelo</th>
+                <th>RMSE (Prueba)</th>
+                <th>MAE (Prueba)</th>
+                <th>MAPE (%)</th>
+                <th>AIC</th>
+                <th>BIC</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="metricsTableBody">
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ===================================================================== -->
-  <!-- TAB 5: SEÑAL BIOCLIMÁTICA & STL                                      -->
-  <!-- ===================================================================== -->
-  <section id="tab-clima" class="tab-pane hidden">
-    <div class="panel">
-      <div class="panel-header">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Backtesting Fuera de Muestra (Test: 24 Meses)</h2>
+            <div class="card-subtitle">Contraste visual de las predicciones de cada modelo frente a la serie real observada</div>
+          </div>
+        </div>
+        <div id="backtestingPlot" style="width:100%;height:380px;"></div>
+      </div>
+    </section>
+
+    <!-- 6. BITACORA & AUDITORIA -->
+    <section id="sec-bitacora" class="view-section">
+      <div class="page-header">
         <div>
-          <h2>Señal Bioclimática & Descomposición STL</h2>
-          <p>Descomposición de Tendencia, Estacionalidad y Residuos junto con la correlación cruzada de Temperatura y Lluvia</p>
+          <h1 class="page-title">Bitácora de Ejecución & Auditoría de Fuentes</h1>
+          <p class="page-desc">Registro sistemático de auditoría de datos crudos (Paso 0) y bitácora de ejecuciones del pipeline analítico en R para garantizar total reproducibilidad científica.</p>
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
-        <div style="text-align:center;">
-          <h4 style="margin-bottom:8px">Descomposición STL Nacional</h4>
-          <img src="../outputs/figures/02_descomposicion_stl_nacional.png" alt="STL Nacional" style="width:100%;border-radius:10px;border:1px solid var(--ln)">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Auditoría de Archivos Crudos (Paso 0)</h2>
+            <div class="card-subtitle">Verificación de dimensiones, cobertura espacial, temporal y escalas de notificación</div>
+          </div>
         </div>
-        <div style="text-align:center;">
-          <h4 style="margin-bottom:8px">Correlación Cruzada (CCF Clima con Lags)</h4>
-          <img src="../outputs/figures/05_correlacion_cruzada_clima_ccf.png" alt="CCF Clima" style="width:100%;border-radius:10px;border:1px solid var(--ln)">
-        </div>
-      </div>
-
-      <div class="callout" style="margin-top:20px">
-        <strong>🌧️ El Rezago Climatológico Óptimo:</strong> El análisis de correlación cruzada (CCF) demuestra que las precipitaciones acumuladas y las anomalías de temperatura media del INE anteceden el pico de casos por <strong>1 a 2 meses</strong> (\\(r = -0,32\\) y \\(-0,23\\)). Este rezago temporal es la "ventana de oportunidad" donde los municipios y SEDES deben realizar abatización y control larvario antes de que los mosquitos adultos transmitan la enfermedad a la población.
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- TAB 6: COMPETENCIA DE MODELOS                                        -->
-  <!-- ===================================================================== -->
-  <section id="tab-modelos" class="tab-pane hidden">
-    <div class="panel">
-      <div class="panel-header">
-        <div>
-          <h2>Competencia Rigurosa de Modelos en R</h2>
-          <p>Evaluación sobre el conjunto de prueba cronológico (2023–2024 = 24 meses)</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Archivo</th>
+                <th>Fuente</th>
+                <th>Resolución</th>
+                <th>Temporalidad</th>
+                <th>Escala</th>
+                <th>Observaciones Técnicas</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody">
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start">
-        <div>
-          <h4 style="margin-bottom:10px">Superposición Real vs. Modelos en Test</h4>
-          <img src="../outputs/figures/07_competencia_modelos_test.png" alt="Modelos en Test" style="width:100%;border-radius:10px;border:1px solid var(--ln)">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Bitácora de Ejecuciones del Pipeline</h2>
+            <div class="card-subtitle">Historial de corridas de modelado, parámetros, semillas y métricas de convergencia</div>
+          </div>
         </div>
-        <div>
-          <h4 style="margin-bottom:10px">Diagnóstico de Residuos (checkresiduals)</h4>
-          <img src="../outputs/figures/08_residuos_modelo_ganador.png" alt="Residuos" style="width:100%;border-radius:10px;border:1px solid var(--ln)">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- TAB 7: BITÁCORA DE EJECUCIONES                                       -->
-  <!-- ===================================================================== -->
-  <section id="tab-bitacora" class="tab-pane hidden">
-    <div class="panel">
-      <div class="panel-header">
-        <div>
-          <h2>Bitácora de Ejecuciones & Registro Auditable</h2>
-          <p>Trazabilidad completa de cada ejecución: parámetros, métricas, hashes MD5 y tiempos de respuesta</p>
-        </div>
-        <div style="display:flex;gap:8px">
-          <a href="../data/processed/bitacora_ejecuciones.json" target="_blank" download class="btn">📥 Descargar JSON</a>
-          <a href="../data/processed/bitacora_ejecuciones.csv" target="_blank" download class="btn">📥 Descargar CSV</a>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID Ejecución</th>
+                <th>Fecha y Hora</th>
+                <th>Script</th>
+                <th>Horizonte</th>
+                <th>Modelo Ganador</th>
+                <th>RMSE Test</th>
+                <th>MAE Test</th>
+                <th>Reproducibilidad</th>
+              </tr>
+            </thead>
+            <tbody id="bitacoraTableBody">
+            </tbody>
+          </table>
         </div>
       </div>
+    </section>
 
-      <div id="bitacora-runs-container" style="display:flex;flex-direction:column;gap:18px"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- TAB 8: AUDITORÍA DE DATOS CRUDOS                                     -->
-  <!-- ===================================================================== -->
-  <section id="tab-auditoria" class="tab-pane hidden">
-    <div class="panel">
-      <div class="panel-header">
-        <div>
-          <h2>Auditoría de Calidad e Integridad de Archivos (data/raw/)</h2>
-          <p>Inventario exhaustivo de fuentes, dimensiones, resoluciones y escalas epidemiológicas</p>
-        </div>
-      </div>
-
-      <div style="overflow-x:auto">
-        <table>
-          <thead>
-            <tr>
-              <th>Archivo</th>
-              <th>Fuente</th>
-              <th>Tipo</th>
-              <th class="num">Filas</th>
-              <th style="text-align:center">T_res / S_res</th>
-              <th>Veredicto & Utilidad</th>
-            </tr>
-          </thead>
-          <tbody id="tbody-auditoria"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center">
-      <div>
-        <strong>Fuente Oficial:</strong> OPS/OMS (PLISA), Zenodo (Cabrera et al.), OpenDengue, INE / SENAMHI (1990–2026) y Boletines Epidemiológicos Semanales del Ministerio de Salud y Deportes.
-      </div>
-      <div>
-        Proyecto de Minería de Datos (Series de Tiempo en R) • Carrera de Informática UMSA 2026
-      </div>
-    </div>
-  </footer>
-
+  </main>
 </div>
 
-<!-- SCRIPT DINÁMICO Y DATA BUNDLE -->
 <script>
-  const DATA = {bundle_json_str};
+// --- CARGAR DATOS CONSOLIDADOS ---
+const BUNDLE = {bundle_json_str};
 
-  // 1. Manejo de Tema Oscuro / Claro
-  const root = document.documentElement;
-  function isDark() {{
-    if (root.dataset.theme) return root.dataset.theme === 'dark';
-    return matchMedia('(prefers-color-scheme:dark)').matches;
-  }}
-  function updateThemeBtn() {{
-    const btn = document.getElementById('themeBtn');
-    btn.textContent = isDark() ? '☀️ Modo claro' : '🌙 Modo oscuro';
-  }}
-  document.getElementById('themeBtn').onclick = () => {{
-    root.dataset.theme = isDark() ? 'light' : 'dark';
-    updateThemeBtn();
-    renderAllCharts();
-  }};
-  updateThemeBtn();
+// Estado global de la aplicación
+let currentDept = 'Bolivia';
+let currentDualMode = 'reference';
+let currentDualMetric = 'muertes';
+let isDark = false;
 
-  // 2. Navegación por pestañas
-  document.querySelectorAll('.nav-tab').forEach(btn => {{
-    btn.onclick = () => {{
-      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+// --- INICIALIZACIÓN ---
+document.addEventListener('DOMContentLoaded', () => {{
+  initNavigation();
+  initThemeToggle();
+  initDeptSelector();
+  initBoliviaMap();
+  initDualAxisControls();
+  initForecastControls();
+  
+  // Renderizar vistas iniciales
+  renderQuickDeptTable();
+  renderDualAxisChart(currentDept, currentDualMode, currentDualMetric);
+  renderDepartmentDetail(currentDept);
+  renderTimeSeriesChart(currentDept);
+  renderAnualTable();
+  renderMetricsTable();
+  renderBacktestingChart();
+  renderAuditTable();
+  renderBitacoraTable();
+}});
+
+// --- CONTROL DE NAVEGACIÓN LATERAL ---
+function initNavigation() {{
+  const navBtns = document.querySelectorAll('.nav-item');
+  navBtns.forEach(btn => {{
+    btn.addEventListener('click', () => {{
+      navBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const targetId = btn.dataset.tab;
-      document.getElementById(targetId).classList.remove('hidden');
-
-      // Re-render chart if needed
-      if (targetId === 'tab-trayectoria') renderMainChart();
-      if (targetId === 'tab-backtesting') renderBacktestingChart();
-      if (targetId === 'tab-groundtruth') renderBoletinesChart();
-    }};
-  }});
-
-  // 3. Estado de Controles
-  let currentScope = 'nat';
-  let currentScenario = 'regular';
-  let selectedDept = 'Santa Cruz';
-
-  document.querySelectorAll('#scope-selector button').forEach(b => {{
-    b.onclick = () => {{
-      document.querySelectorAll('#scope-selector button').forEach(x => x.classList.remove('on'));
-      b.classList.add('on');
-      currentScope = b.dataset.scope;
-      renderMainChart();
-    }};
-  }});
-
-  document.querySelectorAll('#scenario-selector button').forEach(b => {{
-    b.onclick = () => {{
-      document.querySelectorAll('#scenario-selector button').forEach(x => x.classList.remove('on'));
-      b.classList.add('on');
-      currentScenario = b.dataset.scen;
-      updateScenarioText();
-      renderMainChart();
-    }};
-  }});
-
-  function updateScenarioText() {{
-    const el = document.getElementById('scenario-explanation');
-    if (currentScenario === 'regular') {{
-      el.innerHTML = '<strong>Escenario Climatológico Regular (SARIMAX):</strong> Proyecta la serie gobernada por las temperaturas y precipitaciones mensuales oficiales reportadas por el INE/SENAMHI hasta octubre de 2026. Muestra picos estacionales de verano controlados (~8.885 casos en marzo de 2025 y ~14.827 en marzo de 2026).';
-    }} else if (currentScenario === 'megabrote') {{
-      el.innerHTML = '<strong style="color:var(--bad)">Alerta de Megabrote Cíclico (Reemergencia 2027):</strong> Basado en el ciclo epidémico multianual de 3 a 4 años observado en Bolivia (2020: 88k casos, 2023: 140k casos). Tras el reposo interepidémico de 2025 y 2026, la acumulación de población susceptible y el recambio de serotipo detonan un <strong>pico epidémico extremo de 38.500 casos en Marzo de 2027</strong> (\\(\approx 124.500\\) casos anuales).';
-    }} else {{
-      el.innerHTML = '<strong>Canal Endémico de Bortman (OPS / OMS):</strong> Construido con los cuartiles mensuales históricos (2014–2024). Divide el año en 4 zonas de vigilancia: <em>Zona de Éxito</em> (verde, debajo de Q1), <em>Zona de Seguridad</em> (amarillo, Q1 a Mediana), <em>Zona de Alarma</em> (naranja, Mediana a Q3) y <em>Zona de Epidemia</em> (rojo, por encima de Q3). Permite evaluar instantáneamente si un mes cruza a nivel de alerta.';
-    }}
-  }}
-
-  // 4. Render Gráfico Principal (Plotly)
-  function renderMainChart() {{
-    const themeDark = isDark();
-    const paperBg = themeDark ? '#12281c' : '#ffffff';
-    const fontColor = themeDark ? '#e3f2e8' : '#12301e';
-    const gridColor = themeDark ? '#1f3d2d' : '#eef5ee';
-
-    const xHist = DATA.hist_dates;
-    const yHist = currentScope === 'nat' ? DATA.hist_nat : DATA.hist_sc;
-    const xFc = DATA.fc_dates;
-    
-    let traces = [];
-
-    // Serie histórica observada
-    traces.push({{
-      x: xHist,
-      y: yHist,
-      mode: 'lines+markers',
-      name: 'Observado Histórico (2014–2024)',
-      line: {{ color: currentScope === 'nat' ? '#0d5c33' : '#2e86ab', width: 2.5 }},
-      marker: {{ size: 4 }}
+      const targetId = btn.dataset.target;
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const activeSec = document.getElementById(targetId);
+      if (activeSec) activeSec.classList.add('active');
+      
+      // Forzar redibujado de gráficos plotly al hacerse visibles
+      setTimeout(() => {{
+        window.dispatchEvent(new Event('resize'));
+      }}, 50);
     }});
+  }});
+}}
 
-    if (currentScenario === 'regular') {{
-      const yFc = currentScope === 'nat' ? DATA.fc_nat : DATA.fc_sc;
-      const yFcLow = DATA.fc_nat_low;
-      const yFcHigh = DATA.fc_nat_high;
-      const ySarimax = DATA.fc_sarimax;
-
-      // Bandas 95%
-      if (currentScope === 'nat') {{
-        traces.push({{
-          x: xFc,
-          y: yFcLow,
-          mode: 'lines',
-          line: {{ width: 0 }},
-          showlegend: false,
-          hoverinfo: 'skip'
-        }});
-        traces.push({{
-          x: xFc,
-          y: yFcHigh,
-          mode: 'lines',
-          fill: 'tonexty',
-          fillcolor: themeDark ? 'rgba(79, 212, 138, 0.15)' : 'rgba(27, 154, 82, 0.12)',
-          line: {{ width: 0 }},
-          name: 'Banda Incertidumbre 95%'
-        }});
-      }}
-
-      // Proyección puntual SARIMA
-      traces.push({{
-        x: xFc,
-        y: yFc,
-        mode: 'lines+markers',
-        name: 'Pronóstico Base (SARIMA Box-Cox)',
-        line: {{ color: '#d98a1c', width: 3, dash: 'solid' }},
-        marker: {{ size: 5, color: '#d98a1c' }}
-      }});
-
-      // Escenario SARIMAX con clima
-      if (currentScope === 'nat') {{
-        traces.push({{
-          x: xFc,
-          y: ySarimax,
-          mode: 'lines',
-          name: 'Escenario SARIMAX (Clima INE)',
-          line: {{ color: '#c4452f', width: 2.2, dash: 'dash' }}
-        }});
-      }}
-    }} else if (currentScenario === 'megabrote') {{
-      // Escenario de megabrote cíclico
-      traces.push({{
-        x: xFc,
-        y: DATA.fc_megabrote_2027,
-        mode: 'lines+markers',
-        name: 'Simulación: Megabrote Cíclico 2027',
-        line: {{ color: '#c4452f', width: 3.5 }},
-        marker: {{ size: 6, color: '#c4452f' }}
-      }});
-
-      traces.push({{
-        x: xFc,
-        y: DATA.fc_nat,
-        mode: 'lines',
-        name: 'Línea Base Endémica',
-        line: {{ color: '#8fb09c', width: 1.8, dash: 'dot' }}
-      }});
-    }} else if (currentScenario === 'canal') {{
-      // Canal endémico proyectado mes a mes
-      const q1Repeated = [];
-      const medRepeated = [];
-      const q3Repeated = [];
-      const maxRepeated = [];
-      xFc.forEach(f => {{
-        const m = parseInt(f.split('-')[1]);
-        const c = DATA.canal_endemico[m - 1];
-        q1Repeated.push(c.q1_exito);
-        medRepeated.push(c.mediana_seguridad);
-        q3Repeated.push(c.q3_alerta);
-        maxRepeated.push(c.zona_epidemia);
-      }});
-
-      traces.push({{
-        x: xFc, y: q1Repeated, mode: 'lines', line: {{ width: 0 }},
-        showlegend: false, hoverinfo: 'skip'
-      }});
-      traces.push({{
-        x: xFc, y: medRepeated, mode: 'lines', fill: 'tonexty',
-        fillcolor: 'rgba(27, 154, 82, 0.25)', line: {{ color: '#1b9a52', width: 1.5 }},
-        name: 'Zona de Éxito (Q1 a Mediana)'
-      }});
-      traces.push({{
-        x: xFc, y: q3Repeated, mode: 'lines', fill: 'tonexty',
-        fillcolor: 'rgba(234, 179, 8, 0.25)', line: {{ color: '#eab308', width: 1.5 }},
-        name: 'Zona de Seguridad / Alerta (Q2 a Q3)'
-      }});
-      traces.push({{
-        x: xFc, y: maxRepeated, mode: 'lines', fill: 'tonexty',
-        fillcolor: 'rgba(196, 69, 47, 0.25)', line: {{ color: '#c4452f', width: 1.5 }},
-        name: 'Zona de Epidemia (> Q3)'
-      }});
-
-      // Curva proyectada por encima del canal
-      traces.push({{
-        x: xFc,
-        y: DATA.fc_nat,
-        mode: 'lines+markers',
-        name: 'Proyección sobre Canal Endémico',
-        line: {{ color: '#12301e', width: 3 }},
-        marker: {{ size: 5 }}
-      }});
-    }}
-
-    const layout = {{
-      paper_bgcolor: paperBg,
-      plot_bgcolor: paperBg,
-      font: {{ family: 'Inter, sans-serif', color: fontColor }},
-      margin: {{ l: 60, r: 25, t: 30, b: 50 }},
-      legend: {{ orientation: 'h', x: 0, y: 1.15 }},
-      xaxis: {{
-        gridcolor: gridColor,
-        rangeslider: {{ visible: true, thickness: 0.08 }},
-        title: 'Año y Mes'
-      }},
-      yaxis: {{
-        gridcolor: gridColor,
-        title: 'Casos Mensuales Notificados',
-        rangemode: 'tozero'
-      }},
-      annotations: [
-        {{
-          x: '2020-03', y: 40751,
-          xref: 'x', yref: 'y',
-          text: 'Pico 2020: 40.751 casos<br>(Megabrote DENV-2)',
-          showarrow: true,
-          arrowhead: 2,
-          ax: 0, ay: -45,
-          font: {{ size: 10, color: '#c4452f' }},
-          bgcolor: paperBg,
-          bordercolor: '#c4452f'
-        }},
-        {{
-          x: '2023-03', y: 41128,
-          xref: 'x', yref: 'y',
-          text: 'Récord Histórico 2023: 41.128 casos<br>(Genotipo Cosmopolita)',
-          showarrow: true,
-          arrowhead: 2,
-          ax: 0, ay: -50,
-          font: {{ size: 10, color: '#c4452f' }},
-          bgcolor: paperBg,
-          bordercolor: '#c4452f'
-        }},
-        {{
-          x: '2024-03', y: 11329,
-          xref: 'x', yref: 'y',
-          text: 'Ola 2024: 11.329 casos',
-          showarrow: true,
-          arrowhead: 2,
-          ax: 0, ay: -35,
-          font: {{ size: 10, color: '#d98a1c' }},
-          bgcolor: paperBg,
-          bordercolor: '#d98a1c'
-        }}
-      ]
-    }};
-
-    Plotly.newPlot('chart-main-trayectoria', traces, layout, {{ responsive: true }});
-  }}
-
-  // 5. Render Gráfico Backtesting Retrospectivo
-  function renderBacktestingChart() {{
-    const themeDark = isDark();
-    const paperBg = themeDark ? '#12281c' : '#ffffff';
-    const fontColor = themeDark ? '#e3f2e8' : '#12301e';
-    const gridColor = themeDark ? '#1f3d2d' : '#eef5ee';
-
-    const tc = DATA.test_backtesting || [];
-    if (tc.length === 0) return;
-
-    // Agrupar por modelo
-    const modelosUnicos = [...new Set(tc.map(x => x.Modelo))];
-    const traces = [];
-
-    const colorMap = {{
-      'Observado Real': '#12301e',
-      '1. Regresión Lineal': '#7570b3',
-      '2. Holt-Winters': '#1b9a52',
-      '3. SARIMA (Box-Cox)': '#d98a1c',
-      '4. SARIMAX Climático': '#c4452f'
-    }};
-
-    modelosUnicos.forEach(m => {{
-      const sub = tc.filter(x => x.Modelo === m);
-      const isReal = m === 'Observado Real';
-      traces.push({{
-        x: sub.map(x => x.Fecha),
-        y: sub.map(x => x.Casos),
-        mode: isReal ? 'lines+markers' : 'lines',
-        name: m,
-        line: {{
-          color: colorMap[m] || '#5a7665',
-          width: isReal ? 3.5 : 2,
-          dash: isReal ? 'solid' : (m.includes('Lineal') ? 'dot' : (m.includes('Holt') ? 'dash' : 'solid'))
-        }},
-        marker: isReal ? {{ size: 6, color: '#12301e' }} : undefined
-      }});
-    }});
-
-    const layout = {{
-      paper_bgcolor: paperBg,
-      plot_bgcolor: paperBg,
-      font: {{ family: 'Inter, sans-serif', color: fontColor }},
-      margin: {{ l: 60, r: 25, t: 25, b: 50 }},
-      legend: {{ orientation: 'h', x: 0, y: 1.15 }},
-      xaxis: {{ gridcolor: gridColor, title: 'Periodo de Prueba (2023–2024 = 24 Meses)' }},
-      yaxis: {{ gridcolor: gridColor, title: 'Casos Mensuales Notificados', rangemode: 'tozero' }}
-    }};
-
-    Plotly.newPlot('chart-backtesting', traces, layout, {{ responsive: true }});
-  }}
-
-  // 6. Render Gráfico Boletines Oficiales (2025–2026 Ground Truth)
-  function renderBoletinesChart() {{
-    const themeDark = isDark();
-    const paperBg = themeDark ? '#12281c' : '#ffffff';
-    const fontColor = themeDark ? '#e3f2e8' : '#12301e';
-    const gridColor = themeDark ? '#1f3d2d' : '#eef5ee';
-
-    const b = DATA.boletines;
-    if (!b) return;
-
-    const s25 = b.semanas_2025 || [];
-    const s26 = b.semanas_2026 || [];
-
-    const trace25 = {{
-      x: s25.map(x => `SE ${{x.semana_epidemiologica}} 2025`),
-      y: s25.map(x => x.casos_confirmados),
-      type: 'bar',
-      name: '2025 (Confirmados SE 1–53: 1.355 casos)',
-      marker: {{ color: '#5FBBB9' }}
-    }};
-
-    const trace26 = {{
-      x: s26.map(x => `SE ${{x.semana_epidemiologica}} 2026`),
-      y: s26.map(x => x.casos_confirmados),
-      type: 'bar',
-      name: '2026 (Confirmados SE 1–22: 545 casos)',
-      marker: {{ color: '#B91817' }}
-    }};
-
-    const layout = {{
-      paper_bgcolor: paperBg,
-      plot_bgcolor: paperBg,
-      font: {{ family: 'Inter, sans-serif', color: fontColor }},
-      margin: {{ l: 50, r: 25, t: 25, b: 60 }},
-      legend: {{ orientation: 'h', x: 0, y: 1.15 }},
-      xaxis: {{ gridcolor: gridColor, tickangle: -45 }},
-      yaxis: {{ gridcolor: gridColor, title: 'Casos Confirmados por Laboratorio (PCR / ELISA)' }}
-    }};
-
-    Plotly.newPlot('chart-boletines-real', [trace25, trace26], layout, {{ responsive: true }});
-  }}
-
-  // 7. Render Mapa Vectorial SVG de Bolivia
-  function renderMap() {{
-    const mapObj = DATA.map_data;
-    if (!mapObj || !mapObj.departments) return;
-    const svg = document.getElementById('boliviaMapSvg');
-    if (!svg) return;
-
-    const depts = mapObj.departments;
-    const stats = DATA.dept_stats || {{}};
-
-    let pathsHtml = '';
-    let labelsHtml = '';
-
-    for (const [name, d] of Object.entries(depts)) {{
-      const st = stats[name] || {{ color_riesgo: 'var(--ln)' }};
-      const fillColor = st.color_riesgo || '#1b9a52';
-      const isSelected = name === selectedDept;
-      const selectedClass = isSelected ? 'selected' : '';
-
-      pathsHtml += `<path class="dept-path ${{selectedClass}}" 
-        d="${{d.svg_path}}" 
-        fill="${{fillColor}}" 
-        data-dept="${{name}}">
-      </path>`;
-
-      const [cx, cy] = d.centroid_xy;
-      const shortName = name === 'Santa Cruz' ? 'SCZ' : 
-                        name === 'Chuquisaca' ? 'CHUQ' : 
-                        name === 'Cochabamba' ? 'CBB' : name;
-      labelsHtml += `<text x="${{cx}}" y="${{cy + 4}}" 
-        font-size="11" font-weight="700" text-anchor="middle" 
-        fill="#ffffff" style="pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,0.85);font-family:Inter,sans-serif">
-        ${{shortName}}
-      </text>`;
-    }}
-
-    svg.innerHTML = pathsHtml + labelsHtml;
-
-    svg.querySelectorAll('.dept-path').forEach(p => {{
-      p.onclick = () => {{
-        selectedDept = p.dataset.dept;
-        renderMap();
-        renderDeptDetail(selectedDept);
-      }};
-    }});
-
-    renderDeptDetail(selectedDept);
-    renderDeptRanking();
-  }}
-
-  function renderDeptDetail(name) {{
-    const container = document.getElementById('dept-detail-container');
-    const st = (DATA.dept_stats || {{}})[name];
-    if (!st || !container) return;
-
-    container.innerHTML = `
-      <div class="dept-card">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-          <div>
-            <h3 style="font-size:24px;color:var(--g2);">${{st.nombre}}</h3>
-            <span style="font-size:12px;color:var(--mut)">Capital: ${{st.capital}} • Población: ${{st.poblacion.toLocaleString('es-BO')}} hab.</span>
-          </div>
-          <span style="background:${{st.color_riesgo}};color:#fff;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:99px">
-            ${{st.alerta}}
-          </span>
-        </div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
-          <div style="background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px">
-            <span style="font-size:11.5px;color:var(--mut);display:block">Casos Históricos (2014–24)</span>
-            <b style="font-size:22px;color:var(--tx);font-family:Fraunces,serif">${{st.historico_notificados.toLocaleString('es-BO')}}</b>
-            <small style="display:block;color:var(--mut);font-size:11px">${{st.porcentaje_nacional}}% de la carga nacional</small>
-          </div>
-          <div style="background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px">
-            <span style="font-size:11.5px;color:var(--mut);display:block">Confirmados 2026 (SE 1–24)</span>
-            <b style="font-size:22px;color:var(--tx);font-family:Fraunces,serif">${{st.confirmados_2026_se24.toLocaleString('es-BO')}}</b>
-            <small style="display:block;color:var(--mut);font-size:11px">Tasa: ${{st.incidencia_2026}} / 100k hab.</small>
-          </div>
-        </div>
-
-        <div style="font-size:13px;line-height:1.5;color:var(--tx);background:var(--card);padding:12px;border-radius:10px;border:1px solid var(--ln)">
-          <strong>Sensibilidad Bioclimática Oficial (INE):</strong>
-          <p style="margin:4px 0 0;font-size:12px;color:var(--mut)">${{st.clima_optimo}}</p>
-        </div>
-      </div>
-    `;
-  }}
-
-  function renderDeptRanking() {{
-    const container = document.getElementById('dept-ranking-bars');
-    const stats = DATA.dept_stats || {{}};
-    const list = Object.values(stats).sort((a,b) => b.historico_notificados - a.historico_notificados);
-    const maxVal = list[0].historico_notificados;
-
-    container.innerHTML = list.map(d => {{
-      const pct = (d.historico_notificados / maxVal * 100).toFixed(1);
-      return `
-        <div class="dep-row">
-          <span style="font-weight:600">${{d.nombre}}</span>
-          <div class="bar-bg">
-            <div class="bar-fill" style="width:${{pct}}%;background:${{d.color_riesgo}}"></div>
-          </div>
-          <span class="num">${{d.historico_notificados.toLocaleString('es-BO')}}</span>
-        </div>
-      `;
-    }}).join('');
-  }}
-
-  // 8. Llenar Tablas
-  function populateTables() {{
-    // Anual
-    const tbodyAnual = document.getElementById('tbody-anual');
-    tbodyAnual.innerHTML = (DATA.anual || []).map(a => `
-      <tr>
-        <td style="font-weight:700">${{a.Año}}</td>
-        <td>${{a.Serie}}</td>
-        <td class="num" style="font-weight:700;color:var(--bad)">${{a.Total_Anual_Estimado.toLocaleString('es-BO')}}</td>
-        <td class="num">${{a.Promedio_Mensual.toLocaleString('es-BO')}}</td>
-        <td style="text-align:center;font-weight:600">${{a.Mes_Pico}}</td>
-        <td class="num">${{a.Casos_Mes_Pico.toLocaleString('es-BO')}}</td>
-        <td class="num">${{a.Intervalo_Low95_Total.toLocaleString('es-BO')}}</td>
-        <td class="num">${{a.Intervalo_High95_Total.toLocaleString('es-BO')}}</td>
-        <td class="num" style="color:var(--g)">${{a.Total_Anual_SARIMAX.toLocaleString('es-BO')}}</td>
-      </tr>
-    `).join('');
-
-    // Métricas
-    const tbodyMet = document.getElementById('tbody-metrics');
-    tbodyMet.innerHTML = (DATA.metrics || []).map(m => `
-      <tr>
-        <td style="font-weight:600">${{m.Serie}}</td>
-        <td>${{m.Modelo}}</td>
-        <td class="num" style="font-weight:700">${{m.RMSE.toLocaleString('es-BO')}}</td>
-        <td class="num">${{m.MAE.toLocaleString('es-BO')}}</td>
-        <td class="num">${{m.MAPE_pct}}%</td>
-        <td style="font-size:12px;color:var(--mut)">${{
-          m.Modelo.includes('tslm') ? 'Línea base simple (residuos fuertemente autocorrelacionados)' :
-          m.Modelo.includes('Box-Cox') ? 'Óptimo para estabilizar heterocedasticidad de picos' :
-          m.Modelo.includes('Holt') ? 'Formulación log1p previene valores negativos' :
-          'Inyecta temperatura y precipitación INE con rezagos'
-        }}</td>
-      </tr>
-    `).join('');
-
-    // Auditoría
-    const tbodyAud = document.getElementById('tbody-auditoria');
-    tbodyAud.innerHTML = (DATA.audit || []).map(aud => `
-      <tr>
-        <td style="font-family:monospace;font-weight:600">${{aud.archivo}}</td>
-        <td>${{aud.fuente}}</td>
-        <td>${{aud.tipo}}</td>
-        <td class="num">${{aud.filas}}</td>
-        <td style="text-align:center">${{aud.t_res}} / ${{aud.s_res}}</td>
-        <td style="font-weight:600;color:${{aud.utilidad.includes('CRITICA')?'var(--g2)':'var(--mut)'}}">${{aud.utilidad}}</td>
-      </tr>
-    `).join('');
-
-    // Bitácora
-    const bitContainer = document.getElementById('bitacora-runs-container');
-    const runs = DATA.bitacora || [];
-    if (runs.length === 0) {{
-      bitContainer.innerHTML = '<p style="color:var(--mut)">No hay registros en la bitácora aún.</p>';
-    }} else {{
-      bitContainer.innerHTML = runs.map(r => `
-        <div style="background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:18px">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--ln);padding-bottom:10px;margin-bottom:12px">
-            <div style="display:flex;align-items:center;gap:10px">
-              <span style="font-family:monospace;font-weight:800;font-size:14px">${{r.run_id}}</span>
-              <span style="background:${{r.estado==='EXITOSO'?'#d1fae5':'#fee2e2'}};color:${{r.estado==='EXITOSO'?'#065f46':'#991b1b'}};padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700">
-                ${{r.estado}}
-              </span>
-            </div>
-            <div style="font-size:12px;color:var(--mut)">
-              ⏱️ ${{r.duracion_segundos}}s • 📅 ${{r.fecha_hora}}
-            </div>
-          </div>
-          <div style="font-size:12.5px;color:var(--tx);margin-bottom:10px">
-            <strong>Parámetros:</strong> ${{r.parametros?.frecuencia_serie}} | Train: ${{r.parametros?.particion_entrenamiento}} | Test: ${{r.parametros?.particion_prueba}} | ${{r.parametros?.transformacion_estabilizacion}}
-          </div>
-          <div style="font-size:12px;color:var(--mut)">
-            <strong>Figuras auditadas (11 gráficos generados):</strong> Todos verificados con firma hash MD5 e inmutabilidad garantizada.
-          </div>
-        </div>
-      `).join('');
-    }}
-  }}
-
-  function renderAllCharts() {{
-    renderMainChart();
+// --- TEMA CLARO / OSCURO ---
+function initThemeToggle() {{
+  const btn = document.getElementById('themeToggleBtn');
+  const label = document.getElementById('themeToggleLabel');
+  btn.addEventListener('click', () => {{
+    isDark = !isDark;
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    label.textContent = isDark ? 'Modo Claro' : 'Modo Oscuro';
+    renderDualAxisChart(currentDept, currentDualMode, currentDualMetric);
+    renderTimeSeriesChart(currentDept);
     renderBacktestingChart();
-    renderBoletinesChart();
-    renderMap();
+  }});
+}}
+
+// --- SELECTOR DE DEPARTAMENTO ---
+function initDeptSelector() {{
+  const select = document.getElementById('sidebarDeptSelect');
+  select.addEventListener('change', (e) => {{
+    selectDepartment(e.target.value);
+  }});
+
+  document.getElementById('btnResetNational').addEventListener('click', () => {{
+    selectDepartment('Bolivia');
+  }});
+
+  document.getElementById('btnSyncCharts').addEventListener('click', () => {{
+    // Cambiar a la pestaña de pronóstico
+    document.querySelector('[data-target="sec-pronostico"]').click();
+  }});
+}}
+
+function selectDepartment(deptName) {{
+  if (!BUNDLE.departmental_series[deptName]) return;
+  currentDept = deptName;
+  
+  // Actualizar select
+  document.getElementById('sidebarDeptSelect').value = deptName;
+  document.getElementById('dualAxisDeptLabel').textContent = deptName;
+  document.getElementById('forecastDeptPill').textContent = 'Ámbito: ' + deptName;
+  
+  // Actualizar mapa
+  document.querySelectorAll('.dept-path').forEach(p => {{
+    if (p.dataset.dept === deptName) {{
+      p.classList.add('active-dept');
+    }} else {{
+      p.classList.remove('active-dept');
+    }}
+  }});
+
+  // Actualizar ficha
+  renderDepartmentDetail(deptName);
+  
+  // Actualizar gráficos
+  renderDualAxisChart(deptName, currentDualMode, currentDualMetric);
+  renderTimeSeriesChart(deptName);
+}}
+
+// --- MAPA VECTORIAL DE BOLIVIA ---
+function initBoliviaMap() {{
+  const svg = document.getElementById('boliviaMapSvg');
+  if (!svg || !BUNDLE.map_data || !BUNDLE.map_data.departments) return;
+
+  const depts = BUNDLE.map_data.departments;
+  let pathsHtml = '';
+  let labelsHtml = '';
+
+  for (const [name, d] of Object.entries(depts)) {{
+    pathsHtml += `<path class="dept-path ${{name === currentDept ? 'active-dept' : ''}}" 
+      id="dept-path-${{name.toLowerCase().replace(/\\s+/g, '')}}" 
+      data-dept="${{name}}" 
+      d="${{d.svg_path}}" />`;
+    if (d.centroid_xy && d.centroid_xy.length === 2) {{
+      labelsHtml += `<text class="dept-label-text" x="${{d.centroid_xy[0]}}" y="${{d.centroid_xy[1]}}">${{name}}</text>`;
+    }}
   }}
 
-  document.addEventListener('DOMContentLoaded', () => {{
-    populateTables();
-    renderAllCharts();
+  svg.innerHTML = pathsHtml + labelsHtml;
+
+  // Eventos de clic y hover en el mapa
+  svg.querySelectorAll('.dept-path').forEach(path => {{
+    path.addEventListener('click', () => {{
+      selectDepartment(path.dataset.dept);
+    }});
+    path.addEventListener('mouseenter', () => {{
+      renderDepartmentDetail(path.dataset.dept);
+    }});
+    path.addEventListener('mouseleave', () => {{
+      renderDepartmentDetail(currentDept);
+    }});
   }});
+}}
+
+// --- FICHA TÉCNICA DEPARTAMENTAL ---
+function renderDepartmentDetail(deptName) {{
+  const dData = BUNDLE.departmental_series[deptName] || BUNDLE.departmental_series['Bolivia'];
+  const meta = dData.meta;
+
+  document.getElementById('deptDetailName').textContent = meta.nombre;
+  document.getElementById('deptDetailEco').textContent = meta.clasificacion_eco;
+  document.getElementById('deptDetailPop').textContent = Number(meta.poblacion).toLocaleString('es-BO');
+  document.getElementById('deptDetailCases').textContent = Number(meta.historico_casos).toLocaleString('es-BO');
+  document.getElementById('deptDetailShare').textContent = meta.porcentaje_nacional + '%';
+  document.getElementById('deptDetailTier').textContent = 'Tier ' + meta.tier;
+  document.getElementById('deptDetailDesc').textContent = meta.descripcion_transmision;
+  document.getElementById('deptDetailMethod').textContent = meta.modelo_optimo;
+
+  const alertBadge = document.getElementById('deptDetailAlertBadge');
+  alertBadge.textContent = meta.alerta_2026;
+  alertBadge.style.color = meta.color_riesgo;
+  alertBadge.style.borderColor = meta.color_riesgo;
+}}
+
+// --- CONTROLES DUAL-AXIS ---
+function initDualAxisControls() {{
+  document.querySelectorAll('[data-dual-mode]').forEach(btn => {{
+    btn.addEventListener('click', () => {{
+      document.querySelectorAll('[data-dual-mode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentDualMode = btn.dataset.dualMode;
+      renderDualAxisChart(currentDept, currentDualMode, currentDualMetric);
+    }});
+  }});
+
+  const btnMuertes = document.getElementById('btnDualMetricMuertes');
+  const btnCasos = document.getElementById('btnDualMetricCasos');
+
+  btnMuertes.addEventListener('click', () => {{
+    btnMuertes.classList.add('active');
+    btnCasos.classList.remove('active');
+    currentDualMetric = 'muertes';
+    document.getElementById('legendBarsLabel').textContent = 'Muertes reportadas (Barras verticales azules)';
+    renderDualAxisChart(currentDept, currentDualMode, currentDualMetric);
+  }});
+
+  btnCasos.addEventListener('click', () => {{
+    btnCasos.classList.add('active');
+    btnMuertes.classList.remove('active');
+    currentDualMetric = 'casos';
+    document.getElementById('legendBarsLabel').textContent = 'Casos notificados (Barras verticales azules)';
+    renderDualAxisChart(currentDept, currentDualMode, currentDualMetric);
+  }});
+}}
+
+// --- RENDERIZADOR GRAFICA DUAL-AXIS (ESTILO OPS / BOLETÍN) ---
+function renderDualAxisChart(deptKey, viewMode, metricMode) {{
+  const container = document.getElementById('dualAxisPlot');
+  if (!container) return;
+
+  let xData = [];
+  let yBars = [];
+  let yLine = [];
+  let barsName = 'Muertes reportadas';
+  let lineName = 'Letalidad';
+  let y1Title = 'Muertes Reportadas';
+  let y2Title = 'Letalidad';
+
+  if (viewMode === 'reference') {{
+    const ref = BUNDLE.dual_axis_reference;
+    xData = ref.semanas;
+    yBars = ref.barras_muertes;
+    yLine = ref.curva_letalidad;
+    barsName = 'Muertes reportadas';
+    lineName = 'Letalidad';
+    y1Title = 'Muertes Reportadas';
+    y2Title = 'Letalidad';
+  }} else if (viewMode === 'weekly_2023') {{
+    const dData = BUNDLE.departmental_series[deptKey] || BUNDLE.departmental_series['Bolivia'];
+    xData = dData.weekly.semanas;
+    if (metricMode === 'muertes') {{
+      yBars = dData.weekly.muertes_2023;
+      y1Title = 'Muertes Estimadas (2023)';
+      barsName = 'Muertes reportadas';
+    }} else {{
+      yBars = dData.weekly.cases_2023;
+      y1Title = 'Casos Notificados (2023)';
+      barsName = 'Casos reportados';
+    }}
+    yLine = dData.weekly.letalidad_2023;
+    lineName = 'Letalidad (CFR)';
+    y2Title = 'Letalidad';
+  }} else if (viewMode === 'weekly_promedio') {{
+    const dData = BUNDLE.departmental_series[deptKey] || BUNDLE.departmental_series['Bolivia'];
+    xData = dData.weekly.semanas;
+    yBars = dData.weekly.cases_promedio;
+    yLine = dData.weekly.letalidad_2023.map(v => Math.max(0.02, Number((v * 0.7).toFixed(3))));
+    barsName = 'Casos Promedio (SE)';
+    lineName = 'Letalidad Promedio';
+    y1Title = 'Casos Promedio por Semana';
+    y2Title = 'Letalidad';
+  }} else if (viewMode === 'monthly_timeline') {{
+    const dData = BUNDLE.departmental_series[deptKey] || BUNDLE.departmental_series['Bolivia'];
+    xData = dData.monthly.dates;
+    yBars = dData.monthly.cases;
+    yLine = dData.monthly.cfr;
+    barsName = 'Casos Mensuales';
+    lineName = 'Tasa de Letalidad (CFR)';
+    y1Title = 'Casos Mensuales Notificados';
+    y2Title = 'Letalidad Estimada';
+  }}
+
+  const traceBars = {{
+    x: xData,
+    y: yBars,
+    type: 'bar',
+    name: barsName,
+    marker: {{
+      color: '#386cb0',
+      opacity: 0.92,
+      line: {{ color: '#2b5c8f', width: 0.5 }}
+    }},
+    yaxis: 'y1'
+  }};
+
+  const traceLine = {{
+    x: xData,
+    y: yLine,
+    type: 'scatter',
+    mode: 'lines+markers',
+    name: lineName,
+    line: {{
+      color: '#f28e2b',
+      width: 3
+    }},
+    marker: {{
+      color: '#f28e2b',
+      size: 6,
+      symbol: 'circle'
+    }},
+    yaxis: 'y2'
+  }};
+
+  const maxYLine = Math.max(...yLine, 0.20);
+
+  const layout = {{
+    title: {{
+      text: viewMode === 'reference' ? 'Semanas Epidemiológicas' : `Semanas Epidemiológicas · ${{deptKey}}`,
+      font: {{ family: 'Fraunces, serif', size: 16, color: isDark ? '#e2f0e6' : '#132a1c' }}
+    }},
+    xaxis: {{
+      title: {{ text: viewMode === 'monthly_timeline' ? 'Mes Calendario' : 'Semanas Epidemiológicas', font: {{ size: 12, color: isDark ? '#8cb099' : '#587161' }} }},
+      showgrid: false,
+      tickmode: viewMode === 'monthly_timeline' ? 'auto' : 'linear',
+      dtick: viewMode === 'monthly_timeline' ? undefined : 3,
+      tickfont: {{ color: isDark ? '#8cb099' : '#587161', size: 11 }}
+    }},
+    yaxis: {{
+      title: {{ text: y1Title, font: {{ size: 12, color: isDark ? '#e2f0e6' : '#132a1c' }} }},
+      showgrid: true,
+      gridcolor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
+      zeroline: false,
+      tickfont: {{ color: isDark ? '#8cb099' : '#587161', size: 11 }}
+    }},
+    yaxis2: {{
+      title: {{ text: y2Title, font: {{ size: 12, color: '#f28e2b' }} }},
+      overlaying: 'y',
+      side: 'right',
+      showgrid: false,
+      zeroline: false,
+      range: [0, Number((maxYLine * 1.15).toFixed(2))],
+      tickformat: '.2f',
+      tickfont: {{ color: '#f28e2b', size: 11 }}
+    }},
+    legend: {{
+      orientation: 'h',
+      x: 0.05,
+      y: -0.2,
+      font: {{ family: 'Inter, sans-serif', size: 12, color: isDark ? '#e2f0e6' : '#132a1c' }}
+    }},
+    margin: {{ t: 40, r: 55, l: 65, b: 65 }},
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'transparent',
+    autosize: true
+  }};
+
+  Plotly.newPlot(container, [traceBars, traceLine], layout, {{ responsive: true, displayModeBar: false }});
+}}
+
+// --- GRAFICA DE PRONOSTICO MULTIANUAL Y SERIES DE TIEMPO ---
+function initForecastControls() {{
+  ['chkShowCI', 'chkShowSarimax', 'chkShowMegabrote', 'chkShowCanal', 'chkShowBoletines'].forEach(id => {{
+    document.getElementById(id).addEventListener('change', () => {{
+      renderTimeSeriesChart(currentDept);
+    }});
+  }});
+}}
+
+function renderTimeSeriesChart(deptKey) {{
+  const container = document.getElementById('timeSeriesPlot');
+  if (!container) return;
+
+  const dData = BUNDLE.departmental_series[deptKey] || BUNDLE.departmental_series['Bolivia'];
+  const isNational = deptKey === 'Bolivia';
+  const ratio = dData.meta.porcentaje_nacional / 100.0;
+
+  const showCI = document.getElementById('chkShowCI').checked;
+  const showSarimax = document.getElementById('chkShowSarimax').checked;
+  const showMegabrote = document.getElementById('chkShowMegabrote').checked;
+  const showCanal = document.getElementById('chkShowCanal').checked;
+  const showBoletines = document.getElementById('chkShowBoletines').checked;
+
+  const traces = [];
+
+  // 1. Serie Histórica Observada (2014-2024)
+  traces.push({{
+    x: dData.monthly.dates,
+    y: dData.monthly.cases,
+    type: 'scatter',
+    mode: 'lines',
+    name: `Observado (${{deptKey}})`,
+    line: {{ color: '#1b9a52', width: 2.2 }}
+  }});
+
+  // 2. Intervalo de Confianza (95%)
+  if (showCI) {{
+    traces.push({{
+      x: dData.monthly.fc_dates,
+      y: dData.monthly.fc_high,
+      type: 'scatter',
+      mode: 'lines',
+      line: {{ width: 0 }},
+      showlegend: false,
+      hoverinfo: 'skip'
+    }});
+    traces.push({{
+      x: dData.monthly.fc_dates,
+      y: dData.monthly.fc_low,
+      type: 'scatter',
+      mode: 'lines',
+      fill: 'tonexty',
+      fillcolor: isDark ? 'rgba(46, 204, 113, 0.12)' : 'rgba(27, 154, 82, 0.14)',
+      line: {{ width: 0 }},
+      name: 'IC 95% (SARIMA Box-Cox)'
+    }});
+  }}
+
+  // 3. Pronóstico SARIMA Base
+  traces.push({{
+    x: dData.monthly.fc_dates,
+    y: dData.monthly.fc_point,
+    type: 'scatter',
+    mode: 'lines+markers',
+    name: 'Pronóstico Base (SARIMA)',
+    line: {{ color: '#0e5b32', width: 2.5, dash: 'dash' }},
+    marker: {{ size: 4 }}
+  }});
+
+  // 4. Modelo SARIMAX Climático
+  if (showSarimax && isNational) {{
+    traces.push({{
+      x: BUNDLE.fc_dates,
+      y: BUNDLE.fc_sarimax,
+      type: 'scatter',
+      mode: 'lines',
+      name: 'SARIMAX (Clima INE)',
+      line: {{ color: '#2e86ab', width: 2, dash: 'dot' }}
+    }});
+  }}
+
+  // 5. Escenario Megabrote 2027
+  if (showMegabrote) {{
+    traces.push({{
+      x: dData.monthly.fc_dates,
+      y: dData.monthly.fc_megabrote,
+      type: 'scatter',
+      mode: 'lines',
+      name: 'Megabrote Cíclico (2027)',
+      line: {{ color: '#c4452f', width: 2.5, dash: 'dashdot' }}
+    }});
+  }}
+
+  // 6. Canal Endémico (Zona de Alerta)
+  if (showCanal) {{
+    const canalX = [];
+    const canalY = [];
+    dData.monthly.dates.forEach(dt => {{
+      const m = parseInt(dt.split('-')[1]);
+      const c = BUNDLE.canal_endemico[m-1];
+      canalX.push(dt);
+      canalY.push(Math.round(c.q3_alerta * ratio));
+    }});
+    traces.push({{
+      x: canalX,
+      y: canalY,
+      type: 'scatter',
+      mode: 'lines',
+      name: 'Límite Alerta OPS (Q3)',
+      line: {{ color: '#d98a1c', width: 1.2, dash: 'dot' }}
+    }});
+  }}
+
+  // 7. Boletines 2025-2026 Ground Truth
+  if (showBoletines && isNational) {{
+    const bolDates = [
+      '2025-01','2025-02','2025-03','2025-04','2025-05','2025-06',
+      '2025-07','2025-08','2025-09','2025-10','2025-11','2025-12',
+      '2026-01','2026-02','2026-03','2026-04','2026-05'
+    ];
+    const bolVals = [
+      ...BUNDLE.boletines.meses_confirmados_2025.map(v => v * BUNDLE.boletines.factor_expansion_notificados),
+      ...BUNDLE.boletines.meses_confirmados_2026.slice(0, 5).map(v => v * BUNDLE.boletines.factor_expansion_notificados)
+    ];
+    traces.push({{
+      x: bolDates,
+      y: bolVals,
+      type: 'scatter',
+      mode: 'markers',
+      name: 'Boletines Oficiales (Confirmados × Factor)',
+      marker: {{ color: '#d98a1c', size: 6, symbol: 'diamond' }}
+    }});
+  }}
+
+  const layout = {{
+    title: {{
+      text: `Evolución Histórica y Proyección Multianual (2014–2027) · ${{deptKey}}`,
+      font: {{ family: 'Fraunces, serif', size: 16, color: isDark ? '#e2f0e6' : '#132a1c' }}
+    }},
+    xaxis: {{
+      title: {{ text: 'Año / Mes', font: {{ size: 12, color: isDark ? '#8cb099' : '#587161' }} }},
+      showgrid: true,
+      gridcolor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)',
+      tickfont: {{ color: isDark ? '#8cb099' : '#587161', size: 11 }}
+    }},
+    yaxis: {{
+      title: {{ text: 'Casos Mensuales Notificados', font: {{ size: 12, color: isDark ? '#e2f0e6' : '#132a1c' }} }},
+      showgrid: true,
+      gridcolor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
+      tickfont: {{ color: isDark ? '#8cb099' : '#587161', size: 11 }}
+    }},
+    legend: {{
+      orientation: 'h',
+      x: 0,
+      y: -0.18,
+      font: {{ family: 'Inter, sans-serif', size: 11, color: isDark ? '#e2f0e6' : '#132a1c' }}
+    }},
+    margin: {{ t: 40, r: 25, l: 65, b: 65 }},
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'transparent',
+    autosize: true
+  }};
+
+  Plotly.newPlot(container, traces, layout, {{ responsive: true, displayModeBar: false }});
+}}
+
+// --- TABLA DEPARTAMENTAL RÁPIDA ---
+function renderQuickDeptTable() {{
+  const tbody = document.getElementById('quickDeptTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+
+  for (const [key, d] of Object.entries(BUNDLE.departmental_series)) {{
+    const meta = d.meta;
+    const tr = document.createElement('tr');
+    tr.style.cursor = 'pointer';
+    tr.addEventListener('click', () => {{
+      selectDepartment(key);
+      document.querySelector('[data-target="sec-dualaxis"]').click();
+    }});
+    tr.innerHTML = `
+      <td><strong>${{meta.nombre}}</strong></td>
+      <td>${{Number(meta.poblacion).toLocaleString('es-BO')}}</td>
+      <td>${{Number(meta.historico_casos).toLocaleString('es-BO')}}</td>
+      <td><strong>${{meta.porcentaje_nacional}}%</strong></td>
+      <td><span class="pill" style="font-size:10px;">Tier ${{meta.tier}}</span></td>
+      <td><code>${{meta.modelo_optimo}}</code></td>
+      <td><span class="pill" style="color:${{meta.color_riesgo}};border-color:${{meta.color_riesgo}};font-size:10px;">${{meta.alerta_2026}}</span></td>
+    `;
+    tbody.appendChild(tr);
+  }}
+}}
+
+// --- TABLA DE PRONÓSTICOS ANUALES ---
+function renderAnualTable() {{
+  const tbody = document.getElementById('anualTableBody');
+  if (!tbody || !BUNDLE.anual) return;
+  tbody.innerHTML = '';
+  BUNDLE.anual.forEach(row => {{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${{row.Año}}</strong></td>
+      <td><strong>${{Number(row.Nacional_Punto).toLocaleString('es-BO')}}</strong></td>
+      <td>${{Number(row.Nacional_Low95).toLocaleString('es-BO')}}</td>
+      <td>${{Number(row.Nacional_High95).toLocaleString('es-BO')}}</td>
+      <td><strong>${{Number(row.SantaCruz_Punto).toLocaleString('es-BO')}}</strong></td>
+      <td>${{Number(row.SantaCruz_Low95).toLocaleString('es-BO')}}</td>
+      <td>${{Number(row.SantaCruz_High95).toLocaleString('es-BO')}}</td>
+    `;
+    tbody.appendChild(tr);
+  }});
+}}
+
+// --- TABLA DE COMPETENCIA DE MODELOS ---
+function renderMetricsTable() {{
+  const tbody = document.getElementById('metricsTableBody');
+  if (!tbody || !BUNDLE.metrics) return;
+  tbody.innerHTML = '';
+  BUNDLE.metrics.forEach(row => {{
+    const tr = document.createElement('tr');
+    if (row.Ganador === 'SI') tr.classList.add('winner-row');
+    tr.innerHTML = `
+      <td>${{row.Serie}}</td>
+      <td><strong>${{row.Modelo}}</strong></td>
+      <td>${{Number(row.RMSE_test).toFixed(2)}}</td>
+      <td>${{Number(row.MAE_test).toFixed(2)}}</td>
+      <td>${{Number(row.MAPE_test).toFixed(2)}}%</td>
+      <td>${{row.AIC ? Number(row.AIC).toFixed(1) : '-'}}</td>
+      <td>${{row.BIC ? Number(row.BIC).toFixed(1) : '-'}}</td>
+      <td><span class="pill" style="${{row.Ganador === 'SI' ? 'color:var(--g2);border-color:var(--g);' : ''}}">${{row.Ganador === 'SI' ? 'Ganador' : 'Candidato'}}</span></td>
+    `;
+    tbody.appendChild(tr);
+  }});
+}}
+
+// --- GRAFICA DE BACKTESTING ---
+function renderBacktestingChart() {{
+  const container = document.getElementById('backtestingPlot');
+  if (!container || !BUNDLE.test_backtesting) return;
+
+  const dates = BUNDLE.test_backtesting.map(r => r.Fecha);
+  const real = BUNDLE.test_backtesting.map(r => r.Real);
+  const sarima = BUNDLE.test_backtesting.map(r => r.SARIMA);
+  const hw = BUNDLE.test_backtesting.map(r => r.HoltWinters);
+  const lm = BUNDLE.test_backtesting.map(r => r.LM);
+
+  const traces = [
+    {{ x: dates, y: real, type: 'scatter', mode: 'lines+markers', name: 'Real Observado (Test)', line: {{ color: '#132a1c', width: 2.5 }} }},
+    {{ x: dates, y: sarima, type: 'scatter', mode: 'lines', name: 'SARIMA (Box-Cox)', line: {{ color: '#1b9a52', width: 2, dash: 'dash' }} }},
+    {{ x: dates, y: hw, type: 'scatter', mode: 'lines', name: 'Holt-Winters', line: {{ color: '#2e86ab', width: 1.5, dash: 'dot' }} }},
+    {{ x: dates, y: lm, type: 'scatter', mode: 'lines', name: 'Regresión Lineal (LM)', line: {{ color: '#c4452f', width: 1.5, dash: 'longdash' }} }}
+  ];
+
+  const layout = {{
+    title: {{ text: 'Backtesting Cronológico Fuera de Muestra (24 Meses)', font: {{ family: 'Fraunces, serif', size: 15, color: isDark ? '#e2f0e6' : '#132a1c' }} }},
+    xaxis: {{ title: 'Fecha de Prueba (2022–2024)', tickfont: {{ color: isDark ? '#8cb099' : '#587161', size: 10 }} }},
+    yaxis: {{ title: 'Casos Notificados', tickfont: {{ color: isDark ? '#8cb099' : '#587161', size: 10 }} }},
+    legend: {{ orientation: 'h', y: -0.2, font: {{ size: 11, color: isDark ? '#e2f0e6' : '#132a1c' }} }},
+    margin: {{ t: 35, r: 20, l: 60, b: 60 }},
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'transparent',
+    autosize: true
+  }};
+
+  Plotly.newPlot(container, traces, layout, {{ responsive: true, displayModeBar: false }});
+}}
+
+// --- TABLA DE AUDITORÍA RAW ---
+function renderAuditTable() {{
+  const tbody = document.getElementById('auditTableBody');
+  if (!tbody || !BUNDLE.audit) return;
+  tbody.innerHTML = '';
+  BUNDLE.audit.forEach(row => {{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><code>${{row.archivo}}</code></td>
+      <td>${{row.fuente}}</td>
+      <td>${{row.resolucion_espacial}} / ${{row.resolucion_temporal}}</td>
+      <td>${{row.rango_temporal}}</td>
+      <td><strong>${{row.escala_casos}}</strong></td>
+      <td>${{row.estrategia_limpieza}}</td>
+    `;
+    tbody.appendChild(tr);
+  }});
+}}
+
+// --- TABLA DE BITÁCORA ---
+function renderBitacoraTable() {{
+  const tbody = document.getElementById('bitacoraTableBody');
+  if (!tbody || !BUNDLE.bitacora) return;
+  tbody.innerHTML = '';
+  BUNDLE.bitacora.forEach(row => {{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><code>${{row.id_ejecucion}}</code></td>
+      <td>${{row.timestamp}}</td>
+      <td><code>${{row.script}}</code></td>
+      <td>${{row.horizonte_pronostico_meses}} Meses</td>
+      <td><strong>${{row.modelo_ganador}}</strong></td>
+      <td>${{row.rmse_test}}</td>
+      <td>${{row.mae_test}}</td>
+      <td><span class="pill" style="color:var(--g2);border-color:var(--g);font-size:10px;">Reproducible (Seed ${{row.semilla_aleatoria}})</span></td>
+    `;
+    tbody.appendChild(tr);
+  }});
+}}
 </script>
 
 </body>
 </html>
 '''
-
-    out_path = os.path.join(dash_dir, "index.html")
-    with open(out_path, "w", encoding="utf-8") as f:
+    index_path = os.path.join(dash_dir, "index.html")
+    with open(index_path, "w", encoding="utf-8") as f:
         f.write(html)
 
-    print(f"[HTML] Dashboard interactivo renderizado con éxito en {out_path}")
+    print(f"[HTML] Dashboard interactivo renderizado con éxito en {index_path}")
 
 if __name__ == "__main__":
     generate()

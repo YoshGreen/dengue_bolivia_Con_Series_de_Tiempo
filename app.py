@@ -97,7 +97,7 @@ def get_metricas():
     if not os.path.exists(metricas_path):
         raise HTTPException(status_code=404, detail="Archivo de métricas no encontrado.")
     
-    df = pd.read_csv(metricas_path)
+    df = pd.read_csv(metricas_path).fillna('')
     return df.to_dict(orient="records")
 
 
@@ -108,7 +108,7 @@ def get_pronostico_anual():
     if not os.path.exists(pron_path):
         raise HTTPException(status_code=404, detail="Archivo de pronóstico anual no encontrado.")
     
-    df = pd.read_csv(pron_path)
+    df = pd.read_csv(pron_path).fillna('')
     return df.to_dict(orient="records")
 
 
@@ -119,7 +119,7 @@ def get_auditoria():
     if not os.path.exists(aud_path):
         raise HTTPException(status_code=404, detail="Archivo de auditoría no encontrado.")
     
-    df = pd.read_csv(aud_path)
+    df = pd.read_csv(aud_path).fillna('')
     return df.to_dict(orient="records")
 
 
