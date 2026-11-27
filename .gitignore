@@ -1,0 +1,40 @@
+# R local packages and temp
+.Rhistory
+.RData
+.Rproj.user/
+r_libs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+env/
+.env
+
+# LaTeX temp files (keep PDF)
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.synctex.gz
+report/*.fdb_latexmk
+report/*.fls
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Reference folder (optional)
+dengue-bolivia/
+
+# Datasets globales OpenDengue (>100MB que exceden el límite estricto de GitHub)
+data/raw/Temporal_extract*
+data/raw/Spatial_extract*
+data/raw/master-repo-main/
+*.zip
+*.tar.gz
+

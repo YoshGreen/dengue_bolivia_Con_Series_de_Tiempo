@@ -1,0 +1,2 @@
+run_id,fecha_hora,estado,duracion_seg,mejor_modelo,rmse_nacional,mae_nacional,pred_2025,pred_2026,pred_2027,total_figuras
+RUN-20261126-203407,2026-11-26 20:34:07,EXITOSO,185.4,1. Regresión Lineal (tslm),10832.36,5458.89,43285,63675,50777,11

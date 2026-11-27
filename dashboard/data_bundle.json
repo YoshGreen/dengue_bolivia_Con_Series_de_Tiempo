@@ -1,0 +1,2502 @@
+{
+  "hist_dates": [
+    "2014-01",
+    "2014-02",
+    "2014-03",
+    "2014-04",
+    "2014-05",
+    "2014-06",
+    "2014-07",
+    "2014-08",
+    "2014-09",
+    "2014-10",
+    "2014-11",
+    "2014-12",
+    "2015-01",
+    "2015-02",
+    "2015-03",
+    "2015-04",
+    "2015-05",
+    "2015-06",
+    "2015-07",
+    "2015-08",
+    "2015-09",
+    "2015-10",
+    "2015-11",
+    "2015-12",
+    "2016-01",
+    "2016-02",
+    "2016-03",
+    "2016-04",
+    "2016-05",
+    "2016-06",
+    "2016-07",
+    "2016-08",
+    "2016-09",
+    "2016-10",
+    "2016-11",
+    "2016-12",
+    "2017-01",
+    "2017-02",
+    "2017-03",
+    "2017-04",
+    "2017-05",
+    "2017-06",
+    "2017-07",
+    "2017-08",
+    "2017-09",
+    "2017-10",
+    "2017-11",
+    "2017-12",
+    "2018-01",
+    "2018-02",
+    "2018-03",
+    "2018-04",
+    "2018-05",
+    "2018-06",
+    "2018-07",
+    "2018-08",
+    "2018-09",
+    "2018-10",
+    "2018-11",
+    "2018-12",
+    "2019-01",
+    "2019-02",
+    "2019-03",
+    "2019-04",
+    "2019-05",
+    "2019-06",
+    "2019-07",
+    "2019-08",
+    "2019-09",
+    "2019-10",
+    "2019-11",
+    "2019-12",
+    "2020-01",
+    "2020-02",
+    "2020-03",
+    "2020-04",
+    "2020-05",
+    "2020-06",
+    "2020-07",
+    "2020-08",
+    "2020-09",
+    "2020-10",
+    "2020-11",
+    "2020-12",
+    "2021-01",
+    "2021-02",
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12",
+    "2022-01",
+    "2022-02",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-08",
+    "2022-09",
+    "2022-10",
+    "2022-11",
+    "2022-12",
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12"
+  ],
+  "hist_nat": [
+    2232.0,
+    4138.0,
+    6964.0,
+    4515.0,
+    2695.0,
+    1041.0,
+    441.0,
+    331.0,
+    275.0,
+    340.0,
+    198.0,
+    301.0,
+    719.0,
+    1378.0,
+    5456.0,
+    7663.0,
+    4760.0,
+    2011.0,
+    367.0,
+    356.0,
+    505.0,
+    821.0,
+    1702.0,
+    1361.0,
+    5574.0,
+    11050.0,
+    6284.0,
+    4496.0,
+    1275.0,
+    308.0,
+    191.0,
+    205.0,
+    162.0,
+    422.0,
+    1149.0,
+    1270.0,
+    1377.0,
+    1615.0,
+    2294.0,
+    1981.0,
+    1068.0,
+    245.0,
+    217.0,
+    200.0,
+    167.0,
+    182.0,
+    281.0,
+    296.0,
+    519.0,
+    836.0,
+    1096.0,
+    1345.0,
+    775.0,
+    133.0,
+    151.0,
+    120.0,
+    106.0,
+    319.0,
+    679.0,
+    1518.0,
+    1627.0,
+    2049.0,
+    1596.0,
+    2114.0,
+    1438.0,
+    960.0,
+    1009.0,
+    557.0,
+    835.0,
+    1143.0,
+    2427.0,
+    4232.0,
+    26468.0,
+    40751.0,
+    29526.0,
+    7985.0,
+    2999.0,
+    743.0,
+    222.0,
+    201.0,
+    169.0,
+    334.0,
+    815.0,
+    1134.0,
+    1167.0,
+    1005.0,
+    1603.0,
+    1060.0,
+    682.0,
+    354.0,
+    337.0,
+    296.0,
+    235.0,
+    379.0,
+    824.0,
+    1005.0,
+    1087.0,
+    1287.0,
+    1962.0,
+    1939.0,
+    1682.0,
+    749.0,
+    765.0,
+    572.0,
+    520.0,
+    878.0,
+    1582.0,
+    3521.0,
+    27048.0,
+    41128.0,
+    35435.0,
+    21633.0,
+    8580.0,
+    1956.0,
+    1096.0,
+    1021.0,
+    607.0,
+    1929.0,
+    2175.0,
+    5750.0,
+    6751.0,
+    5811.0,
+    11329.0,
+    8782.0,
+    5513.0,
+    2142.0,
+    653.0,
+    802.0,
+    1338.0,
+    1415.0,
+    2085.0,
+    2849.0
+  ],
+  "hist_sc": [
+    1335.0,
+    2848.0,
+    5395.0,
+    3625.0,
+    2079.0,
+    679.0,
+    215.0,
+    199.0,
+    152.0,
+    27.0,
+    33.0,
+    45.0,
+    310.0,
+    916.0,
+    4626.0,
+    6524.0,
+    3830.0,
+    1499.0,
+    202.0,
+    140.0,
+    109.0,
+    132.0,
+    332.0,
+    386.0,
+    802.0,
+    3280.0,
+    3134.0,
+    2676.0,
+    728.0,
+    182.0,
+    57.0,
+    76.0,
+    53.0,
+    136.0,
+    201.0,
+    215.0,
+    400.0,
+    413.0,
+    894.0,
+    998.0,
+    726.0,
+    126.0,
+    111.0,
+    73.0,
+    86.0,
+    75.0,
+    150.0,
+    140.0,
+    194.0,
+    346.0,
+    535.0,
+    919.0,
+    519.0,
+    82.0,
+    72.0,
+    64.0,
+    59.0,
+    119.0,
+    184.0,
+    163.0,
+    297.0,
+    236.0,
+    152.0,
+    260.0,
+    354.0,
+    303.0,
+    384.0,
+    193.0,
+    195.0,
+    177.0,
+    286.0,
+    1006.0,
+    19164.0,
+    32637.0,
+    21208.0,
+    4130.0,
+    1007.0,
+    229.0,
+    61.0,
+    92.0,
+    55.0,
+    113.0,
+    233.0,
+    362.0,
+    265.0,
+    171.0,
+    183.0,
+    80.0,
+    109.0,
+    59.0,
+    104.0,
+    60.0,
+    84.0,
+    100.0,
+    173.0,
+    286.0,
+    336.0,
+    159.0,
+    313.0,
+    641.0,
+    760.0,
+    352.0,
+    322.0,
+    238.0,
+    185.0,
+    360.0,
+    655.0,
+    1563.0,
+    22171.0,
+    32350.0,
+    23482.0,
+    13441.0,
+    5737.0,
+    1164.0,
+    677.0,
+    751.0,
+    372.0,
+    1196.0,
+    1349.0,
+    3566.0,
+    4187.0,
+    3604.0,
+    7026.0,
+    5447.0,
+    3419.0,
+    1328.0,
+    405.0,
+    497.0,
+    830.0,
+    878.0,
+    1293.0,
+    1767.0
+  ],
+  "fc_dates": [
+    "2025-01-01",
+    "2025-02-01",
+    "2025-03-01",
+    "2025-04-01",
+    "2025-05-01",
+    "2025-06-01",
+    "2025-07-01",
+    "2025-08-01",
+    "2025-09-01",
+    "2025-10-01",
+    "2025-11-01",
+    "2025-12-01",
+    "2026-01-01",
+    "2026-02-01",
+    "2026-03-01",
+    "2026-04-01",
+    "2026-05-01",
+    "2026-06-01",
+    "2026-07-01",
+    "2026-08-01",
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01",
+    "2027-01-01",
+    "2027-02-01",
+    "2027-03-01",
+    "2027-04-01",
+    "2027-05-01",
+    "2027-06-01",
+    "2027-07-01",
+    "2027-08-01",
+    "2027-09-01",
+    "2027-10-01",
+    "2027-11-01",
+    "2027-12-01"
+  ],
+  "fc_nat": [
+    5542,
+    6240,
+    8885,
+    7082,
+    4382,
+    1491,
+    844,
+    796,
+    746,
+    1364,
+    1967,
+    3946,
+    9616,
+    10480,
+    14827,
+    10844,
+    5917,
+    1858,
+    838,
+    867,
+    851,
+    1547,
+    2081,
+    3949,
+    7038,
+    7175,
+    11312,
+    8700,
+    5199,
+    1798,
+    774,
+    821,
+    935,
+    1438,
+    2042,
+    3545
+  ],
+  "fc_nat_low": [
+    1653,
+    1291,
+    1347,
+    1017,
+    680,
+    307,
+    197,
+    184,
+    173,
+    262,
+    334,
+    525,
+    863,
+    870,
+    1028,
+    841,
+    579,
+    275,
+    159,
+    162,
+    160,
+    239,
+    290,
+    435,
+    583,
+    565,
+    708,
+    598,
+    438,
+    226,
+    129,
+    134,
+    145,
+    192,
+    240,
+    336
+  ],
+  "fc_nat_high": [
+    28738,
+    69749,
+    229550,
+    216675,
+    105586,
+    16910,
+    7174,
+    6889,
+    6450,
+    18246,
+    36528,
+    155345,
+    2058535,
+    3504757,
+    17838497,
+    5623267,
+    813356,
+    51449,
+    11552,
+    12428,
+    12118,
+    37701,
+    70153,
+    318952,
+    2399579,
+    3348705,
+    35601051,
+    11271042,
+    1589697,
+    85982,
+    15103,
+    17137,
+    22360,
+    55725,
+    127189,
+    572312
+  ],
+  "fc_sc": [
+    3327,
+    2770,
+    3124,
+    2287,
+    1435,
+    430,
+    240,
+    210,
+    187,
+    261,
+    418,
+    676,
+    1485,
+    1439,
+    1887,
+    1600,
+    1123,
+    372,
+    218,
+    195,
+    177,
+    251,
+    404,
+    658,
+    1451,
+    1415,
+    1862,
+    1584,
+    1115,
+    370,
+    217,
+    195,
+    177,
+    250,
+    404,
+    658
+  ],
+  "fc_sarimax": [
+    3000,
+    3193,
+    3790,
+    3035,
+    2323,
+    1767,
+    1056,
+    1026,
+    1159,
+    1847,
+    2010,
+    2437,
+    2759,
+    2896,
+    3259,
+    2915,
+    2366,
+    1364,
+    1053,
+    1354,
+    1456,
+    1929,
+    2383,
+    2666,
+    2727,
+    2671,
+    2608,
+    2471,
+    2084,
+    1442,
+    1124,
+    1152,
+    1397,
+    1979,
+    2448,
+    2689
+  ],
+  "fc_megabrote_2027": [
+    5542,
+    6240,
+    8885,
+    7082,
+    4382,
+    1491,
+    844,
+    796,
+    746,
+    1364,
+    1967,
+    3946,
+    9616,
+    10480,
+    14827,
+    10844,
+    5917,
+    1858,
+    838,
+    867,
+    1149,
+    2088,
+    2809,
+    5331,
+    18500,
+    31000,
+    38500,
+    21000,
+    8200,
+    2100,
+    950,
+    780,
+    850,
+    1400,
+    2300,
+    4500
+  ],
+  "canal_endemico": [
+    {
+      "mes_num": 1,
+      "mes_nombre": "Enero",
+      "q1_exito": 1127.0,
+      "mediana_seguridad": 1627.0,
+      "q3_alerta": 6162.5,
+      "zona_epidemia": 27048.0
+    },
+    {
+      "mes_num": 2,
+      "mes_nombre": "Febrero",
+      "q1_exito": 1332.5,
+      "mediana_seguridad": 2049.0,
+      "q3_alerta": 8430.5,
+      "zona_epidemia": 41128.0
+    },
+    {
+      "mes_num": 3,
+      "mes_nombre": "Marzo",
+      "q1_exito": 1782.5,
+      "mediana_seguridad": 5456.0,
+      "q3_alerta": 9146.5,
+      "zona_epidemia": 35435.0
+    },
+    {
+      "mes_num": 4,
+      "mes_nombre": "Abril",
+      "q1_exito": 1960.0,
+      "mediana_seguridad": 4496.0,
+      "q3_alerta": 7824.0,
+      "zona_epidemia": 21633.0
+    },
+    {
+      "mes_num": 5,
+      "mes_nombre": "Mayo",
+      "q1_exito": 1171.5,
+      "mediana_seguridad": 1682.0,
+      "q3_alerta": 3879.5,
+      "zona_epidemia": 8580.0
+    },
+    {
+      "mes_num": 6,
+      "mes_nombre": "Junio",
+      "q1_exito": 331.0,
+      "mediana_seguridad": 749.0,
+      "q3_alerta": 1498.5,
+      "zona_epidemia": 2142.0
+    },
+    {
+      "mes_num": 7,
+      "mes_nombre": "Julio",
+      "q1_exito": 219.5,
+      "mediana_seguridad": 367.0,
+      "q3_alerta": 709.0,
+      "zona_epidemia": 1096.0
+    },
+    {
+      "mes_num": 8,
+      "mes_nombre": "Agosto",
+      "q1_exito": 203.0,
+      "mediana_seguridad": 331.0,
+      "q3_alerta": 564.5,
+      "zona_epidemia": 1021.0
+    },
+    {
+      "mes_num": 9,
+      "mes_nombre": "Septiembre",
+      "q1_exito": 168.0,
+      "mediana_seguridad": 275.0,
+      "q3_alerta": 563.5,
+      "zona_epidemia": 1338.0
+    },
+    {
+      "mes_num": 10,
+      "mes_nombre": "Octubre",
+      "q1_exito": 337.0,
+      "mediana_seguridad": 422.0,
+      "q3_alerta": 1010.5,
+      "zona_epidemia": 1929.0
+    },
+    {
+      "mes_num": 11,
+      "mes_nombre": "Noviembre",
+      "q1_exito": 747.0,
+      "mediana_seguridad": 1149.0,
+      "q3_alerta": 1893.5,
+      "zona_epidemia": 2427.0
+    },
+    {
+      "mes_num": 12,
+      "mes_nombre": "Diciembre",
+      "q1_exito": 1069.5,
+      "mediana_seguridad": 1361.0,
+      "q3_alerta": 3185.0,
+      "zona_epidemia": 5750.0
+    }
+  ],
+  "test_backtesting": [
+    {
+      "Fecha": "2023-01-01",
+      "Casos": 27048.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2023-02-01",
+      "Casos": 41128.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2023-03-01",
+      "Casos": 35435.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2023-04-01",
+      "Casos": 21633.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2023-05-01",
+      "Casos": 8580.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2023-06-01",
+      "Casos": 1956.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2023-07-01",
+      "Casos": 1096.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2023-08-01",
+      "Casos": 1021.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2023-09-01",
+      "Casos": 607.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2023-10-01",
+      "Casos": 1929.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2023-11-01",
+      "Casos": 2175.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2023-12-01",
+      "Casos": 5750.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2024-01-01",
+      "Casos": 6751.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2024-02-01",
+      "Casos": 5811.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2024-03-01",
+      "Casos": 11329.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2024-04-01",
+      "Casos": 8782.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2024-05-01",
+      "Casos": 5513.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2024-06-01",
+      "Casos": 2142.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2024-07-01",
+      "Casos": 653.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2024-08-01",
+      "Casos": 802.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2024-09-01",
+      "Casos": 1338.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2024-10-01",
+      "Casos": 1415.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2024-11-01",
+      "Casos": 2085.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2024-12-01",
+      "Casos": 2849.0,
+      "Modelo": "Observado Real"
+    },
+    {
+      "Fecha": "2023-01-01",
+      "Casos": 5125.98611111111,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2023-02-01",
+      "Casos": 7719.20833333333,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2023-03-01",
+      "Casos": 6904.98611111111,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2023-04-01",
+      "Casos": 4273.54166666667,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2023-05-01",
+      "Casos": 2526.43055555556,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2023-06-01",
+      "Casos": 1323.09722222222,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2023-07-01",
+      "Casos": 1007.09722222222,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2023-08-01",
+      "Casos": 911.319444444443,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2023-09-01",
+      "Casos": 926.430555555556,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2023-10-01",
+      "Casos": 1131.31944444445,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2023-11-01",
+      "Casos": 1668.98611111111,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2023-12-01",
+      "Casos": 2222.43055555555,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2024-01-01",
+      "Casos": 5245.18333333333,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2024-02-01",
+      "Casos": 7838.40555555556,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2024-03-01",
+      "Casos": 7024.18333333333,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2024-04-01",
+      "Casos": 4392.73888888889,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2024-05-01",
+      "Casos": 2645.62777777778,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2024-06-01",
+      "Casos": 1442.29444444444,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2024-07-01",
+      "Casos": 1126.29444444444,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2024-08-01",
+      "Casos": 1030.51666666667,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2024-09-01",
+      "Casos": 1045.62777777778,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2024-10-01",
+      "Casos": 1250.51666666667,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2024-11-01",
+      "Casos": 1788.18333333334,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2024-12-01",
+      "Casos": 2341.62777777778,
+      "Modelo": "1. Regresión Lineal"
+    },
+    {
+      "Fecha": "2023-01-01",
+      "Casos": 3064.59741941769,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2023-02-01",
+      "Casos": 3365.51927824819,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2023-03-01",
+      "Casos": 4530.04391702371,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2023-04-01",
+      "Casos": 4190.05941007901,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2023-05-01",
+      "Casos": 3841.67197529581,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2023-06-01",
+      "Casos": 2019.03492020361,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2023-07-01",
+      "Casos": 1819.93077716927,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2023-08-01",
+      "Casos": 1429.68947865388,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2023-09-01",
+      "Casos": 1310.53382340912,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2023-10-01",
+      "Casos": 2237.87748351023,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2023-11-01",
+      "Casos": 4058.63066928256,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2023-12-01",
+      "Casos": 5084.44490896365,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2024-01-01",
+      "Casos": 4425.441450741,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2024-02-01",
+      "Casos": 4859.94500979423,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2024-03-01",
+      "Casos": 6541.4117603972,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2024-04-01",
+      "Casos": 6050.50532088316,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2024-05-01",
+      "Casos": 5547.46582441379,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2024-06-01",
+      "Casos": 2915.74511666049,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2024-07-01",
+      "Casos": 2628.25699895817,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2024-08-01",
+      "Casos": 2064.78436272807,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2024-09-01",
+      "Casos": 1892.73452731106,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2024-10-01",
+      "Casos": 3231.73370252995,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2024-11-01",
+      "Casos": 5860.73427580231,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2024-12-01",
+      "Casos": 7341.91593472582,
+      "Modelo": "2. Holt-Winters"
+    },
+    {
+      "Fecha": "2023-01-01",
+      "Casos": 4420.44842669656,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2023-02-01",
+      "Casos": 4082.24586958666,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2023-03-01",
+      "Casos": 5611.17225614809,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2023-04-01",
+      "Casos": 3238.76129223605,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2023-05-01",
+      "Casos": 1857.71333936776,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2023-06-01",
+      "Casos": 694.931723418377,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2023-07-01",
+      "Casos": 481.649016843469,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2023-08-01",
+      "Casos": 391.261099412679,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2023-09-01",
+      "Casos": 319.84222063496,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2023-10-01",
+      "Casos": 552.288464057091,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2023-11-01",
+      "Casos": 1172.61457465536,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2023-12-01",
+      "Casos": 1773.66630393079,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2024-01-01",
+      "Casos": 1947.18779949665,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2024-02-01",
+      "Casos": 1938.27538780458,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2024-03-01",
+      "Casos": 2889.96769675908,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2024-04-01",
+      "Casos": 2121.88264052154,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2024-05-01",
+      "Casos": 1450.78494574274,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2024-06-01",
+      "Casos": 623.924241151765,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2024-07-01",
+      "Casos": 538.755975524315,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2024-08-01",
+      "Casos": 431.229471721075,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2024-09-01",
+      "Casos": 361.770162267878,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2024-10-01",
+      "Casos": 608.450157382555,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2024-11-01",
+      "Casos": 1226.61048610116,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2024-12-01",
+      "Casos": 2000.73063033876,
+      "Modelo": "3. SARIMA (Box-Cox)"
+    },
+    {
+      "Fecha": "2023-01-01",
+      "Casos": 3214.94471004812,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2023-02-01",
+      "Casos": 2687.13212794844,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2023-03-01",
+      "Casos": 2026.70742148152,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2023-04-01",
+      "Casos": 1602.35495829544,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2023-05-01",
+      "Casos": 1079.59972486302,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2023-06-01",
+      "Casos": 652.228361164972,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2023-07-01",
+      "Casos": 517.003046350751,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2023-08-01",
+      "Casos": 467.093346642762,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2023-09-01",
+      "Casos": 579.888504661539,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2023-10-01",
+      "Casos": 994.111336424423,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2023-11-01",
+      "Casos": 1563.37905817226,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2023-12-01",
+      "Casos": 2009.39630676259,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2024-01-01",
+      "Casos": 1807.88857226725,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2024-02-01",
+      "Casos": 1764.75512563184,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2024-03-01",
+      "Casos": 1410.1455460395,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2024-04-01",
+      "Casos": 1434.51043435248,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2024-05-01",
+      "Casos": 1245.12447522332,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2024-06-01",
+      "Casos": 708.232802685024,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2024-07-01",
+      "Casos": 684.432419111678,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2024-08-01",
+      "Casos": 482.93172601415,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2024-09-01",
+      "Casos": 668.850383471404,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2024-10-01",
+      "Casos": 1038.38890474733,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2024-11-01",
+      "Casos": 1265.42639823693,
+      "Modelo": "4. SARIMAX Climático"
+    },
+    {
+      "Fecha": "2024-12-01",
+      "Casos": 1308.33399083245,
+      "Modelo": "4. SARIMAX Climático"
+    }
+  ],
+  "boletines": {
+    "semanas_2025": [
+      {
+        "semana_epidemiologica": 1,
+        "casos_confirmados": 63,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 2,
+        "casos_confirmados": 91,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 3,
+        "casos_confirmados": 77,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 4,
+        "casos_confirmados": 81,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 5,
+        "casos_confirmados": 79,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 6,
+        "casos_confirmados": 96,
+        "origen_valor": "anotacion_visible_y_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 7,
+        "casos_confirmados": 80,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 8,
+        "casos_confirmados": 56,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 9,
+        "casos_confirmados": 50,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 10,
+        "casos_confirmados": 45,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 11,
+        "casos_confirmados": 61,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 12,
+        "casos_confirmados": 45,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 13,
+        "casos_confirmados": 60,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 14,
+        "casos_confirmados": 56,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 15,
+        "casos_confirmados": 38,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 16,
+        "casos_confirmados": 26,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 17,
+        "casos_confirmados": 26,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 18,
+        "casos_confirmados": 34,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 19,
+        "casos_confirmados": 28,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 20,
+        "casos_confirmados": 33,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 21,
+        "casos_confirmados": 23,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 22,
+        "casos_confirmados": 22,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 23,
+        "casos_confirmados": 12,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 24,
+        "casos_confirmados": 8,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 25,
+        "casos_confirmados": 10,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 26,
+        "casos_confirmados": 8,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 27,
+        "casos_confirmados": 5,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 28,
+        "casos_confirmados": 3,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 29,
+        "casos_confirmados": 6,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 30,
+        "casos_confirmados": 0,
+        "origen_valor": "sin_barra_visible; interpretado_como_cero"
+      },
+      {
+        "semana_epidemiologica": 31,
+        "casos_confirmados": 3,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 32,
+        "casos_confirmados": 6,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 33,
+        "casos_confirmados": 3,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 34,
+        "casos_confirmados": 2,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 35,
+        "casos_confirmados": 6,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 36,
+        "casos_confirmados": 5,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 37,
+        "casos_confirmados": 2,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 38,
+        "casos_confirmados": 3,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 39,
+        "casos_confirmados": 2,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 40,
+        "casos_confirmados": 0,
+        "origen_valor": "sin_barra_visible; interpretado_como_cero"
+      },
+      {
+        "semana_epidemiologica": 41,
+        "casos_confirmados": 4,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 42,
+        "casos_confirmados": 4,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 43,
+        "casos_confirmados": 2,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 44,
+        "casos_confirmados": 6,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 45,
+        "casos_confirmados": 4,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 46,
+        "casos_confirmados": 8,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 47,
+        "casos_confirmados": 6,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 48,
+        "casos_confirmados": 14,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 49,
+        "casos_confirmados": 8,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 50,
+        "casos_confirmados": 6,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 51,
+        "casos_confirmados": 12,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 52,
+        "casos_confirmados": 16,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 53,
+        "casos_confirmados": 11,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      }
+    ],
+    "semanas_2026": [
+      {
+        "semana_epidemiologica": 1,
+        "casos_confirmados": 19,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 2,
+        "casos_confirmados": 16,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 3,
+        "casos_confirmados": 15,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 4,
+        "casos_confirmados": 22,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 5,
+        "casos_confirmados": 31,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 6,
+        "casos_confirmados": 26,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 7,
+        "casos_confirmados": 27,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 8,
+        "casos_confirmados": 42,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 9,
+        "casos_confirmados": 37,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 10,
+        "casos_confirmados": 45,
+        "origen_valor": "anotacion_visible_45"
+      },
+      {
+        "semana_epidemiologica": 11,
+        "casos_confirmados": 34,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 12,
+        "casos_confirmados": 42,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 13,
+        "casos_confirmados": 23,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 14,
+        "casos_confirmados": 24,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 15,
+        "casos_confirmados": 25,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 16,
+        "casos_confirmados": 32,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 17,
+        "casos_confirmados": 21,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 18,
+        "casos_confirmados": 26,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 19,
+        "casos_confirmados": 16,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 20,
+        "casos_confirmados": 10,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 21,
+        "casos_confirmados": 4,
+        "origen_valor": "estimacion_visual_por_altura_de_barra"
+      },
+      {
+        "semana_epidemiologica": 22,
+        "casos_confirmados": 8,
+        "origen_valor": "anotacion_visible_8"
+      }
+    ],
+    "meses_confirmados_2025": [
+      312,
+      311,
+      261,
+      146,
+      140,
+      38,
+      17,
+      17,
+      12,
+      16,
+      32,
+      53
+    ],
+    "meses_confirmados_2026": [
+      72,
+      126,
+      181,
+      102,
+      64,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total_confirmados_2025": 1355,
+    "total_confirmados_2026_se22": 545,
+    "factor_expansion_notificados": 32.0
+  },
+  "dept_stats": {
+    "Santa Cruz": {
+      "nombre": "Santa Cruz",
+      "capital": "Santa Cruz de la Sierra",
+      "poblacion": 3115000,
+      "historico_notificados": 282270,
+      "porcentaje_nacional": 62.02,
+      "confirmados_2026_se24": 25,
+      "incidencia_2026": 0.8,
+      "alerta": "Alerta Roja (Epicentro Histórico)",
+      "color_riesgo": "#c4452f",
+      "clima_optimo": "Temp Media > 25°C, Lluvia lag 1-2 meses (r = -0.32)"
+    },
+    "Beni": {
+      "nombre": "Beni",
+      "capital": "Trinidad",
+      "poblacion": 477000,
+      "historico_notificados": 56480,
+      "porcentaje_nacional": 12.41,
+      "confirmados_2026_se24": 234,
+      "incidencia_2026": 49.1,
+      "alerta": "Alerta Naranja (Alta Transmisión)",
+      "color_riesgo": "#d98a1c",
+      "clima_optimo": "Humedad amazónica constante, rezago 1 mes"
+    },
+    "Tarija": {
+      "nombre": "Tarija",
+      "capital": "Tarija (Bermejo / Yacuiba)",
+      "poblacion": 534000,
+      "historico_notificados": 43230,
+      "porcentaje_nacional": 9.5,
+      "confirmados_2026_se24": 15,
+      "incidencia_2026": 2.8,
+      "alerta": "Alerta Amarilla (Foco Fronterizo Chaco)",
+      "color_riesgo": "#eab308",
+      "clima_optimo": "Brote estacional concentrado en Chaco (Feb-May)"
+    },
+    "La Paz": {
+      "nombre": "La Paz",
+      "capital": "La Paz (Caranavi / Nor Yungas)",
+      "poblacion": 3022000,
+      "historico_notificados": 25030,
+      "porcentaje_nacional": 5.5,
+      "confirmados_2026_se24": 283,
+      "incidencia_2026": 9.4,
+      "alerta": "Alerta Naranja (Brote Activo Yungas)",
+      "color_riesgo": "#d98a1c",
+      "clima_optimo": "Caranavi es foco endémico continuo sub-andino"
+    },
+    "Cochabamba": {
+      "nombre": "Cochabamba",
+      "capital": "Cochabamba (Trópico / Valles)",
+      "poblacion": 2005000,
+      "historico_notificados": 30950,
+      "porcentaje_nacional": 6.8,
+      "confirmados_2026_se24": 1,
+      "incidencia_2026": 0.05,
+      "alerta": "Alerta Amarilla (Expansión Altitudinal)",
+      "color_riesgo": "#eab308",
+      "clima_optimo": "Casos autóctonos en valle a 2,550 msnm"
+    },
+    "Pando": {
+      "nombre": "Pando",
+      "capital": "Cobija",
+      "poblacion": 130000,
+      "historico_notificados": 9560,
+      "porcentaje_nacional": 2.1,
+      "confirmados_2026_se24": 5,
+      "incidencia_2026": 3.8,
+      "alerta": "Alerta Amarilla (Frontera Acre/Brasil)",
+      "color_riesgo": "#eab308",
+      "clima_optimo": "Precipitación extrema > 200 mm/mes"
+    },
+    "Chuquisaca": {
+      "nombre": "Chuquisaca",
+      "capital": "Sucre / Monteagudo",
+      "poblacion": 600000,
+      "historico_notificados": 5460,
+      "porcentaje_nacional": 1.2,
+      "confirmados_2026_se24": 1,
+      "incidencia_2026": 0.17,
+      "alerta": "Control / Vigilancia (Vector a 2,900 m)",
+      "color_riesgo": "#1b9a52",
+      "clima_optimo": "Focos en Chaco chuquisaqueño y Sucre"
+    },
+    "Potosí": {
+      "nombre": "Potosí",
+      "capital": "Potosí",
+      "poblacion": 856000,
+      "historico_notificados": 1360,
+      "porcentaje_nacional": 0.3,
+      "confirmados_2026_se24": 0,
+      "incidencia_2026": 0.0,
+      "alerta": "Bajo Riesgo (Valle Bajo)",
+      "color_riesgo": "#1b9a52",
+      "clima_optimo": "Casos aislados en municipios cálidos"
+    },
+    "Oruro": {
+      "nombre": "Oruro",
+      "capital": "Oruro",
+      "poblacion": 570000,
+      "historico_notificados": 450,
+      "porcentaje_nacional": 0.1,
+      "confirmados_2026_se24": 0,
+      "incidencia_2026": 0.0,
+      "alerta": "Sin Vector Autóctono",
+      "color_riesgo": "#1b9a52",
+      "clima_optimo": "Altitud > 3,700 msnm impide ciclo biológico"
+    }
+  },
+  "map_data": {
+    "viewBox": "0 0 600 650",
+    "departments": {
+      "Beni": {
+        "name": "Beni",
+        "population": 477000,
+        "centroid_xy": [
+          225.0,
+          211.5
+        ],
+        "svg_path": "M 387.9 200.0 L 386.0 199.4 L 385.8 198.0 L 382.7 199.5 L 380.7 198.5 L 378.1 199.5 L 377.9 200.4 L 377.3 199.3 L 376.9 200.3 L 375.1 199.6 L 373.7 200.3 L 371.9 195.3 L 368.8 194.4 L 368.5 192.6 L 367.4 192.9 L 366.7 190.8 L 362.5 187.7 L 362.3 183.1 L 360.8 183.2 L 360.1 181.1 L 359.1 182.9 L 358.0 181.0 L 355.4 183.0 L 350.3 182.0 L 350.1 181.1 L 349.3 181.7 L 346.8 178.6 L 345.6 179.7 L 340.9 177.9 L 341.3 176.6 L 340.0 176.6 L 339.1 174.3 L 335.5 176.9 L 335.0 175.9 L 334.4 176.7 L 333.5 176.3 L 332.3 173.2 L 330.5 173.6 L 328.5 169.4 L 326.8 168.7 L 324.9 169.6 L 323.4 168.5 L 321.7 163.9 L 320.4 163.4 L 321.2 161.7 L 319.7 161.5 L 319.8 160.5 L 317.9 159.9 L 317.1 158.5 L 316.8 159.7 L 315.5 158.9 L 315.4 160.2 L 313.3 160.6 L 313.4 161.9 L 307.8 160.5 L 304.7 158.0 L 304.9 156.2 L 302.1 156.2 L 299.7 153.5 L 289.8 150.1 L 287.6 151.7 L 285.3 150.8 L 284.8 153.4 L 282.5 154.7 L 280.6 153.3 L 278.7 154.0 L 277.8 152.8 L 275.1 153.6 L 274.4 152.3 L 273.3 153.9 L 272.8 151.8 L 270.4 151.2 L 267.7 153.4 L 267.6 151.4 L 262.7 150.9 L 258.3 147.0 L 258.9 143.7 L 258.1 140.7 L 256.4 141.5 L 255.2 140.2 L 249.8 138.9 L 249.6 134.5 L 248.3 135.0 L 247.6 137.7 L 246.6 134.7 L 245.4 134.5 L 244.5 136.1 L 243.8 135.6 L 245.1 133.3 L 244.1 131.2 L 240.3 131.9 L 239.2 130.3 L 237.8 131.5 L 235.3 130.4 L 236.1 125.9 L 233.7 124.5 L 234.3 121.5 L 233.3 117.6 L 228.9 118.0 L 228.8 119.6 L 225.7 117.7 L 227.1 115.4 L 226.8 111.0 L 227.6 109.2 L 223.4 107.5 L 222.4 100.7 L 224.3 99.8 L 221.8 99.0 L 221.1 95.5 L 223.2 94.0 L 221.6 93.8 L 221.1 91.8 L 224.6 89.4 L 223.8 86.6 L 226.0 84.6 L 225.0 83.2 L 225.0 79.6 L 221.2 75.8 L 221.9 74.7 L 221.7 70.3 L 219.2 68.9 L 219.7 66.3 L 218.2 61.8 L 220.3 59.5 L 219.9 57.2 L 219.1 58.7 L 215.8 59.8 L 214.7 62.5 L 209.3 65.5 L 205.2 65.7 L 206.4 69.5 L 205.0 72.0 L 201.2 73.7 L 198.6 71.4 L 197.5 73.5 L 199.8 75.5 L 199.7 77.8 L 194.4 76.1 L 190.1 78.6 L 192.8 79.1 L 191.3 80.9 L 190.9 84.7 L 189.4 84.8 L 188.8 86.3 L 189.3 87.6 L 187.1 87.4 L 187.9 90.6 L 186.5 91.4 L 185.0 88.7 L 184.1 90.7 L 185.3 93.5 L 184.0 94.9 L 181.8 95.1 L 182.5 97.3 L 181.3 97.9 L 183.5 100.7 L 179.9 99.6 L 178.7 100.3 L 179.4 101.7 L 174.2 102.3 L 171.7 105.3 L 169.3 104.1 L 165.7 104.6 L 165.6 106.7 L 162.7 105.5 L 161.5 107.2 L 163.1 107.8 L 164.0 110.7 L 160.2 112.1 L 162.4 113.0 L 161.4 115.0 L 162.6 115.2 L 162.4 116.2 L 160.2 117.4 L 159.6 119.0 L 158.8 118.6 L 159.8 117.4 L 159.2 116.7 L 157.4 117.3 L 156.9 120.0 L 155.3 118.9 L 153.6 119.5 L 153.5 120.7 L 155.1 120.4 L 156.1 122.6 L 150.8 126.4 L 151.8 127.9 L 151.8 126.7 L 152.7 126.8 L 152.9 128.4 L 154.0 128.5 L 153.8 133.0 L 155.4 135.4 L 153.1 137.9 L 154.7 139.7 L 154.8 142.0 L 152.1 144.4 L 154.4 147.3 L 151.2 149.6 L 152.8 152.0 L 151.3 153.0 L 153.5 154.8 L 150.9 157.5 L 153.1 159.0 L 151.0 160.4 L 152.5 161.7 L 151.1 161.9 L 151.9 163.6 L 150.6 163.9 L 152.2 166.4 L 150.6 166.1 L 150.6 167.3 L 152.4 168.1 L 150.3 169.2 L 150.1 170.9 L 148.4 171.1 L 150.0 172.2 L 148.3 172.9 L 148.2 174.8 L 146.8 175.7 L 148.0 176.5 L 147.9 178.3 L 147.0 177.2 L 145.8 178.0 L 145.7 177.1 L 145.3 179.0 L 144.9 178.1 L 143.4 178.3 L 144.0 180.1 L 141.7 181.6 L 142.9 183.5 L 140.1 183.6 L 141.3 184.8 L 138.3 185.4 L 139.0 187.6 L 137.0 187.3 L 138.3 187.8 L 138.3 189.2 L 137.4 189.7 L 137.1 188.3 L 136.8 189.8 L 134.4 191.7 L 135.6 192.5 L 132.9 193.9 L 133.5 195.0 L 132.7 195.8 L 134.4 196.2 L 133.0 196.6 L 133.0 197.6 L 134.8 197.3 L 132.3 199.9 L 134.5 201.8 L 134.1 203.5 L 133.0 203.3 L 134.1 204.9 L 131.0 205.7 L 131.3 209.2 L 129.9 208.2 L 130.3 209.4 L 127.0 211.4 L 128.9 212.0 L 127.4 213.7 L 129.9 214.3 L 127.6 217.0 L 128.8 217.4 L 126.7 219.4 L 127.0 222.0 L 126.0 222.7 L 128.4 224.2 L 125.9 225.6 L 127.9 226.4 L 126.6 230.0 L 127.7 231.6 L 127.3 232.9 L 129.3 234.3 L 127.4 234.6 L 125.4 236.7 L 126.6 237.1 L 125.6 239.8 L 128.9 244.1 L 128.2 246.7 L 126.5 248.2 L 126.9 250.7 L 127.7 250.5 L 128.2 252.4 L 131.8 255.0 L 132.8 257.3 L 132.5 260.5 L 131.1 261.8 L 131.8 266.1 L 135.3 268.6 L 137.3 267.8 L 139.5 269.2 L 139.5 271.8 L 141.6 272.9 L 143.9 276.6 L 144.0 279.0 L 146.3 280.9 L 144.7 284.4 L 151.5 289.6 L 154.3 294.0 L 153.9 295.6 L 158.8 302.2 L 158.3 304.1 L 165.6 308.1 L 166.6 309.7 L 172.6 312.1 L 178.6 317.2 L 186.0 328.4 L 188.6 329.9 L 194.6 333.1 L 199.4 334.2 L 211.0 332.8 L 226.5 328.6 L 231.8 320.4 L 233.8 307.6 L 236.0 304.5 L 238.7 302.9 L 307.3 306.7 L 307.1 305.4 L 304.6 304.0 L 305.2 300.5 L 303.4 299.9 L 301.6 296.8 L 298.9 296.7 L 298.5 295.3 L 296.0 294.9 L 295.3 292.8 L 293.8 292.9 L 294.3 289.1 L 289.6 286.4 L 290.2 284.6 L 287.5 282.1 L 286.0 278.5 L 286.6 276.9 L 285.0 276.1 L 284.7 274.1 L 282.9 273.8 L 282.0 269.7 L 284.0 268.1 L 283.0 267.2 L 283.8 266.1 L 282.7 261.0 L 283.6 256.3 L 281.5 254.3 L 299.5 234.7 L 387.9 200.0 Z",
+        "dengue": {
+          "cases": 234,
+          "incidence_per_10k": 4.91,
+          "alert": "Alerta Roja (Foco Severo)",
+          "period": "SE 1 - 24"
+        },
+        "chikungunya": {
+          "cases": 724,
+          "incidence_per_10k": 15.18,
+          "alert": "Alerta Naranja (Alta Incidencia)",
+          "period": "SE 1 - 38"
+        }
+      },
+      "Chuquisaca": {
+        "name": "Chuquisaca",
+        "population": 600000,
+        "centroid_xy": [
+          268.2,
+          495.3
+        ],
+        "svg_path": "M 221.9 421.5 L 221.0 422.3 L 214.8 420.1 L 213.1 420.9 L 206.7 418.5 L 207.1 421.5 L 209.7 423.5 L 209.8 425.3 L 211.5 425.2 L 214.5 427.4 L 215.3 426.9 L 215.8 429.4 L 220.3 431.6 L 218.7 432.6 L 219.5 434.4 L 218.2 436.5 L 221.4 438.2 L 218.7 437.9 L 217.6 440.3 L 219.4 443.5 L 219.2 445.1 L 216.0 444.5 L 211.3 447.8 L 212.6 450.8 L 219.2 454.4 L 220.8 459.5 L 223.4 461.8 L 226.9 462.4 L 230.8 465.0 L 233.1 464.5 L 234.5 465.4 L 236.7 463.9 L 240.7 464.0 L 241.4 466.0 L 243.3 466.5 L 244.6 469.8 L 243.7 474.6 L 246.2 476.6 L 249.3 483.2 L 246.6 486.0 L 243.4 492.4 L 241.6 491.6 L 240.6 486.1 L 239.4 487.6 L 234.4 483.9 L 233.3 490.1 L 234.3 491.1 L 233.0 493.7 L 230.3 493.8 L 227.2 490.3 L 225.1 493.4 L 223.6 493.7 L 226.8 499.6 L 223.8 501.3 L 223.2 503.4 L 224.6 503.8 L 227.3 507.7 L 225.2 516.1 L 222.6 516.4 L 221.7 518.1 L 220.0 518.5 L 221.8 521.5 L 220.5 527.3 L 221.8 532.4 L 219.7 533.7 L 218.6 541.3 L 219.4 545.8 L 217.7 546.8 L 217.9 557.9 L 219.2 558.1 L 219.9 561.9 L 221.5 561.3 L 223.0 562.0 L 223.3 560.6 L 226.2 560.3 L 227.7 551.8 L 227.1 550.2 L 228.7 545.8 L 228.5 537.8 L 229.8 536.1 L 232.0 537.7 L 233.9 536.7 L 235.7 539.8 L 237.4 538.9 L 239.1 540.5 L 239.8 539.8 L 243.3 543.4 L 245.7 542.9 L 247.3 537.7 L 250.0 535.4 L 254.1 537.7 L 257.5 543.0 L 260.5 542.3 L 264.6 545.0 L 267.8 544.6 L 270.4 545.5 L 271.7 544.8 L 272.2 542.7 L 272.5 536.8 L 271.8 536.6 L 272.9 533.4 L 274.1 535.1 L 277.0 535.1 L 277.8 536.5 L 280.1 536.1 L 280.5 538.9 L 356.0 538.2 L 355.8 518.7 L 359.6 513.3 L 308.3 514.1 L 308.4 511.0 L 306.5 511.3 L 305.8 513.1 L 303.7 513.8 L 298.5 513.3 L 294.1 514.3 L 293.1 504.8 L 294.3 502.7 L 293.8 500.0 L 292.3 498.5 L 292.0 494.5 L 293.1 486.9 L 292.6 481.0 L 293.8 474.8 L 292.2 463.7 L 292.8 460.2 L 291.5 455.8 L 293.2 449.9 L 290.5 449.3 L 288.7 450.4 L 284.7 449.3 L 283.9 456.2 L 280.0 456.1 L 277.4 448.1 L 275.9 446.7 L 272.4 446.1 L 271.1 442.6 L 267.8 439.9 L 267.9 438.2 L 266.6 436.9 L 266.9 433.0 L 265.5 432.8 L 264.7 430.5 L 261.7 431.1 L 260.0 432.9 L 256.1 433.2 L 253.4 431.3 L 250.1 426.6 L 246.3 426.4 L 245.3 424.7 L 243.8 424.5 L 236.9 427.9 L 234.8 430.4 L 235.0 433.5 L 230.5 430.1 L 228.1 430.9 L 226.3 430.3 L 226.2 425.5 L 224.4 425.3 L 224.0 423.2 L 222.5 423.3 L 221.9 421.5 Z",
+        "dengue": {
+          "cases": 1,
+          "incidence_per_10k": 0.02,
+          "alert": "Alerta Amarilla (Vigilancia)",
+          "period": "SE 1 - 24"
+        },
+        "chikungunya": {
+          "cases": 852,
+          "incidence_per_10k": 14.2,
+          "alert": "Alerta Naranja (Alta Incidencia)",
+          "period": "SE 1 - 38"
+        }
+      },
+      "Cochabamba": {
+        "name": "Cochabamba",
+        "population": 2005000,
+        "centroid_xy": [
+          209.2,
+          367.9
+        ],
+        "svg_path": "M 158.8 302.2 L 156.0 302.1 L 153.9 304.9 L 155.6 309.0 L 153.3 311.8 L 153.3 316.1 L 156.7 320.8 L 156.4 323.3 L 158.6 325.3 L 159.1 333.9 L 161.5 338.7 L 160.4 343.4 L 161.1 346.2 L 157.1 350.0 L 153.2 349.8 L 149.6 355.2 L 150.7 359.4 L 154.9 364.3 L 154.8 370.4 L 156.7 371.6 L 156.0 372.7 L 156.6 374.7 L 155.2 376.1 L 157.0 377.7 L 157.9 380.4 L 155.2 381.8 L 154.2 384.0 L 155.4 385.2 L 154.6 387.4 L 158.8 392.7 L 159.8 392.7 L 162.3 397.3 L 156.8 404.9 L 157.9 407.6 L 160.3 408.7 L 165.7 408.0 L 167.2 406.3 L 170.6 406.6 L 170.2 405.2 L 174.0 401.6 L 179.5 400.3 L 181.2 401.0 L 182.4 399.6 L 183.6 400.4 L 186.1 399.3 L 189.4 393.9 L 191.5 395.3 L 196.3 402.2 L 200.1 401.4 L 209.1 408.8 L 212.3 413.2 L 215.0 414.2 L 217.1 418.4 L 222.5 421.8 L 222.5 423.4 L 223.7 422.9 L 224.7 425.6 L 226.2 425.5 L 226.3 430.3 L 230.5 430.1 L 235.0 433.5 L 234.8 430.4 L 236.9 427.9 L 243.9 424.5 L 245.6 425.0 L 246.3 426.4 L 250.1 426.6 L 253.4 431.3 L 256.1 433.2 L 260.0 432.9 L 261.7 431.1 L 264.7 430.5 L 266.1 432.7 L 268.2 429.8 L 267.9 427.0 L 267.1 425.0 L 261.8 421.5 L 261.7 419.6 L 260.9 419.5 L 261.5 417.8 L 259.3 415.9 L 257.7 409.8 L 253.6 406.8 L 250.3 407.1 L 245.1 400.1 L 246.2 399.6 L 245.3 397.7 L 247.5 391.3 L 252.6 389.4 L 252.5 387.9 L 254.6 385.3 L 254.2 382.5 L 256.5 382.9 L 257.8 381.5 L 259.1 382.6 L 261.6 382.6 L 262.7 377.8 L 264.2 377.8 L 265.2 376.4 L 269.3 376.6 L 270.2 374.2 L 269.6 370.9 L 268.1 369.3 L 265.6 369.2 L 266.4 368.2 L 265.8 366.7 L 264.3 367.7 L 264.9 365.7 L 263.1 365.2 L 263.2 363.6 L 261.8 364.5 L 261.5 363.1 L 259.2 363.4 L 258.6 361.4 L 256.5 361.2 L 257.8 359.8 L 256.3 360.4 L 255.1 359.8 L 255.6 358.7 L 254.6 359.7 L 253.4 357.9 L 252.6 358.9 L 253.0 357.5 L 250.5 358.1 L 251.2 357.0 L 250.4 356.5 L 249.6 357.3 L 249.6 356.6 L 251.1 355.9 L 247.9 354.6 L 249.1 353.9 L 247.8 353.5 L 248.5 352.2 L 247.3 352.3 L 248.3 351.3 L 246.9 351.5 L 248.2 350.7 L 246.1 350.2 L 246.5 348.4 L 244.9 346.9 L 245.8 346.6 L 244.0 347.0 L 244.2 344.8 L 246.3 345.7 L 245.2 343.7 L 246.5 341.7 L 247.4 342.7 L 247.4 341.5 L 246.0 340.5 L 247.8 338.7 L 247.7 335.2 L 249.0 334.9 L 249.5 336.2 L 249.5 334.4 L 250.5 333.9 L 249.5 333.4 L 251.1 333.4 L 250.0 330.9 L 251.9 328.9 L 250.3 329.1 L 249.6 327.6 L 251.1 328.5 L 252.4 326.5 L 250.8 326.5 L 252.3 325.3 L 250.3 325.2 L 251.5 323.6 L 251.3 321.4 L 249.6 320.3 L 250.7 320.1 L 251.5 316.3 L 250.4 317.2 L 250.3 316.0 L 248.8 315.6 L 250.4 315.6 L 250.2 314.4 L 249.3 314.6 L 249.8 313.2 L 248.9 312.7 L 248.5 313.5 L 248.9 312.4 L 249.9 312.4 L 248.5 312.0 L 249.5 310.5 L 248.2 311.1 L 248.8 309.7 L 247.5 309.7 L 248.7 308.2 L 247.9 307.0 L 248.9 307.2 L 247.7 305.9 L 248.7 302.9 L 238.7 302.9 L 235.1 305.5 L 233.4 308.8 L 231.8 320.4 L 226.5 328.6 L 211.0 332.8 L 199.4 334.2 L 194.6 333.1 L 186.0 328.4 L 178.6 317.2 L 171.4 311.3 L 166.6 309.7 L 165.6 308.1 L 158.3 304.1 L 158.8 302.2 Z",
+        "dengue": {
+          "cases": 1,
+          "incidence_per_10k": 0.0,
+          "alert": "Alerta Amarilla (Vigilancia)",
+          "period": "SE 1 - 24"
+        },
+        "chikungunya": {
+          "cases": 1279,
+          "incidence_per_10k": 6.38,
+          "alert": "Alerta Amarilla (Transmisión Moderada)",
+          "period": "SE 1 - 38"
+        }
+      },
+      "La Paz": {
+        "name": "La Paz",
+        "population": 3022000,
+        "centroid_xy": [
+          101.7,
+          276.3
+        ],
+        "svg_path": "M 73.0 328.8 L 72.7 328.8 L 73.0 328.9 L 73.0 328.8 Z M 75.8 328.2 L 75.9 327.9 L 75.7 328.1 L 75.8 328.2 Z M 76.2 327.9 L 76.5 327.6 L 76.2 327.6 L 76.2 327.9 Z M 74.5 327.9 L 74.0 327.7 L 74.6 328.5 L 74.5 327.9 Z M 73.4 326.9 L 73.6 326.8 L 73.4 326.6 L 73.4 326.9 Z M 73.7 325.5 L 72.6 325.9 L 73.9 325.9 L 73.7 325.5 Z M 70.5 324.4 L 70.6 325.3 L 71.4 325.6 L 71.4 324.9 L 70.5 324.4 Z M 69.4 324.4 L 69.3 324.4 L 69.4 324.6 L 69.4 324.4 Z M 68.7 324.3 L 68.5 324.1 L 68.5 324.4 L 68.7 324.3 Z M 80.6 323.2 L 80.0 322.1 L 80.3 322.9 L 80.6 323.2 Z M 68.7 315.1 L 68.9 315.2 L 68.9 315.0 L 68.7 315.1 Z M 57.2 314.4 L 58.0 316.2 L 57.0 315.4 L 57.9 316.3 L 58.8 316.6 L 59.6 318.6 L 57.5 320.3 L 58.4 322.2 L 60.5 320.9 L 62.1 322.0 L 63.5 320.6 L 65.5 320.7 L 67.7 322.5 L 67.6 323.7 L 70.0 324.3 L 70.2 322.7 L 69.1 321.7 L 65.0 320.1 L 62.3 317.0 L 57.2 314.4 Z M 56.9 314.2 L 56.8 314.2 L 56.9 314.3 L 56.9 314.2 Z M 60.0 313.8 L 59.3 313.4 L 60.2 314.1 L 60.0 313.8 Z M 53.3 311.7 L 53.5 311.9 L 53.5 311.8 L 53.3 311.7 Z M 55.2 311.3 L 55.1 311.3 L 55.2 311.4 L 55.2 311.3 Z M 54.5 311.1 L 53.5 311.4 L 54.7 313.4 L 56.7 314.3 L 54.5 311.1 Z M 54.6 311.0 L 54.6 310.9 L 54.5 310.8 L 54.6 311.0 Z M 53.9 310.6 L 53.8 310.6 L 53.8 310.6 L 53.9 310.6 Z M 52.9 310.5 L 52.8 310.5 L 52.9 310.5 L 52.9 310.5 Z M 53.4 310.0 L 53.4 309.9 L 53.4 309.9 L 53.4 310.0 Z M 50.2 300.3 L 50.3 300.3 L 50.3 300.3 L 50.2 300.3 Z M 53.6 299.0 L 53.7 298.9 L 53.6 298.9 L 53.6 299.0 Z M 53.7 298.9 L 53.7 298.9 L 53.7 298.9 L 53.7 298.9 Z M 53.7 298.8 L 53.7 298.8 L 53.7 298.7 L 53.7 298.8 Z M 48.5 297.5 L 48.1 297.0 L 48.1 297.3 L 48.8 297.8 L 48.8 298.0 L 48.9 298.1 L 48.5 297.5 Z M 153.5 154.8 L 106.5 123.8 L 107.4 127.7 L 102.1 132.2 L 96.1 131.2 L 95.9 138.8 L 93.6 140.8 L 90.8 140.7 L 88.8 142.1 L 88.8 147.1 L 86.5 149.5 L 80.8 148.6 L 82.1 151.2 L 78.0 153.2 L 77.8 154.9 L 76.7 154.3 L 77.0 155.6 L 74.1 159.4 L 75.4 161.5 L 74.0 162.7 L 74.7 163.0 L 71.4 164.9 L 70.1 169.5 L 68.5 170.0 L 69.0 173.6 L 67.9 173.9 L 69.5 178.1 L 68.2 182.2 L 69.1 182.7 L 68.4 184.2 L 69.6 187.1 L 68.1 190.9 L 68.6 192.2 L 67.7 192.8 L 66.5 199.5 L 64.9 200.2 L 64.9 203.4 L 62.7 204.2 L 63.1 205.5 L 60.9 205.1 L 59.9 207.0 L 63.9 210.4 L 63.1 214.2 L 64.5 219.0 L 63.8 220.2 L 68.0 224.0 L 68.4 226.3 L 70.1 227.8 L 69.1 228.7 L 70.4 231.7 L 63.5 232.0 L 62.8 238.7 L 60.2 242.2 L 56.4 244.5 L 56.4 247.4 L 53.1 247.6 L 51.6 252.3 L 52.8 255.2 L 49.1 256.4 L 47.3 258.1 L 47.5 265.5 L 50.8 271.6 L 52.3 271.7 L 54.6 273.8 L 57.7 278.3 L 55.2 278.5 L 52.1 283.4 L 52.4 287.5 L 50.2 286.4 L 48.5 290.9 L 50.6 292.1 L 49.6 294.0 L 51.6 295.7 L 51.7 297.2 L 54.7 296.3 L 56.5 297.8 L 54.6 298.2 L 55.0 298.8 L 58.4 299.1 L 63.6 306.9 L 67.7 309.3 L 69.4 308.4 L 72.3 309.9 L 73.6 308.8 L 75.0 309.4 L 75.3 310.7 L 73.6 311.0 L 74.2 312.0 L 73.5 312.0 L 74.1 312.5 L 74.2 312.7 L 70.8 312.4 L 69.0 315.4 L 68.4 315.3 L 68.8 314.1 L 66.8 315.2 L 68.8 319.7 L 69.7 319.5 L 69.4 321.7 L 70.4 322.1 L 71.4 320.1 L 77.7 321.9 L 80.1 321.0 L 81.7 324.1 L 80.2 324.7 L 80.9 326.5 L 80.0 327.1 L 76.2 325.8 L 76.3 326.7 L 74.6 326.8 L 77.0 327.8 L 74.7 331.0 L 65.2 331.7 L 64.7 333.3 L 70.4 334.0 L 69.6 338.5 L 66.3 339.0 L 61.6 337.0 L 61.4 339.4 L 63.0 341.0 L 62.5 342.2 L 55.5 344.9 L 54.7 348.0 L 49.6 353.5 L 48.1 356.7 L 45.7 358.3 L 46.6 360.5 L 44.1 362.3 L 43.2 361.5 L 38.6 364.8 L 34.8 370.0 L 37.8 370.5 L 42.5 374.2 L 42.5 384.7 L 48.3 390.5 L 49.9 396.0 L 49.3 398.7 L 50.6 401.2 L 51.7 400.5 L 52.1 401.8 L 59.4 404.7 L 66.8 400.3 L 72.2 399.4 L 74.2 397.5 L 76.1 397.6 L 83.0 394.0 L 83.2 389.1 L 87.4 387.5 L 90.7 384.0 L 91.9 384.8 L 92.9 384.2 L 94.6 386.4 L 97.5 387.7 L 98.1 386.9 L 100.1 387.6 L 102.7 389.7 L 107.7 390.5 L 108.2 391.9 L 112.4 394.2 L 114.7 396.8 L 116.6 397.0 L 119.1 395.7 L 120.4 391.9 L 124.4 392.1 L 124.4 389.5 L 127.6 387.3 L 126.0 383.7 L 127.9 380.7 L 129.5 380.2 L 132.3 383.3 L 133.6 378.2 L 135.1 377.6 L 136.2 374.6 L 138.9 371.9 L 141.4 373.0 L 141.9 376.4 L 144.5 378.3 L 147.0 378.6 L 148.7 380.5 L 147.7 383.9 L 149.6 385.9 L 154.6 383.8 L 155.2 381.8 L 157.8 380.7 L 157.0 377.7 L 155.2 376.1 L 156.6 374.7 L 156.0 372.7 L 156.7 371.7 L 154.8 370.3 L 154.9 364.3 L 150.7 359.4 L 149.6 355.2 L 153.2 349.8 L 157.1 350.0 L 161.1 346.2 L 160.4 343.4 L 161.5 338.7 L 159.1 333.9 L 158.6 325.3 L 156.4 323.3 L 156.7 320.8 L 153.3 316.1 L 153.3 311.8 L 155.6 309.0 L 153.9 304.9 L 156.0 302.1 L 158.8 302.2 L 153.9 295.6 L 154.3 294.0 L 151.5 289.6 L 144.7 284.4 L 146.3 280.9 L 144.0 279.0 L 143.9 276.6 L 141.6 272.9 L 139.5 271.8 L 139.5 269.2 L 137.3 267.8 L 135.3 268.6 L 131.8 266.1 L 131.1 261.8 L 133.1 258.3 L 131.8 255.0 L 128.3 252.4 L 127.7 250.5 L 126.9 250.8 L 126.5 248.2 L 128.2 246.7 L 128.9 244.1 L 125.6 239.8 L 126.6 237.1 L 125.4 236.9 L 127.4 234.6 L 129.3 234.3 L 127.3 232.9 L 127.7 231.6 L 126.6 230.0 L 127.9 226.4 L 125.9 225.5 L 128.4 224.3 L 126.0 222.7 L 127.0 222.0 L 126.7 219.4 L 128.8 217.4 L 127.6 217.0 L 129.9 214.3 L 127.4 213.7 L 128.9 212.0 L 127.0 211.4 L 130.3 209.4 L 129.9 208.2 L 131.3 209.2 L 131.0 205.7 L 134.1 204.9 L 133.0 203.3 L 134.1 203.5 L 134.5 201.8 L 132.3 199.9 L 134.8 197.3 L 133.0 197.6 L 133.0 196.6 L 134.4 196.2 L 132.7 195.8 L 133.5 195.0 L 132.9 193.9 L 135.6 192.5 L 134.4 191.7 L 136.8 189.8 L 137.1 188.3 L 137.4 189.7 L 138.3 189.2 L 138.3 187.8 L 137.0 187.3 L 139.0 187.6 L 138.3 185.4 L 141.3 184.8 L 140.1 183.6 L 142.9 183.5 L 141.7 181.6 L 144.0 180.1 L 143.4 178.3 L 144.9 178.1 L 145.3 179.0 L 145.7 177.1 L 145.8 178.0 L 147.0 177.2 L 147.9 178.3 L 148.0 176.5 L 146.8 175.7 L 148.2 174.8 L 148.3 172.9 L 150.0 172.2 L 148.4 171.1 L 150.1 170.9 L 150.3 169.2 L 152.2 168.6 L 150.6 167.3 L 150.6 166.1 L 152.2 166.4 L 150.6 163.9 L 151.9 163.6 L 151.1 161.9 L 152.5 161.7 L 151.0 160.4 L 153.1 159.0 L 150.9 157.5 L 153.5 154.8 Z",
+        "dengue": {
+          "cases": 283,
+          "incidence_per_10k": 0.94,
+          "alert": "Alerta Naranja (Transmisión Activa)",
+          "period": "SE 1 - 24"
+        },
+        "chikungunya": {
+          "cases": 665,
+          "incidence_per_10k": 2.2,
+          "alert": "Alerta Amarilla (Transmisión Moderada)",
+          "period": "SE 1 - 38"
+        }
+      },
+      "Oruro": {
+        "name": "Oruro",
+        "population": 570000,
+        "centroid_xy": [
+          120.0,
+          430.0
+        ],
+        "svg_path": "M 126.9 486.9 L 126.8 486.9 L 126.8 486.9 L 126.7 487.1 L 126.8 487.2 L 126.9 486.9 Z M 94.2 467.5 L 93.1 467.1 L 93.0 467.3 L 94.2 467.5 Z M 92.4 467.6 L 92.7 467.0 L 91.6 467.1 L 92.4 467.6 Z M 88.6 467.8 L 88.6 466.9 L 88.3 467.5 L 88.6 467.8 Z M 88.7 466.8 L 88.8 466.7 L 88.7 466.7 L 88.7 466.8 Z M 91.5 466.4 L 91.7 466.5 L 91.5 466.1 L 91.5 466.4 Z M 86.8 464.5 L 86.7 464.6 L 86.8 464.7 L 86.8 464.5 Z M 88.7 461.7 L 88.4 462.1 L 88.8 462.2 L 88.8 462.4 L 88.8 462.4 L 88.9 462.4 L 88.7 461.7 Z M 97.6 462.3 L 96.3 461.4 L 97.0 462.2 L 97.6 462.3 Z M 96.5 461.0 L 96.4 460.8 L 96.2 461.0 L 96.5 461.0 Z M 96.7 460.4 L 95.8 460.3 L 95.9 460.5 L 96.7 460.4 Z M 90.9 460.3 L 90.6 459.1 L 88.9 461.6 L 90.4 461.1 L 90.6 466.2 L 91.3 465.7 L 92.1 466.8 L 92.2 465.9 L 94.0 466.1 L 95.7 464.4 L 95.9 462.2 L 94.8 461.4 L 94.8 459.5 L 90.9 460.3 Z M 154.2 384.0 L 149.4 385.8 L 147.7 383.9 L 148.7 380.5 L 147.0 378.6 L 144.5 378.3 L 141.9 376.4 L 141.4 373.0 L 138.9 371.9 L 136.2 374.6 L 135.1 377.6 L 133.6 378.2 L 132.3 383.3 L 129.5 380.2 L 127.9 380.7 L 126.0 383.7 L 127.8 386.4 L 127.4 387.7 L 124.4 389.5 L 124.4 392.1 L 120.4 391.9 L 119.1 395.7 L 117.1 396.8 L 114.7 396.8 L 112.4 394.2 L 108.2 391.9 L 107.7 390.5 L 102.7 389.7 L 100.1 387.6 L 98.1 386.9 L 97.5 387.7 L 94.6 386.4 L 92.9 384.2 L 91.9 384.8 L 90.7 384.0 L 87.4 387.5 L 83.2 389.1 L 83.0 394.0 L 76.1 397.6 L 74.2 397.5 L 72.2 399.4 L 66.8 400.3 L 59.7 404.3 L 59.8 406.0 L 56.7 410.0 L 60.0 413.5 L 59.6 415.8 L 61.2 417.2 L 60.5 419.6 L 62.8 429.2 L 61.3 430.4 L 63.5 433.3 L 64.1 435.8 L 63.4 436.6 L 66.1 440.8 L 66.7 443.0 L 65.0 445.0 L 67.7 449.9 L 71.3 451.7 L 79.4 460.4 L 82.8 461.4 L 85.8 463.9 L 85.8 462.3 L 86.6 462.1 L 85.9 461.3 L 90.1 458.9 L 90.9 456.9 L 95.8 456.7 L 100.9 453.0 L 102.4 454.7 L 104.2 451.8 L 105.6 453.4 L 104.5 454.3 L 106.6 456.5 L 106.0 461.3 L 108.6 461.3 L 110.1 463.4 L 116.2 466.5 L 113.9 471.9 L 110.5 472.5 L 106.1 471.6 L 102.5 474.0 L 108.1 481.0 L 114.1 484.6 L 116.9 484.4 L 118.0 485.6 L 118.8 484.7 L 125.0 488.1 L 127.3 485.7 L 125.2 482.6 L 125.4 480.3 L 133.3 480.2 L 137.2 482.6 L 137.9 481.9 L 138.7 479.6 L 140.9 478.3 L 141.1 475.8 L 139.8 474.4 L 140.1 469.8 L 138.2 467.4 L 142.4 468.0 L 145.1 466.6 L 146.2 464.1 L 148.0 465.2 L 152.0 464.7 L 157.3 468.5 L 160.6 467.3 L 162.9 468.2 L 167.7 467.2 L 171.5 464.2 L 176.4 468.6 L 177.9 468.5 L 181.6 461.4 L 185.2 458.9 L 187.7 459.0 L 189.6 452.4 L 185.7 448.8 L 185.4 447.1 L 181.1 448.6 L 180.3 447.5 L 180.3 444.9 L 176.3 435.1 L 173.4 434.6 L 171.5 438.3 L 170.2 437.6 L 170.0 435.3 L 168.3 435.0 L 167.0 432.1 L 165.7 431.9 L 161.7 418.0 L 170.4 413.9 L 160.4 412.9 L 160.3 410.3 L 156.8 404.9 L 162.3 397.3 L 159.8 392.7 L 155.6 389.1 L 154.6 387.4 L 155.4 385.2 L 154.2 384.0 Z M 145.4 403.8 L 147.8 406.1 L 145.7 411.1 L 144.1 409.5 L 144.0 405.9 L 142.5 405.3 L 145.4 403.8 Z M 144.9 423.2 L 147.8 423.6 L 145.9 428.2 L 145.4 433.2 L 147.3 432.8 L 149.7 434.9 L 152.7 443.6 L 155.9 447.1 L 154.0 453.5 L 149.5 457.0 L 147.7 454.3 L 147.4 450.0 L 146.3 448.6 L 146.9 445.9 L 146.1 444.5 L 147.2 443.5 L 140.9 439.0 L 144.6 436.6 L 142.4 433.5 L 139.9 433.0 L 138.3 431.3 L 139.3 428.8 L 143.4 426.6 L 144.9 423.2 Z",
+        "dengue": {
+          "cases": 0,
+          "incidence_per_10k": 0.0,
+          "alert": "Bajo Riesgo / Sin Casos",
+          "period": "SE 1 - 24"
+        },
+        "chikungunya": {
+          "cases": 0,
+          "incidence_per_10k": 0.0,
+          "alert": "Sin Casos Reportados",
+          "period": "SE 1 - 38"
+        }
+      },
+      "Pando": {
+        "name": "Pando",
+        "population": 130000,
+        "centroid_xy": [
+          135.9,
+          89.5
+        ],
+        "svg_path": "M 219.1 58.7 L 224.2 50.1 L 222.3 37.1 L 224.4 33.5 L 221.1 27.0 L 217.8 25.0 L 217.7 26.3 L 215.1 27.8 L 215.0 30.3 L 213.7 30.1 L 212.3 31.4 L 212.6 33.0 L 210.8 32.1 L 209.5 32.7 L 207.7 30.1 L 206.8 31.6 L 205.9 31.4 L 207.0 28.6 L 204.4 30.2 L 203.2 28.1 L 202.2 30.7 L 201.9 29.1 L 199.2 30.8 L 198.9 28.9 L 196.7 28.9 L 194.7 29.7 L 194.1 31.4 L 193.1 30.8 L 192.3 31.6 L 191.9 30.5 L 190.3 30.4 L 189.3 31.7 L 189.0 30.3 L 186.9 30.4 L 184.6 32.7 L 183.3 31.6 L 181.1 32.9 L 178.2 32.7 L 177.8 33.9 L 175.8 33.8 L 174.8 35.4 L 174.4 33.8 L 168.8 34.6 L 168.0 35.7 L 166.2 35.3 L 165.6 37.8 L 164.5 37.3 L 164.0 38.6 L 158.9 41.0 L 156.9 43.8 L 155.3 43.7 L 151.9 48.5 L 150.0 49.0 L 149.2 51.7 L 144.4 53.2 L 144.4 54.3 L 142.5 55.2 L 140.2 54.2 L 138.3 55.0 L 136.1 54.5 L 136.3 57.1 L 134.6 57.9 L 132.2 57.0 L 131.9 59.3 L 130.3 61.0 L 125.3 62.5 L 122.0 67.2 L 120.4 67.4 L 119.0 72.1 L 112.3 68.9 L 103.9 70.3 L 101.7 72.5 L 101.7 75.4 L 97.9 78.9 L 96.1 83.5 L 92.0 86.0 L 89.6 86.2 L 88.9 87.8 L 87.7 86.9 L 85.0 87.9 L 82.7 90.2 L 75.2 92.0 L 75.0 90.1 L 73.1 88.4 L 73.9 85.7 L 72.4 85.2 L 72.1 86.0 L 71.9 84.8 L 66.8 86.3 L 64.9 84.8 L 63.2 85.8 L 61.2 84.3 L 57.6 84.5 L 52.7 82.6 L 50.9 83.3 L 47.5 82.4 L 46.6 83.3 L 44.7 81.9 L 42.1 83.2 L 41.1 82.4 L 37.9 82.8 L 64.2 126.6 L 78.0 153.2 L 82.1 151.2 L 81.0 148.5 L 85.8 149.8 L 88.1 147.9 L 88.8 142.1 L 90.8 140.7 L 93.6 140.8 L 96.2 138.3 L 96.1 131.2 L 102.1 132.2 L 107.4 127.7 L 106.5 123.8 L 151.3 152.8 L 152.8 152.0 L 151.2 149.6 L 154.4 147.3 L 152.1 144.4 L 154.8 142.0 L 154.7 139.7 L 153.1 137.9 L 155.4 135.4 L 153.8 133.0 L 154.0 128.5 L 153.0 128.5 L 152.2 126.5 L 151.8 127.9 L 150.8 126.1 L 156.1 122.6 L 155.1 120.4 L 153.5 120.7 L 153.8 119.2 L 156.9 120.0 L 157.9 116.9 L 159.8 116.9 L 158.8 118.4 L 159.4 119.1 L 162.4 116.2 L 162.6 115.2 L 161.4 115.0 L 162.4 113.0 L 160.2 112.1 L 164.0 110.7 L 163.1 107.8 L 161.5 107.2 L 162.2 106.0 L 163.4 105.4 L 165.6 106.7 L 165.7 104.6 L 169.3 104.1 L 171.9 105.3 L 174.2 102.3 L 179.4 101.7 L 178.7 100.3 L 179.9 99.6 L 183.5 100.7 L 181.3 97.9 L 182.5 97.3 L 181.8 95.1 L 184.0 94.9 L 185.3 93.5 L 184.1 90.7 L 185.0 88.7 L 186.5 91.4 L 187.9 90.6 L 187.1 87.4 L 189.3 87.6 L 188.8 86.3 L 189.4 84.8 L 190.9 84.7 L 191.3 80.9 L 192.8 79.1 L 190.1 78.6 L 194.4 76.1 L 199.7 77.8 L 199.8 75.5 L 197.5 73.5 L 198.6 71.4 L 201.2 73.7 L 205.0 72.0 L 206.4 69.5 L 205.2 65.7 L 209.3 65.5 L 214.7 62.5 L 215.8 59.8 L 219.1 58.7 Z M 62.8 92.1 L 62.8 92.1 L 62.9 92.1 L 62.8 92.1 Z",
+        "dengue": {
+          "cases": 5,
+          "incidence_per_10k": 0.38,
+          "alert": "Alerta Amarilla (Vigilancia)",
+          "period": "SE 1 - 24"
+        },
+        "chikungunya": {
+          "cases": 643,
+          "incidence_per_10k": 49.46,
+          "alert": "Alerta Roja (Muy Alta Incidencia)",
+          "period": "SE 1 - 38"
+        }
+      },
+      "Potosí": {
+        "name": "Potosí",
+        "population": 856000,
+        "centroid_xy": [
+          165.2,
+          519.5
+        ],
+        "svg_path": "M 101.0 515.0 L 100.5 515.2 L 101.0 515.2 L 101.0 515.0 Z M 102.4 513.2 L 102.2 514.9 L 105.0 514.1 L 103.5 513.1 L 102.4 513.2 Z M 116.6 512.5 L 116.3 512.3 L 116.2 512.5 L 116.6 512.5 Z M 96.2 510.5 L 95.3 510.2 L 95.8 510.9 L 96.2 510.5 Z M 104.4 509.8 L 104.6 509.7 L 104.4 509.7 L 104.4 509.8 Z M 117.8 510.6 L 116.5 509.5 L 116.3 511.3 L 117.8 510.6 Z M 103.0 509.3 L 102.9 509.3 L 102.9 509.4 L 103.0 509.3 Z M 121.0 509.6 L 120.6 509.0 L 120.2 509.5 L 121.0 509.6 Z M 112.6 507.4 L 112.3 507.5 L 112.7 507.7 L 112.6 507.4 Z M 113.0 507.4 L 112.7 507.2 L 112.7 507.3 L 113.0 507.4 Z M 114.0 506.8 L 113.5 506.1 L 113.1 507.0 L 114.0 506.8 Z M 112.1 506.6 L 111.8 506.1 L 111.7 506.2 L 112.1 506.6 Z M 105.0 508.2 L 103.7 506.2 L 104.0 509.2 L 106.1 508.6 L 106.6 507.9 L 106.7 506.4 L 105.5 508.6 L 106.0 507.4 L 105.2 506.9 L 105.4 507.6 L 105.0 508.2 Z M 103.8 506.1 L 103.8 505.9 L 103.7 506.0 L 103.8 506.1 Z M 112.9 505.8 L 113.5 505.8 L 113.4 505.6 L 112.9 505.8 Z M 114.2 505.2 L 114.3 505.2 L 114.3 505.2 L 114.2 505.2 Z M 112.7 505.6 L 113.1 504.9 L 112.6 505.6 L 112.7 505.6 Z M 104.2 505.2 L 103.4 505.5 L 103.6 505.8 L 104.2 505.2 Z M 107.3 504.9 L 107.3 504.9 L 107.3 504.9 L 107.3 504.9 Z M 122.7 504.4 L 122.6 504.1 L 122.6 504.4 L 122.7 504.4 Z M 107.3 504.0 L 107.4 504.0 L 107.3 503.9 L 107.3 504.0 Z M 114.6 503.8 L 114.7 503.8 L 114.7 503.7 L 114.6 503.8 Z M 111.9 503.7 L 111.9 503.7 L 111.9 503.8 L 111.9 503.7 Z M 107.6 503.8 L 107.4 503.7 L 107.4 503.9 L 107.6 503.8 Z M 111.6 503.7 L 111.8 503.7 L 111.8 503.6 L 111.6 503.7 Z M 107.8 503.4 L 107.9 503.4 L 107.9 503.4 L 107.8 503.4 Z M 114.6 503.4 L 114.3 503.1 L 114.2 503.3 L 114.6 503.4 Z M 111.9 503.1 L 112.1 503.2 L 112.0 503.0 L 111.9 503.1 Z M 109.3 502.5 L 108.8 502.6 L 109.2 502.9 L 109.3 502.5 Z M 109.3 501.8 L 108.8 501.9 L 109.4 502.0 L 109.3 501.8 Z M 112.1 502.0 L 111.6 501.4 L 111.3 501.5 L 112.1 502.0 Z M 108.9 501.4 L 108.7 501.0 L 108.6 501.4 L 108.9 501.4 Z M 114.4 500.0 L 115.0 499.6 L 114.7 499.2 L 114.4 500.0 Z M 114.7 498.6 L 114.6 498.6 L 114.8 498.7 L 114.7 498.6 Z M 114.9 498.2 L 115.0 498.1 L 115.0 498.1 L 114.9 498.2 Z M 114.5 498.1 L 114.5 498.1 L 114.5 498.1 L 114.5 498.1 Z M 98.7 492.5 L 98.7 492.5 L 98.6 492.6 L 98.7 492.5 Z M 97.7 492.6 L 97.8 492.5 L 97.8 492.5 L 97.7 492.6 Z M 99.0 492.4 L 98.8 492.5 L 99.0 492.6 L 99.0 492.4 Z M 99.5 492.3 L 99.1 492.3 L 99.5 492.4 L 99.5 492.3 Z M 98.5 492.6 L 98.2 491.8 L 97.5 492.0 L 98.5 492.6 Z M 97.4 492.0 L 97.5 491.7 L 97.3 491.8 L 97.4 492.0 Z M 116.3 491.7 L 116.5 491.6 L 116.5 491.4 L 116.3 491.7 Z M 116.3 490.9 L 116.3 491.0 L 116.3 490.9 L 116.3 490.9 Z M 115.5 491.1 L 115.6 491.0 L 115.7 490.9 L 115.5 491.1 Z M 114.6 490.9 L 114.4 490.9 L 114.4 490.9 L 114.6 490.9 Z M 116.9 490.7 L 116.9 490.7 L 116.9 490.6 L 116.9 490.7 Z M 116.9 490.6 L 116.9 490.6 L 116.9 490.5 L 116.9 490.6 Z M 116.7 491.3 L 116.9 490.2 L 116.8 490.1 L 116.3 490.9 L 116.7 491.3 Z M 115.8 490.7 L 116.2 490.3 L 116.2 490.1 L 115.8 490.7 Z M 116.3 489.8 L 116.3 489.8 L 116.3 489.7 L 116.3 489.8 Z M 113.1 488.5 L 113.3 488.4 L 113.3 488.3 L 113.1 488.5 Z M 113.8 487.3 L 113.8 487.2 L 113.8 487.2 L 113.8 487.3 Z M 113.4 486.3 L 113.5 486.3 L 113.5 486.3 L 113.4 486.3 Z M 113.4 486.0 L 113.4 485.8 L 113.4 485.7 L 113.4 486.0 Z M 221.9 421.5 L 219.3 419.2 L 217.8 419.1 L 215.0 414.2 L 212.3 413.2 L 209.1 408.8 L 200.1 401.4 L 196.3 402.2 L 191.5 395.3 L 189.4 393.9 L 185.6 399.6 L 182.6 400.5 L 182.4 399.6 L 181.2 401.0 L 179.5 400.3 L 174.6 401.4 L 170.2 405.2 L 170.6 406.6 L 167.2 406.3 L 165.7 408.0 L 159.2 408.7 L 160.9 413.5 L 170.4 413.9 L 161.7 418.0 L 165.4 431.1 L 167.0 432.1 L 167.2 434.0 L 170.0 435.3 L 170.2 437.6 L 171.5 438.3 L 173.4 434.6 L 176.3 435.1 L 180.3 444.9 L 180.3 447.5 L 181.1 448.6 L 185.4 447.1 L 185.7 448.8 L 189.6 452.4 L 187.7 459.0 L 185.2 458.9 L 181.6 461.4 L 177.9 468.5 L 176.4 468.6 L 171.5 464.2 L 167.7 467.2 L 162.9 468.2 L 160.6 467.3 L 156.6 468.5 L 152.0 464.7 L 148.0 465.2 L 146.4 464.0 L 145.1 466.6 L 142.4 468.0 L 138.2 467.3 L 140.1 469.8 L 139.8 474.4 L 141.1 475.8 L 140.9 478.3 L 138.7 479.6 L 137.2 482.6 L 139.9 484.3 L 142.0 489.0 L 141.6 493.3 L 142.9 493.2 L 143.8 495.6 L 142.6 499.3 L 145.6 502.8 L 149.1 504.0 L 153.8 511.0 L 150.5 511.2 L 150.5 513.3 L 149.1 513.0 L 146.6 515.2 L 146.6 515.5 L 146.9 515.7 L 147.5 516.1 L 147.5 516.2 L 145.3 515.2 L 144.8 519.2 L 145.6 519.6 L 144.2 520.7 L 145.4 521.8 L 144.9 522.3 L 141.5 521.5 L 140.9 522.8 L 140.0 521.3 L 138.7 521.3 L 135.6 526.0 L 128.9 523.5 L 118.3 510.7 L 115.5 517.4 L 114.6 517.5 L 115.6 517.0 L 115.4 516.4 L 112.4 516.5 L 111.9 514.1 L 113.4 508.9 L 111.2 507.1 L 109.5 503.2 L 108.4 504.5 L 107.4 504.2 L 106.8 511.6 L 105.2 511.8 L 106.1 512.4 L 104.7 517.7 L 103.5 518.4 L 97.2 517.6 L 96.0 515.8 L 94.3 508.0 L 96.3 506.0 L 97.0 500.5 L 99.5 499.3 L 96.7 498.0 L 97.9 497.1 L 97.2 496.3 L 97.7 495.3 L 97.1 494.2 L 97.5 493.0 L 97.4 494.1 L 98.2 494.7 L 97.3 491.9 L 96.2 490.9 L 96.2 490.1 L 103.6 483.3 L 106.2 483.5 L 107.9 485.5 L 110.3 483.3 L 113.6 485.7 L 115.1 485.1 L 116.8 487.1 L 117.4 490.2 L 119.1 488.8 L 124.1 488.9 L 125.0 487.9 L 118.8 484.7 L 118.0 485.6 L 116.9 484.4 L 114.1 484.6 L 108.1 481.0 L 102.5 474.0 L 99.1 475.7 L 93.6 472.7 L 93.7 471.7 L 91.1 471.5 L 87.9 467.6 L 80.3 476.9 L 79.3 479.7 L 76.6 480.5 L 76.4 481.8 L 80.3 485.4 L 83.4 486.2 L 82.8 488.2 L 83.7 489.8 L 81.7 495.5 L 73.2 496.8 L 72.7 499.1 L 75.8 499.7 L 75.3 504.4 L 77.7 508.4 L 74.1 510.0 L 74.2 513.9 L 81.5 519.3 L 86.9 521.5 L 87.3 522.4 L 84.6 523.6 L 82.4 526.2 L 82.8 529.6 L 81.6 533.8 L 84.5 536.0 L 88.3 535.9 L 93.5 543.0 L 98.6 552.3 L 98.5 565.9 L 103.8 573.8 L 103.2 583.0 L 107.9 586.3 L 109.0 588.8 L 108.3 591.9 L 109.7 595.3 L 108.5 598.9 L 112.8 609.1 L 112.1 615.2 L 111.2 615.7 L 111.5 621.7 L 115.1 623.8 L 124.3 625.0 L 142.0 620.8 L 144.3 616.6 L 149.3 613.6 L 148.7 608.4 L 151.1 608.4 L 153.0 606.2 L 159.3 603.7 L 161.2 594.7 L 177.9 589.9 L 179.4 587.7 L 180.8 587.8 L 181.4 581.4 L 183.2 577.1 L 182.8 574.5 L 183.8 574.0 L 190.1 576.4 L 191.5 578.1 L 191.3 580.2 L 196.7 580.9 L 201.9 587.3 L 204.4 588.8 L 211.3 588.4 L 211.9 587.3 L 215.8 588.2 L 228.8 587.8 L 228.8 584.5 L 225.5 582.6 L 222.3 582.3 L 218.6 579.2 L 219.9 576.7 L 221.5 576.5 L 223.2 571.7 L 224.2 571.7 L 223.7 569.8 L 226.2 564.4 L 226.0 560.4 L 223.3 560.6 L 223.0 562.0 L 221.5 561.3 L 220.0 562.0 L 219.2 558.1 L 217.9 557.9 L 217.7 546.8 L 219.4 545.8 L 218.6 541.3 L 219.7 533.7 L 221.8 532.4 L 220.5 527.3 L 221.8 521.5 L 220.0 518.5 L 221.7 518.1 L 222.6 516.4 L 225.2 516.1 L 227.3 507.7 L 224.6 503.8 L 223.2 503.4 L 223.8 501.3 L 226.8 499.6 L 223.6 493.7 L 225.1 493.4 L 227.2 490.3 L 230.3 493.8 L 233.0 493.7 L 234.3 491.1 L 233.3 490.1 L 234.4 483.9 L 239.4 487.6 L 240.6 486.1 L 241.6 491.6 L 243.4 492.4 L 246.6 486.0 L 249.3 483.2 L 246.2 476.6 L 243.7 474.6 L 244.6 469.8 L 243.3 466.5 L 241.4 466.0 L 240.7 464.0 L 236.7 463.9 L 234.5 465.4 L 233.1 464.5 L 230.8 465.0 L 226.9 462.4 L 223.4 461.8 L 220.8 459.5 L 219.2 454.4 L 212.6 450.8 L 211.3 447.8 L 216.0 444.5 L 219.2 445.1 L 219.4 443.5 L 217.6 440.3 L 218.7 437.9 L 221.4 438.2 L 218.2 436.5 L 219.5 434.4 L 218.7 432.6 L 220.3 431.6 L 215.8 429.4 L 215.3 426.9 L 214.5 427.4 L 211.5 425.2 L 209.8 425.3 L 209.7 423.5 L 207.1 421.5 L 206.7 418.5 L 213.1 420.9 L 214.8 420.1 L 221.0 422.3 L 221.9 421.5 Z",
+        "dengue": {
+          "cases": 0,
+          "incidence_per_10k": 0.0,
+          "alert": "Bajo Riesgo / Sin Casos",
+          "period": "SE 1 - 24"
+        },
+        "chikungunya": {
+          "cases": 56,
+          "incidence_per_10k": 0.65,
+          "alert": "Bajo Riesgo / Residual",
+          "period": "SE 1 - 38"
+        }
+      },
+      "Santa Cruz": {
+        "name": "Santa Cruz",
+        "population": 3115000,
+        "centroid_xy": [
+          388.2,
+          367.0
+        ],
+        "svg_path": "M 248.7 302.9 L 247.7 305.9 L 248.9 307.2 L 247.9 307.0 L 248.7 308.2 L 247.5 309.7 L 248.8 309.7 L 248.2 311.1 L 249.5 310.5 L 248.5 312.0 L 249.9 312.4 L 248.9 312.4 L 248.5 313.5 L 248.9 312.7 L 249.8 313.2 L 249.3 314.6 L 250.2 314.4 L 250.4 315.6 L 248.8 315.6 L 250.3 316.0 L 250.4 317.2 L 251.5 316.3 L 250.7 320.1 L 249.6 320.3 L 251.3 321.4 L 251.5 323.6 L 250.3 325.2 L 252.3 325.3 L 250.8 326.5 L 252.4 326.5 L 251.1 328.5 L 249.6 327.6 L 250.3 329.1 L 251.9 328.9 L 250.0 330.9 L 251.1 333.4 L 249.5 333.4 L 250.5 333.9 L 249.5 334.4 L 249.5 336.2 L 249.0 334.9 L 247.7 335.2 L 247.8 338.7 L 246.0 340.5 L 247.4 341.5 L 247.4 342.7 L 246.5 341.7 L 245.2 343.7 L 246.3 345.7 L 244.2 344.8 L 244.0 347.0 L 245.3 346.5 L 245.8 346.6 L 244.9 346.9 L 246.5 348.4 L 246.1 350.2 L 248.2 350.7 L 246.9 351.5 L 248.3 351.3 L 247.3 352.3 L 248.5 352.2 L 247.8 353.5 L 249.1 353.9 L 247.9 354.6 L 251.1 355.9 L 249.6 356.6 L 249.6 357.3 L 250.4 356.5 L 251.2 357.0 L 250.5 358.1 L 253.0 357.5 L 252.6 358.9 L 253.4 357.9 L 254.6 359.7 L 255.6 358.7 L 255.1 359.8 L 256.3 360.4 L 257.8 359.8 L 256.5 361.2 L 258.6 361.4 L 259.2 363.4 L 261.5 363.1 L 261.8 364.5 L 263.2 363.6 L 263.1 365.2 L 264.9 365.7 L 264.3 367.7 L 265.8 366.7 L 266.4 368.2 L 265.6 369.2 L 268.1 369.3 L 269.6 370.9 L 270.2 374.2 L 269.3 376.6 L 265.2 376.4 L 264.2 377.8 L 262.7 377.8 L 261.6 382.6 L 259.1 382.6 L 257.8 381.5 L 256.5 382.9 L 254.2 382.5 L 254.6 385.3 L 252.5 387.9 L 252.6 389.4 L 247.5 391.3 L 245.3 397.7 L 246.2 399.6 L 245.1 400.1 L 250.3 407.1 L 253.6 406.8 L 257.7 409.8 L 259.3 415.9 L 261.5 417.8 L 260.9 419.5 L 261.7 419.6 L 261.8 421.5 L 267.2 425.1 L 268.2 429.6 L 266.1 432.7 L 266.9 433.0 L 266.6 436.9 L 267.9 438.2 L 267.8 439.9 L 271.1 442.6 L 272.4 446.1 L 275.9 446.7 L 277.4 448.1 L 279.8 455.9 L 283.9 456.2 L 284.7 449.3 L 288.7 450.4 L 290.5 449.3 L 293.2 449.9 L 291.5 455.8 L 292.8 460.2 L 292.2 463.7 L 293.8 474.8 L 292.6 481.0 L 293.1 486.9 L 292.0 494.5 L 292.3 498.5 L 293.8 500.0 L 294.3 502.7 L 293.1 504.8 L 294.4 514.5 L 298.4 513.3 L 303.7 513.8 L 305.8 513.1 L 306.5 511.3 L 308.4 511.0 L 308.3 514.1 L 359.6 513.3 L 370.8 497.3 L 378.9 476.7 L 428.3 468.6 L 455.4 461.3 L 493.6 463.7 L 534.3 485.4 L 532.7 487.1 L 532.2 491.0 L 533.4 491.9 L 535.5 498.6 L 534.0 500.8 L 536.3 499.9 L 537.4 498.2 L 539.2 498.1 L 540.1 496.0 L 542.2 495.9 L 543.3 494.3 L 545.7 495.2 L 547.2 492.8 L 547.6 492.0 L 535.7 482.3 L 550.8 449.5 L 554.0 449.5 L 554.9 448.4 L 553.6 446.9 L 553.7 443.3 L 551.6 443.4 L 560.6 413.6 L 565.2 413.0 L 559.7 408.0 L 553.5 394.9 L 555.2 394.9 L 555.1 394.0 L 553.9 392.4 L 554.0 390.4 L 550.9 386.2 L 550.8 384.8 L 552.8 382.7 L 546.3 377.8 L 541.6 380.6 L 539.5 379.6 L 539.0 378.0 L 536.2 377.7 L 536.1 376.0 L 534.9 375.8 L 534.6 374.7 L 532.7 374.9 L 532.6 373.3 L 530.3 373.3 L 529.3 370.9 L 524.1 365.7 L 524.1 361.0 L 522.6 360.0 L 523.0 356.7 L 520.7 354.4 L 521.4 351.1 L 520.6 349.2 L 522.5 338.9 L 526.7 335.3 L 525.9 331.3 L 526.4 329.6 L 528.1 328.8 L 527.4 324.0 L 524.5 323.8 L 524.2 325.5 L 522.7 326.5 L 446.9 323.8 L 446.6 311.8 L 444.1 288.1 L 429.4 270.9 L 443.8 270.9 L 442.6 249.5 L 440.4 248.9 L 439.7 244.4 L 437.0 239.9 L 437.8 237.9 L 435.1 235.6 L 433.4 229.5 L 434.1 225.6 L 436.8 221.7 L 434.8 214.8 L 433.9 214.5 L 434.4 212.2 L 431.4 212.0 L 431.8 210.9 L 430.4 211.4 L 427.4 208.4 L 425.9 209.3 L 424.4 207.5 L 424.2 208.3 L 423.6 207.2 L 421.2 207.0 L 418.6 204.5 L 416.1 203.9 L 414.3 201.6 L 414.5 200.5 L 410.6 200.9 L 410.5 199.0 L 411.4 198.3 L 409.9 197.7 L 408.6 197.7 L 409.2 198.8 L 408.5 199.2 L 406.9 198.3 L 406.3 200.0 L 402.9 198.9 L 402.5 200.2 L 401.1 200.0 L 399.6 198.3 L 390.5 201.1 L 387.9 200.0 L 299.5 234.7 L 281.5 254.3 L 283.6 256.6 L 282.7 261.0 L 283.8 266.1 L 283.0 267.2 L 284.0 268.1 L 282.0 269.7 L 282.9 273.8 L 285.1 274.5 L 284.9 276.1 L 286.6 276.9 L 286.0 278.5 L 287.6 282.5 L 290.1 284.4 L 289.4 286.0 L 291.2 288.0 L 292.1 287.1 L 292.9 288.8 L 294.3 289.1 L 293.8 292.9 L 295.3 292.8 L 296.0 294.9 L 298.5 295.3 L 298.9 296.7 L 301.6 296.8 L 303.4 299.9 L 305.2 300.5 L 304.6 304.0 L 307.1 305.4 L 307.3 306.7 L 248.7 302.9 Z",
+        "dengue": {
+          "cases": 25,
+          "incidence_per_10k": 0.08,
+          "alert": "Alerta Amarilla (Vigilancia)",
+          "period": "SE 1 - 24"
+        },
+        "chikungunya": {
+          "cases": 5989,
+          "incidence_per_10k": 19.23,
+          "alert": "Alerta Naranja (Alta Incidencia)",
+          "period": "SE 1 - 38"
+        }
+      },
+      "Tarija": {
+        "name": "Tarija",
+        "population": 534000,
+        "centroid_xy": [
+          285.7,
+          565.6
+        ],
+        "svg_path": "M 226.0 560.4 L 226.2 564.4 L 223.7 569.8 L 224.2 571.7 L 223.2 571.7 L 221.5 576.5 L 219.9 576.7 L 218.8 578.6 L 219.1 580.1 L 223.3 582.8 L 225.5 582.6 L 228.8 584.5 L 228.8 587.8 L 237.1 587.7 L 240.2 589.4 L 242.9 589.4 L 248.3 592.7 L 253.6 593.2 L 257.1 596.8 L 255.7 600.6 L 258.1 602.7 L 257.6 603.9 L 259.0 603.7 L 259.4 605.7 L 262.4 608.3 L 262.0 612.7 L 261.2 612.8 L 263.2 615.1 L 262.9 616.5 L 265.5 617.9 L 265.6 623.0 L 266.7 623.9 L 268.9 618.5 L 268.1 618.0 L 269.9 614.0 L 268.9 613.4 L 270.0 612.0 L 270.0 609.1 L 273.4 605.1 L 274.2 602.6 L 275.3 602.3 L 277.2 595.6 L 279.0 594.9 L 280.4 588.8 L 282.2 587.8 L 283.4 583.9 L 292.7 583.9 L 293.9 584.4 L 294.2 586.4 L 294.9 584.0 L 332.4 584.0 L 332.0 586.0 L 332.9 586.8 L 332.1 590.0 L 333.4 591.8 L 334.5 590.8 L 336.1 593.4 L 337.3 592.5 L 338.5 595.0 L 339.4 595.1 L 356.1 541.2 L 356.0 538.2 L 280.5 538.9 L 280.1 536.1 L 277.8 536.5 L 277.0 535.1 L 274.1 535.1 L 272.9 533.4 L 271.8 536.6 L 272.5 536.8 L 272.2 542.7 L 271.7 544.8 L 270.4 545.5 L 267.8 544.6 L 264.6 545.0 L 260.5 542.3 L 257.5 543.0 L 254.1 537.7 L 250.0 535.4 L 247.3 537.7 L 245.7 542.9 L 243.3 543.4 L 239.8 539.8 L 239.1 540.5 L 237.4 538.9 L 235.7 539.8 L 233.9 536.7 L 232.0 537.7 L 229.8 536.1 L 228.5 537.8 L 228.7 545.8 L 227.1 550.2 L 227.7 551.8 L 226.0 560.4 Z",
+        "dengue": {
+          "cases": 15,
+          "incidence_per_10k": 0.28,
+          "alert": "Alerta Amarilla (Vigilancia)",
+          "period": "SE 1 - 24"
+        },
+        "chikungunya": {
+          "cases": 1541,
+          "incidence_per_10k": 28.86,
+          "alert": "Alerta Roja (Muy Alta Incidencia)",
+          "period": "SE 1 - 38"
+        }
+      }
+    }
+  },
+  "metrics": [
+    {
+      "Serie": "Nacional",
+      "Modelo": "1. Regresión Lineal (tslm)",
+      "RMSE": 10832.36,
+      "MAE": 5458.89,
+      "MAPE_pct": 42.49
+    },
+    {
+      "Serie": "Nacional",
+      "Modelo": "3. SARIMA (Box-Cox)",
+      "RMSE": 11821.97,
+      "MAE": 6545.49,
+      "MAPE_pct": 63.95
+    },
+    {
+      "Serie": "Nacional",
+      "Modelo": "2. Holt-Winters (Log-Aditivo)",
+      "RMSE": 11848.26,
+      "MAE": 6044.64,
+      "MAPE_pct": 78.02
+    },
+    {
+      "Serie": "Nacional",
+      "Modelo": "4. SARIMAX Climático (INE)",
+      "RMSE": 12672.28,
+      "MAE": 6944.92,
+      "MAPE_pct": 60.36
+    },
+    {
+      "Serie": "Santa Cruz",
+      "Modelo": "1. Regresión Lineal (tslm)",
+      "RMSE": 8343.21,
+      "MAE": 4170.19,
+      "MAPE_pct": 51.54
+    },
+    {
+      "Serie": "Santa Cruz",
+      "Modelo": "2. Holt-Winters (Log-Aditivo)",
+      "RMSE": 9461.68,
+      "MAE": 4707.29,
+      "MAPE_pct": 63.21
+    },
+    {
+      "Serie": "Santa Cruz",
+      "Modelo": "3. SARIMA (Box-Cox)",
+      "RMSE": 9607.63,
+      "MAE": 5268.75,
+      "MAPE_pct": 84.81
+    },
+    {
+      "Serie": "Santa Cruz",
+      "Modelo": "4. SARIMAX Climático (INE)",
+      "RMSE": 9790.73,
+      "MAE": 5378.65,
+      "MAPE_pct": 81.81
+    }
+  ],
+  "anual": [
+    {
+      "Año": 2025,
+      "Serie": "Bolivia (Total Nacional)",
+      "Total_Anual_Estimado": 43285,
+      "Promedio_Mensual": 3607,
+      "Mes_Pico": "Marzo",
+      "Casos_Mes_Pico": 8885,
+      "Intervalo_Low95_Total": 7970,
+      "Intervalo_High95_Total": 897840,
+      "Total_Anual_SARIMAX": 26643
+    },
+    {
+      "Año": 2026,
+      "Serie": "Bolivia (Total Nacional)",
+      "Total_Anual_Estimado": 63675,
+      "Promedio_Mensual": 5306,
+      "Mes_Pico": "Marzo",
+      "Casos_Mes_Pico": 14827,
+      "Intervalo_Low95_Total": 5901,
+      "Intervalo_High95_Total": 30352765,
+      "Total_Anual_SARIMAX": 26400
+    },
+    {
+      "Año": 2027,
+      "Serie": "Bolivia (Total Nacional)",
+      "Total_Anual_Estimado": 50777,
+      "Promedio_Mensual": 4231,
+      "Mes_Pico": "Marzo",
+      "Casos_Mes_Pico": 11312,
+      "Intervalo_Low95_Total": 4294,
+      "Intervalo_High95_Total": 55105882,
+      "Total_Anual_SARIMAX": 24792
+    },
+    {
+      "Año": 2025,
+      "Serie": "Santa Cruz (Foco Regional)",
+      "Total_Anual_Estimado": 15365,
+      "Promedio_Mensual": 1280,
+      "Mes_Pico": "Enero",
+      "Casos_Mes_Pico": 3327,
+      "Intervalo_Low95_Total": 1984,
+      "Intervalo_High95_Total": 989193,
+      "Total_Anual_SARIMAX": 16133
+    },
+    {
+      "Año": 2026,
+      "Serie": "Santa Cruz (Foco Regional)",
+      "Total_Anual_Estimado": 9809,
+      "Promedio_Mensual": 817,
+      "Mes_Pico": "Marzo",
+      "Casos_Mes_Pico": 1887,
+      "Intervalo_Low95_Total": 874,
+      "Intervalo_High95_Total": 1542247,
+      "Total_Anual_SARIMAX": 10299
+    },
+    {
+      "Año": 2027,
+      "Serie": "Santa Cruz (Foco Regional)",
+      "Total_Anual_Estimado": 9698,
+      "Promedio_Mensual": 808,
+      "Mes_Pico": "Marzo",
+      "Casos_Mes_Pico": 1862,
+      "Intervalo_Low95_Total": 835,
+      "Intervalo_High95_Total": 1802319,
+      "Total_Anual_SARIMAX": 10183
+    }
+  ],
+  "audit": [
+    {
+      "archivo": "Base_Datos_Bolivia_final (2).csv",
+      "fuente": "Zenodo (Cabrera et al.)",
+      "tipo": "Epidemiológico + Clima",
+      "filas": 4572,
+      "t_res": "Semanal",
+      "s_res": "Departamental (9 deptos)",
+      "rango": "2014 - 2023",
+      "escala": "Casos Notificados (Totales)",
+      "utilidad": "CRITICA (Serie Base 2014-2023 SE 38)"
+    },
+    {
+      "archivo": "filtered_data_PAHO_1795723145762.csv",
+      "fuente": "OpenDengue / OPS-PLISA",
+      "tipo": "Epidemiológico",
+      "filas": 5674,
+      "t_res": "Semanal / Anual",
+      "s_res": "Admin0 y Admin1",
+      "rango": "1980 - 2024",
+      "escala": "Casos Notificados (Totales)",
+      "utilidad": "CRITICA (Extiende a 2023 cierre y 2024)"
+    },
+    {
+      "archivo": "BOLIVIA - TEMPERATURA MEDIA POR CIUDADES, SEGÚN AÑO Y MES, 1990 - 2026.xlsx",
+      "fuente": "INE / SENAMHI",
+      "tipo": "Meteorológico",
+      "filas": 524,
+      "t_res": "Mensual",
+      "s_res": "10 Ciudades Capitales",
+      "rango": "1990 - 2026 (Oct)",
+      "escala": "Grados Celsius (°C)",
+      "utilidad": "CRITICA (Covariable SARIMAX hasta 2026)"
+    },
+    {
+      "archivo": "BOLIVIA - PRECIPITACIÓN ACUMULADA POR CIUDADES, SEGÚN AÑO Y MES, 1990 - 2026.xlsx",
+      "fuente": "INE / SENAMHI",
+      "tipo": "Meteorológico",
+      "filas": 524,
+      "t_res": "Mensual",
+      "s_res": "10 Ciudades Capitales",
+      "rango": "1990 - 2026 (Oct)",
+      "escala": "Milímetros (mm)",
+      "utilidad": "CRITICA (Covariable SARIMAX hasta 2026)"
+    },
+    {
+      "archivo": "open-meteo-52.55N13.41E38m.csv",
+      "fuente": "Open-Meteo (Demo coords)",
+      "tipo": "Meteorológico Foráneo",
+      "filas": 364,
+      "t_res": "Horario",
+      "s_res": "Berlín, Alemania (52.55N, 13.41E)",
+      "rango": NaN,
+      "escala": "°C",
+      "utilidad": "DESCARTADO (Ubicación no corresponde a Bolivia)"
+    }
+  ],
+  "bitacora": [
+    {
+      "run_id": "RUN-20261126-203407",
+      "fecha_hora": "2026-11-26 20:34:07",
+      "timestamp_iso": "2026-11-26T20:34:07.942348",
+      "estado": "EXITOSO",
+      "duracion_segundos": 185.4,
+      "notas": "Ejecución base de validación y pronósticos multianuales",
+      "parametros": {
+        "frecuencia_serie": "Mensual (ts, frequency = 12)",
+        "horizonte_proyeccion": "36 meses (3 años: 2025-2027)",
+        "particion_entrenamiento": "2014-01 a 2022-12 (108 meses)",
+        "particion_prueba": "2023-01 a 2024-12 (24 meses / 2 años)",
+        "transformacion_estabilizacion": "Box-Cox (lambda = -0.217) y log1p",
+        "covariables_climaticas": "INE / SENAMHI (Temperatura media y precipitación rezagadas 1 y 2 meses)",
+        "modelos_evaluados": [
+          "1. Regresión Lineal (tslm)",
+          "2. Holt-Winters (Log-Aditivo)",
+          "3. SARIMA (Box-Cox)",
+          "4. SARIMAX Climático (INE)"
+        ]
+      },
+      "entorno": {
+        "sistema_operativo": "Windows 11",
+        "arquitectura": "AMD64",
+        "python_version": "3.12.3",
+        "usuario": "YOSHUA",
+        "directorio_trabajo": "C:\\Users\\YOSHUA\\Documents\\PDF_MATERIAL_MATERIAS\\MINERIA DE DATOS\\PROYECTO SERIES DE TIEMPO"
+      },
+      "resumen_desempeno": {
+        "mejor_modelo_nacional": "1. Regresión Lineal (tslm)",
+        "rmse_mejor_nacional": 10832.36,
+        "mae_mejor_nacional": 5458.89,
+        "proyeccion_2025_nacional": 43285,
+        "proyeccion_2026_nacional": 63675,
+        "proyeccion_2027_nacional": 50777
+      },
+      "metricas_completas": [
+        {
+          "Serie": "Nacional",
+          "Modelo": "1. Regresión Lineal (tslm)",
+          "RMSE": 10832.36,
+          "MAE": 5458.89,
+          "MAPE_pct": 42.49
+        },
+        {
+          "Serie": "Nacional",
+          "Modelo": "3. SARIMA (Box-Cox)",
+          "RMSE": 11187.78,
+          "MAE": 6348.66,
+          "MAPE_pct": 69.73
+        },
+        {
+          "Serie": "Nacional",
+          "Modelo": "2. Holt-Winters (Log-Aditivo)",
+          "RMSE": 11848.26,
+          "MAE": 6044.64,
+          "MAPE_pct": 78.02
+        },
+        {
+          "Serie": "Nacional",
+          "Modelo": "4. SARIMAX Climático (INE)",
+          "RMSE": 12658.61,
+          "MAE": 6957.13,
+          "MAPE_pct": 61.2
+        },
+        {
+          "Serie": "Santa Cruz",
+          "Modelo": "1. Regresión Lineal (tslm)",
+          "RMSE": 8343.21,
+          "MAE": 4170.19,
+          "MAPE_pct": 51.54
+        },
+        {
+          "Serie": "Santa Cruz",
+          "Modelo": "2. Holt-Winters (Log-Aditivo)",
+          "RMSE": 9461.68,
+          "MAE": 4707.29,
+          "MAPE_pct": 63.21
+        },
+        {
+          "Serie": "Santa Cruz",
+          "Modelo": "3. SARIMA (Box-Cox)",
+          "RMSE": 9607.63,
+          "MAE": 5268.75,
+          "MAPE_pct": 84.81
+        },
+        {
+          "Serie": "Santa Cruz",
+          "Modelo": "4. SARIMAX Climático (INE)",
+          "RMSE": 9790.73,
+          "MAE": 5378.65,
+          "MAPE_pct": 81.81
+        }
+      ],
+      "pronosticos_consolidados": [
+        {
+          "Año": 2025,
+          "Serie": "Bolivia (Total Nacional)",
+          "Total_Anual_Estimado": 43285,
+          "Promedio_Mensual": 3607,
+          "Mes_Pico": "Marzo",
+          "Casos_Mes_Pico": 8885,
+          "Intervalo_Low95_Total": 7970,
+          "Intervalo_High95_Total": 897840,
+          "Total_Anual_SARIMAX": 26643
+        },
+        {
+          "Año": 2026,
+          "Serie": "Bolivia (Total Nacional)",
+          "Total_Anual_Estimado": 63675,
+          "Promedio_Mensual": 5306,
+          "Mes_Pico": "Marzo",
+          "Casos_Mes_Pico": 14827,
+          "Intervalo_Low95_Total": 5901,
+          "Intervalo_High95_Total": 30352765,
+          "Total_Anual_SARIMAX": 26400
+        },
+        {
+          "Año": 2027,
+          "Serie": "Bolivia (Total Nacional)",
+          "Total_Anual_Estimado": 50777,
+          "Promedio_Mensual": 4231,
+          "Mes_Pico": "Marzo",
+          "Casos_Mes_Pico": 11312,
+          "Intervalo_Low95_Total": 4294,
+          "Intervalo_High95_Total": 55105882,
+          "Total_Anual_SARIMAX": 24792
+        },
+        {
+          "Año": 2025,
+          "Serie": "Santa Cruz (Foco Regional)",
+          "Total_Anual_Estimado": 15365,
+          "Promedio_Mensual": 1280,
+          "Mes_Pico": "Enero",
+          "Casos_Mes_Pico": 3327,
+          "Intervalo_Low95_Total": 1984,
+          "Intervalo_High95_Total": 989193,
+          "Total_Anual_SARIMAX": 16133
+        },
+        {
+          "Año": 2026,
+          "Serie": "Santa Cruz (Foco Regional)",
+          "Total_Anual_Estimado": 9809,
+          "Promedio_Mensual": 817,
+          "Mes_Pico": "Marzo",
+          "Casos_Mes_Pico": 1887,
+          "Intervalo_Low95_Total": 874,
+          "Intervalo_High95_Total": 1542247,
+          "Total_Anual_SARIMAX": 10299
+        },
+        {
+          "Año": 2027,
+          "Serie": "Santa Cruz (Foco Regional)",
+          "Total_Anual_Estimado": 9698,
+          "Promedio_Mensual": 808,
+          "Mes_Pico": "Marzo",
+          "Casos_Mes_Pico": 1862,
+          "Intervalo_Low95_Total": 835,
+          "Intervalo_High95_Total": 1802319,
+          "Total_Anual_SARIMAX": 10183
+        }
+      ],
+      "figuras_artefactos": [
+        {
+          "nombre": "01_serie_historica_dengue.png",
+          "tamano_bytes": 384934,
+          "hash_md5": "1cb2b10935",
+          "ruta_relativa": "outputs/figures/01_serie_historica_dengue.png"
+        },
+        {
+          "nombre": "02_descomposicion_stl_nacional.png",
+          "tamano_bytes": 47275,
+          "hash_md5": "fcf00c5789",
+          "ruta_relativa": "outputs/figures/02_descomposicion_stl_nacional.png"
+        },
+        {
+          "nombre": "03_descomposicion_stl_santacruz.png",
+          "tamano_bytes": 43963,
+          "hash_md5": "60981a4091",
+          "ruta_relativa": "outputs/figures/03_descomposicion_stl_santacruz.png"
+        },
+        {
+          "nombre": "04_acf_pacf_diagnostico.png",
+          "tamano_bytes": 52886,
+          "hash_md5": "a281a3bf9b",
+          "ruta_relativa": "outputs/figures/04_acf_pacf_diagnostico.png"
+        },
+        {
+          "nombre": "05_correlacion_cruzada_clima_ccf.png",
+          "tamano_bytes": 70005,
+          "hash_md5": "70a0339442",
+          "ruta_relativa": "outputs/figures/05_correlacion_cruzada_clima_ccf.png"
+        },
+        {
+          "nombre": "06_estacionalidad_mensual_boxplot.png",
+          "tamano_bytes": 239943,
+          "hash_md5": "b765ad2edc",
+          "ruta_relativa": "outputs/figures/06_estacionalidad_mensual_boxplot.png"
+        },
+        {
+          "nombre": "07_competencia_modelos_test.png",
+          "tamano_bytes": 256578,
+          "hash_md5": "49a7905339",
+          "ruta_relativa": "outputs/figures/07_competencia_modelos_test.png"
+        },
+        {
+          "nombre": "08_residuos_modelo_ganador.png",
+          "tamano_bytes": 90286,
+          "hash_md5": "3706355274",
+          "ruta_relativa": "outputs/figures/08_residuos_modelo_ganador.png"
+        },
+        {
+          "nombre": "09_pronostico_multianual_nacional.png",
+          "tamano_bytes": 60138,
+          "hash_md5": "9f9186e834",
+          "ruta_relativa": "outputs/figures/09_pronostico_multianual_nacional.png"
+        },
+        {
+          "nombre": "10_pronostico_multianual_santacruz.png",
+          "tamano_bytes": 68686,
+          "hash_md5": "c2b8ebcb60",
+          "ruta_relativa": "outputs/figures/10_pronostico_multianual_santacruz.png"
+        },
+        {
+          "nombre": "11_pronostico_comparativo_anual_barras.png",
+          "tamano_bytes": 61941,
+          "hash_md5": "7792eeada1",
+          "ruta_relativa": "outputs/figures/11_pronostico_comparativo_anual_barras.png"
+        }
+      ]
+    }
+  ]
+}
