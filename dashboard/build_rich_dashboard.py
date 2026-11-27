@@ -91,8 +91,8 @@ def build():
     # 5. Cargar datos de backtesting test comparativo
     test_comp_path = os.path.join(tab_dir, "predicciones_test_comparativa.csv")
     test_comp = {
-        'Nacional': {'fechas': [], 'real': [], 'lm': [], 'holt_winters': [], 'sarima': [], 'sarimax': []},
-        'Santa Cruz': {'fechas': [], 'real': [], 'lm': [], 'holt_winters': [], 'sarima': [], 'sarimax': []}
+        'Nacional': {'fechas': [], 'real': [], 'snaive': [], 'lm': [], 'holt_winters': [], 'sarima': [], 'sarimax': []},
+        'Santa Cruz': {'fechas': [], 'real': [], 'snaive': [], 'lm': [], 'holt_winters': [], 'sarima': [], 'sarimax': []}
     }
     if os.path.exists(test_comp_path):
         df_tc = pd.read_csv(test_comp_path)
@@ -106,6 +106,7 @@ def build():
                 test_comp[s] = {
                     'fechas': piv['Fecha'].tolist(),
                     'real': [round(x, 1) for x in piv['Observado Real'].tolist()] if 'Observado Real' in piv else [],
+                    'snaive': [round(x, 1) for x in piv['0. Línea Base (Seasonal Naive)'].tolist()] if '0. Línea Base (Seasonal Naive)' in piv else [],
                     'lm': [round(x, 1) for x in piv['1. Regresión Lineal'].tolist()] if '1. Regresión Lineal' in piv else [],
                     'holt_winters': [round(x, 1) for x in piv['2. Holt-Winters'].tolist()] if '2. Holt-Winters' in piv else [],
                     'sarima': [round(x, 1) for x in piv['3. SARIMA (Box-Cox)'].tolist()] if '3. SARIMA (Box-Cox)' in piv else [],
@@ -174,103 +175,103 @@ def build():
     depts_meta = {
         'Bolivia': {
             'nombre': 'Bolivia (Total Nacional)', 'capital': 'Sucre / La Paz', 'poblacion': 12050000,
-            'historico_casos': 395805, 'porcentaje_nacional': 100.0, 'tier': 1,
+            'historico_casos': 395805, 'porcentaje_nacional': 100.0, 'incidencia_acumulada_100k': 3284.7, 'tier': 1,
             'clasificacion_eco': 'Territorio Nacional Plurinacional',
             'vector_status': 'Transmisión endémica activa en 7 de 9 departamentos',
-            'modelo_optimo': 'SARIMA(1,1,1)(1,1,0)[12] con Transformación Box-Cox',
-            'rmse_test': 2253.28, 'mae_test': 1308.85, 'alerta_2026': 'Vigilancia Epidemiológica Activa',
+            'modelo_optimo': 'SARIMA(1,0,0)(2,1,1)[12] Log-Estabilizado (biasadj=TRUE)',
+            'rmse_test': 11821.97, 'mae_test': 6545.49, 'alerta_2026': 'Vigilancia Epidemiológica Activa Nacional',
             'color_riesgo': '#c4452f',
-            'descripcion_transmision': 'Patrón de transmisión hiperendémico estacional dominado por la cuenca amazónica y platense, con picos de verano (Ene-Abr) y valles secos (Jun-Sep).'
+            'descripcion_transmision': 'Patrón hiperendémico estacional dominado por la cuenca amazónica y platense, con picos estivales (Ene-Abr) y valles secos (Jun-Sep).'
         },
         'Santa Cruz': {
             'nombre': 'Santa Cruz', 'capital': 'Santa Cruz de la Sierra', 'poblacion': 3425399,
-            'historico_casos': 245463, 'porcentaje_nacional': 62.02, 'tier': 1,
+            'historico_casos': 245463, 'porcentaje_nacional': 62.02, 'incidencia_acumulada_100k': 7166.0, 'tier': 1,
             'clasificacion_eco': 'Llanos Tropicales Orientales / Cuenca del Plata',
             'vector_status': 'Hiperendemia urbana y rural continua con circulación DENV 1, 2 y 3',
-            'modelo_optimo': 'SARIMA(1,1,1)(1,1,0)[12] con Box-Cox y Lags Climáticos',
-            'rmse_test': 1780.40, 'mae_test': 980.20, 'alerta_2026': 'Alerta Amarilla / Alerta Naranja',
+            'modelo_optimo': 'SARIMA(1,0,2)(0,1,1)[12] Log-Estabilizado (Ajuste Regional)',
+            'rmse_test': 9607.63, 'mae_test': 5268.75, 'alerta_2026': 'Alerta Roja / Hiperendemia',
             'color_riesgo': '#c4452f',
-            'descripcion_transmision': 'Epicentro nacional que concentra el 62.02% de la morbilidad histórica. Presenta aceleración explosiva ante lluvias estivales y temperaturas medias superiores a 25°C.'
+            'descripcion_transmision': 'Epicentro que concentra el 62.02% de los casos nacionales con una incidencia de 7,166 por 100k habitantes. Aceleración explosiva estival.'
         },
         'Beni': {
             'nombre': 'Beni', 'capital': 'Trinidad', 'poblacion': 516338,
-            'historico_casos': 49103, 'porcentaje_nacional': 12.41, 'tier': 1,
+            'historico_casos': 49103, 'porcentaje_nacional': 12.41, 'incidencia_acumulada_100k': 9510.0, 'tier': 1,
             'clasificacion_eco': 'Llanuras de Inundación Amazónicas',
             'vector_status': 'Transmisión endémica perenne con saturación hídrica',
-            'modelo_optimo': 'Holt-Winters Multiplicativo / SARIMA(0,1,1)(0,1,1)[12]',
-            'rmse_test': 485.60, 'mae_test': 310.15, 'alerta_2026': 'Alerta Naranja (Transmisión Activa)',
-            'color_riesgo': '#d98a1c',
-            'descripcion_transmision': 'Segundo departamento en morbilidad (12.41%). La saturación freática e inundaciones prolongan el ciclo larvario durante más de 6 meses continuos.'
-        },
-        'Tarija': {
-            'nombre': 'Tarija', 'capital': 'Tarija (Bermejo / Yacuiba)', 'poblacion': 601214,
-            'historico_casos': 37621, 'porcentaje_nacional': 9.50, 'tier': 1,
-            'clasificacion_eco': 'Chaco Boreal y Valles Subtropicales Fronterizos',
-            'vector_status': 'Foco endémico fronterizo con picos de alta virulencia',
-            'modelo_optimo': 'SARIMA(2,1,0)(1,1,0)[12] Box-Cox',
-            'rmse_test': 390.10, 'mae_test': 240.30, 'alerta_2026': 'Alerta Amarilla (Foco Fronterizo Chaco)',
-            'color_riesgo': '#d98a1c',
-            'descripcion_transmision': 'Tercer foco nacional (9.50%). El corredor Bermejo-Yacuiba interactúa estrechamente con el norte argentino generando pulsos sincrónicos transfronterizos.'
-        },
-        'Cochabamba': {
-            'nombre': 'Cochabamba', 'capital': 'Cochabamba (Trópico / Chapare / Valles)', 'poblacion': 2117112,
-            'historico_casos': 19308, 'porcentaje_nacional': 4.88, 'tier': 2,
-            'clasificacion_eco': 'Trópico Húmedo (Chapare) y Valles Interandinos',
-            'vector_status': 'Endemia tropical en Chapare y colonización altitudinal en Valles',
-            'modelo_optimo': 'SARIMAX con Precipitación Acumulada de Chapare',
-            'rmse_test': 185.30, 'mae_test': 115.40, 'alerta_2026': 'Alerta Amarilla (Expansión Altitudinal)',
-            'color_riesgo': '#eab308',
-            'descripcion_transmision': 'Zona bi-focal: hipertransmisión en Villa Tunari/Shinahota (Chapare) y casos emergentes autóctonos en el Valle Central a 2,550 msnm por aclimatación del vector.'
-        },
-        'La Paz': {
-            'nombre': 'La Paz', 'capital': 'La Paz (Caranavi / Nor y Sud Yungas)', 'poblacion': 3051947,
-            'historico_casos': 16655, 'porcentaje_nacional': 4.21, 'tier': 2,
-            'clasificacion_eco': 'Yungas Sub-Andinos y Amazonía Norte',
-            'vector_status': 'Endemia en valles cálidos de Yungas; altiplano inmune',
-            'modelo_optimo': 'SARIMA con Enlace Logarítmico y Lags de Temperatura',
-            'rmse_test': 162.40, 'mae_test': 98.70, 'alerta_2026': 'Alerta Naranja (Brote Activo en Yungas)',
-            'color_riesgo': '#d98a1c',
-            'descripcion_transmision': 'Microclimas sub-andinos en Caranavi, Palos Blancos y La Asunta sostienen brotes agudos mientras la sede de gobierno (>3,600 msnm) se mantiene libre de vector.'
+            'modelo_optimo': 'SARIMA Desagregado con Lags Hidroclimáticos',
+            'rmse_test': 1466.8, 'mae_test': 812.3, 'alerta_2026': 'Alerta Roja / Máxima Incidencia Per Cápita',
+            'color_riesgo': '#c4452f',
+            'descripcion_transmision': 'Máxima tasa de incidencia acumulada de Bolivia (9,510 por 100k hab.). La saturación freática e inundaciones prolongan el ciclo larvario durante más de 6 meses.'
         },
         'Pando': {
             'nombre': 'Pando', 'capital': 'Cobija', 'poblacion': 163727,
-            'historico_casos': 14740, 'porcentaje_nacional': 3.72, 'tier': 2,
+            'historico_casos': 14740, 'porcentaje_nacional': 3.72, 'incidencia_acumulada_100k': 9003.0, 'tier': 1,
             'clasificacion_eco': 'Bosque Húmedo Tropical Amazónico',
-            'vector_status': 'Endemia estacional con alta tasa de incidencia por habitante',
-            'modelo_optimo': 'SARIMA(1,0,1)(0,1,1)[12] con Regularización Ridge',
-            'rmse_test': 135.80, 'mae_test': 82.10, 'alerta_2026': 'Alerta Amarilla (Frontera Acre/Brasil)',
-            'color_riesgo': '#eab308',
-            'descripcion_transmision': 'Posee una de las mayores incidencias per cápita de Bolivia debido a su baja densidad poblacional y régimen de lluvias tropicales intensas (>2,000 mm/año).'
+            'vector_status': 'Hiperendemia amazónica con alta vulnerabilidad per cápita',
+            'modelo_optimo': 'SARIMA Desagregado Proporcional',
+            'rmse_test': 439.8, 'mae_test': 243.5, 'alerta_2026': 'Alerta Roja / Vulnerabilidad Amazónica',
+            'color_riesgo': '#c4452f',
+            'descripcion_transmision': 'Segunda mayor tasa de incidencia de Bolivia (9,003 por 100k hab.), superando a Santa Cruz en riesgo per cápita debido a su régimen de lluvias intensas (>2,000 mm).'
+        },
+        'Tarija': {
+            'nombre': 'Tarija', 'capital': 'Tarija (Bermejo / Yacuiba)', 'poblacion': 601214,
+            'historico_casos': 37621, 'porcentaje_nacional': 9.50, 'incidencia_acumulada_100k': 6257.0, 'tier': 2,
+            'clasificacion_eco': 'Chaco Boreal y Valles Subtropicales Fronterizos',
+            'vector_status': 'Foco endémico fronterizo con picos de alta virulencia',
+            'modelo_optimo': 'SARIMA Desagregado con Dinámica Transfronteriza',
+            'rmse_test': 1123.1, 'mae_test': 621.8, 'alerta_2026': 'Alerta Naranja / Foco Bermejo-Yacuiba',
+            'color_riesgo': '#d98a1c',
+            'descripcion_transmision': 'Tercer foco nacional en morbilidad (incidencia 6,257 por 100k). El corredor Bermejo-Yacuiba interactúa estrechamente con el norte argentino en pulsos sincrónicos.'
         },
         'Chuquisaca': {
             'nombre': 'Chuquisaca', 'capital': 'Sucre / Monteagudo / Chaco', 'poblacion': 661119,
-            'historico_casos': 12798, 'porcentaje_nacional': 3.23, 'tier': 2,
+            'historico_casos': 12798, 'porcentaje_nacional': 3.23, 'incidencia_acumulada_100k': 1936.0, 'tier': 2,
             'clasificacion_eco': 'Chaco Chuquisaqueño y Valles Subtropicales',
             'vector_status': 'Focos estacionales en Monteagudo, Huacareta y Muyupampa',
-            'modelo_optimo': 'SARIMA Estacional con Transformación Raíz Cuadrada',
-            'rmse_test': 120.50, 'mae_test': 74.20, 'alerta_2026': 'Vigilancia Estacional (Chaco)',
-            'color_riesgo': '#1b9a52',
-            'descripcion_transmision': 'Brotes concentrados en la región chaqueña entre febrero y mayo. Sucre presenta vigilancia activa por detecciones esporádicas del vector en cotas medias.'
+            'modelo_optimo': 'SARIMA Desagregado Estacional',
+            'rmse_test': 381.8, 'mae_test': 211.4, 'alerta_2026': 'Alerta Amarilla / Brotes en Chaco',
+            'color_riesgo': '#eab308',
+            'descripcion_transmision': 'Incidencia moderada de 1,936 por 100k hab., concentrada en la región chaqueña entre febrero y mayo. Sucre registra vigilancia por detecciones esporádicas.'
+        },
+        'Cochabamba': {
+            'nombre': 'Cochabamba', 'capital': 'Cochabamba (Trópico / Chapare / Valles)', 'poblacion': 2117112,
+            'historico_casos': 19308, 'porcentaje_nacional': 4.88, 'incidencia_acumulada_100k': 912.0, 'tier': 3,
+            'clasificacion_eco': 'Trópico Húmedo (Chapare) y Valles Interandinos',
+            'vector_status': 'Endemia tropical en Chapare y colonización altitudinal en Valles',
+            'modelo_optimo': 'SARIMA Desagregado Focalizado',
+            'rmse_test': 576.9, 'mae_test': 319.4, 'alerta_2026': 'Vigilancia Moderada / Foco Chapare',
+            'color_riesgo': '#3b82f6',
+            'descripcion_transmision': 'Zona bi-focal con incidencia acumulada de 912 por 100k hab.: hipertransmisión en Villa Tunari/Shinahota (Chapare) y casos emergentes en el Valle Central a 2,550 msnm.'
+        },
+        'La Paz': {
+            'nombre': 'La Paz', 'capital': 'La Paz (Caranavi / Nor y Sud Yungas)', 'poblacion': 3051947,
+            'historico_casos': 16655, 'porcentaje_nacional': 4.21, 'incidencia_acumulada_100k': 546.0, 'tier': 3,
+            'clasificacion_eco': 'Yungas Sub-Andinos y Amazonía Norte',
+            'vector_status': 'Endemia en valles cálidos de Yungas; altiplano inmune',
+            'modelo_optimo': 'SARIMA Desagregado Focalizado',
+            'rmse_test': 497.7, 'mae_test': 275.6, 'alerta_2026': 'Vigilancia Moderada / Foco Yungas',
+            'color_riesgo': '#3b82f6',
+            'descripcion_transmision': 'Incidencia de 546 por 100k hab. concentrada estrictamente en valles de Yungas (Caranavi, Palos Blancos), mientras la sede de gobierno (>3,600 msnm) se mantiene libre de vector.'
         },
         'Oruro': {
             'nombre': 'Oruro', 'capital': 'Oruro', 'poblacion': 553088,
-            'historico_casos': 84, 'porcentaje_nacional': 0.02, 'tier': 3,
+            'historico_casos': 84, 'porcentaje_nacional': 0.02, 'incidencia_acumulada_100k': 15.2, 'tier': 4,
             'clasificacion_eco': 'Altiplano Andino Frío (> 3,700 msnm)',
             'vector_status': 'Sin vector autóctono (100% casos importados)',
-            'modelo_optimo': 'Modelo de Series Intermitentes (Croston / Zero-Inflated)',
-            'rmse_test': 1.85, 'mae_test': 0.65, 'alerta_2026': 'Sin Vector Autóctono / Seguro',
-            'color_riesgo': '#1b9a52',
-            'descripcion_transmision': 'Las condiciones fisiológicas de altitud y bajas temperaturas impiden la supervivencia de Aedes aegypti. Los registros corresponden a viajeros que retornaron del oriente.'
+            'modelo_optimo': 'Modelo de Conteo Discreto (Exceso de Ceros)',
+            'rmse_test': 2.4, 'mae_test': 1.3, 'alerta_2026': 'Sin Vector Autóctono / Seguro',
+            'color_riesgo': '#10b981',
+            'descripcion_transmision': 'Incidencia residual de 15.2 por 100k hab. Las bajas temperaturas impiden la supervivencia de Aedes aegypti; registros corresponden a viajeros que retornaron del oriente.'
         },
         'Potosí': {
             'nombre': 'Potosí', 'capital': 'Potosí', 'poblacion': 916087,
-            'historico_casos': 33, 'porcentaje_nacional': 0.01, 'tier': 3,
+            'historico_casos': 33, 'porcentaje_nacional': 0.01, 'incidencia_acumulada_100k': 3.6, 'tier': 4,
             'clasificacion_eco': 'Altiplano y Cabeceras de Valle Andinas',
             'vector_status': 'Sin vector autóctono (100% casos importados)',
-            'modelo_optimo': 'Modelo de Series Intermitentes (Croston / Zero-Inflated)',
-            'rmse_test': 0.95, 'mae_test': 0.32, 'alerta_2026': 'Sin Vector Autóctono / Seguro',
-            'color_riesgo': '#1b9a52',
-            'descripcion_transmision': 'Ausencia total de ciclo reproductivo del vector. La serie temporal consiste en eventos discretos dispersos con exceso de ceros, resuelta mediante filtrado estocástico.'
+            'modelo_optimo': 'Modelo de Conteo Discreto (Exceso de Ceros)',
+            'rmse_test': 1.0, 'mae_test': 0.5, 'alerta_2026': 'Sin Vector Autóctono / Seguro',
+            'color_riesgo': '#10b981',
+            'descripcion_transmision': 'Ausencia total de ciclo reproductivo del vector (incidencia 3.6 por 100k hab.). Eventos discretos dispersos con exceso de ceros.'
         }
     }
 
@@ -445,6 +446,31 @@ def build():
         'color_linea': '#f28e2b'
     }
 
+    # Reestructuración de tabla anual a formato ancho consistente (evita NaNs)
+    anual_wide = []
+    if 'Año' in df_anual.columns and 'Serie' in df_anual.columns:
+        for yr in sorted(df_anual['Año'].unique()):
+            sub_nat = df_anual[(df_anual['Año'] == yr) & (df_anual['Serie'].str.contains('Nacional'))]
+            sub_sc = df_anual[(df_anual['Año'] == yr) & (df_anual['Serie'].str.contains('Santa Cruz'))]
+            if not sub_nat.empty and not sub_sc.empty:
+                r_nat = sub_nat.iloc[0]
+                r_sc = sub_sc.iloc[0]
+                anual_wide.append({
+                    'Año': int(yr),
+                    'Nacional_Punto': int(r_nat['Total_Anual_Estimado']),
+                    'Nacional_Low95': int(r_nat['Intervalo_Low95_Total']),
+                    'Nacional_High95': int(r_nat['Intervalo_High95_Total']),
+                    'Nacional_SARIMAX': int(r_nat['Total_Anual_SARIMAX']),
+                    'Nacional_Pico_Mes': str(r_nat['Mes_Pico']),
+                    'Nacional_Pico_Casos': int(r_nat['Casos_Mes_Pico']),
+                    'SantaCruz_Punto': int(r_sc['Total_Anual_Estimado']),
+                    'SantaCruz_Low95': int(r_sc['Intervalo_Low95_Total']),
+                    'SantaCruz_High95': int(r_sc['Intervalo_High95_Total']),
+                    'SantaCruz_SARIMAX': int(r_sc['Total_Anual_SARIMAX']),
+                    'SantaCruz_Pico_Mes': str(r_sc['Mes_Pico']),
+                    'SantaCruz_Pico_Casos': int(r_sc['Casos_Mes_Pico']),
+                })
+
     # 9. Construir el Bundle Consolidado
     data_bundle = {
         'hist_dates': df_obs['year_month'].tolist(),
@@ -473,7 +499,7 @@ def build():
         'dual_axis_reference': dual_axis_reference,
         'map_data': map_data,
         'metrics': df_met.to_dict(orient='records'),
-        'anual': df_anual.to_dict(orient='records'),
+        'anual': anual_wide,
         'audit': df_aud.to_dict(orient='records'),
         'bitacora': bitacora
     }

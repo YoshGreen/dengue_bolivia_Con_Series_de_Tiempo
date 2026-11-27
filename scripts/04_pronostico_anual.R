@@ -82,21 +82,25 @@ xreg_full_sc    <- as.matrix(df_ts %>% select(temp_sc_lag1, prep_sc_lag1))
 # ==============================================================================
 cat("[1/4] Reentrenando modelos al 100% de la serie observada (132 meses)...\n")
 
-# Modelo SARIMA Nacional al 100%
-fit_sarima_nat_full <- auto.arima(ts_nat_full, seasonal = TRUE, lambda = "auto", stepwise = FALSE, approximation = FALSE)
-fc_sarima_nat_36    <- forecast(fit_sarima_nat_full, h = h_forecast, level = c(80, 95))
+# Estabilización de Box-Cox con cota inferior en 0 para evitar explosión de colas
+lambda_nat <- BoxCox.lambda(ts_nat_full, lower = 0, upper = 1)
+lambda_sc  <- BoxCox.lambda(ts_sc_full, lower = 0, upper = 1)
+
+# Modelo SARIMA Nacional al 100% con corrección de sesgo
+fit_sarima_nat_full <- auto.arima(ts_nat_full, seasonal = TRUE, lambda = lambda_nat, stepwise = FALSE, approximation = FALSE)
+fc_sarima_nat_36    <- forecast(fit_sarima_nat_full, h = h_forecast, level = c(80, 95), biasadj = TRUE)
 
 # Modelo SARIMAX Nacional al 100%
-fit_sarimax_nat_full <- auto.arima(ts_nat_full, xreg = xreg_full_nat, seasonal = TRUE, lambda = "auto", stepwise = FALSE, approximation = FALSE)
-fc_sarimax_nat_36    <- forecast(fit_sarimax_nat_full, xreg = xreg_future_nat, level = c(80, 95))
+fit_sarimax_nat_full <- auto.arima(ts_nat_full, xreg = xreg_full_nat, seasonal = TRUE, lambda = lambda_nat, stepwise = FALSE, approximation = FALSE)
+fc_sarimax_nat_36    <- forecast(fit_sarimax_nat_full, xreg = xreg_future_nat, level = c(80, 95), biasadj = TRUE)
 
 # Modelo SARIMA Santa Cruz al 100%
-fit_sarima_sc_full <- auto.arima(ts_sc_full, seasonal = TRUE, lambda = "auto", stepwise = FALSE, approximation = FALSE)
-fc_sarima_sc_36    <- forecast(fit_sarima_sc_full, h = h_forecast, level = c(80, 95))
+fit_sarima_sc_full <- auto.arima(ts_sc_full, seasonal = TRUE, lambda = lambda_sc, stepwise = FALSE, approximation = FALSE)
+fc_sarima_sc_36    <- forecast(fit_sarima_sc_full, h = h_forecast, level = c(80, 95), biasadj = TRUE)
 
 # Modelo SARIMAX Santa Cruz al 100%
-fit_sarimax_sc_full <- auto.arima(ts_sc_full, xreg = xreg_full_sc, seasonal = TRUE, lambda = "auto", stepwise = FALSE, approximation = FALSE)
-fc_sarimax_sc_36    <- forecast(fit_sarimax_sc_full, xreg = xreg_future_sc, level = c(80, 95))
+fit_sarimax_sc_full <- auto.arima(ts_sc_full, xreg = xreg_full_sc, seasonal = TRUE, lambda = lambda_sc, stepwise = FALSE, approximation = FALSE)
+fc_sarimax_sc_36    <- forecast(fit_sarimax_sc_full, xreg = xreg_future_sc, level = c(80, 95), biasadj = TRUE)
 
 cat(sprintf("   - SARIMA Nacional 100%%: %s (lambda = %.3f)\n",
             paste(arimaorder(fit_sarima_nat_full), collapse = ","), fit_sarima_nat_full$lambda))
@@ -136,9 +140,25 @@ write.csv(df_fc_detail, file.path(tab_dir, "pronostico_mensual_detallado.csv"), 
 
 
 # ==============================================================================
-# 3. TABLA CONSOLIDADA ANUAL (REQUISITO PRINCIPAL DE CÁTEDRA)
+# 3. TABLA CONSOLIDADA ANUAL CON SIMULACIÓN DE TRAYECTORIAS
 # ==============================================================================
-cat("\n[3/4] Generando Tabla Consolidada Anual (Total, Promedio, Pico, Intervalos)...\n")
+cat("\n[3/4] Generando Tabla Consolidada Anual mediante simulación de trayectorias (2,000 réplicas)...\n")
+
+set.seed(123)
+sims_nat <- replicate(2000, simulate(fit_sarima_nat_full, nsim = h_forecast, bootstrap = TRUE))
+sims_sc  <- replicate(2000, simulate(fit_sarima_sc_full, nsim = h_forecast, bootstrap = TRUE))
+
+ann_sim_nat <- list(
+  "2025" = colSums(pmax(sims_nat[1:12, ], 0)),
+  "2026" = colSums(pmax(sims_nat[13:24, ], 0)),
+  "2027" = colSums(pmax(sims_nat[25:36, ], 0))
+)
+
+ann_sim_sc <- list(
+  "2025" = colSums(pmax(sims_sc[1:12, ], 0)),
+  "2026" = colSums(pmax(sims_sc[13:24, ], 0)),
+  "2027" = colSums(pmax(sims_sc[25:36, ], 0))
+)
 
 meses_lab <- c("Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre")
 
@@ -150,8 +170,8 @@ tabla_anual_nat <- df_fc_detail %>%
     Promedio_Mensual = round(mean(Nacional_Punto)),
     Mes_Pico = meses_lab[Mes[which.max(Nacional_Punto)]],
     Casos_Mes_Pico = max(Nacional_Punto),
-    Intervalo_Low95_Total = sum(Nacional_Low95),
-    Intervalo_High95_Total = sum(Nacional_High95),
+    Intervalo_Low95_Total = round(unname(quantile(ann_sim_nat[[as.character(first(Año))]], 0.025))),
+    Intervalo_High95_Total = round(unname(quantile(ann_sim_nat[[as.character(first(Año))]], 0.975))),
     Total_Anual_SARIMAX = sum(Nacional_SARIMAX),
     .groups = "drop"
   )
@@ -164,8 +184,8 @@ tabla_anual_sc <- df_fc_detail %>%
     Promedio_Mensual = round(mean(SantaCruz_Punto)),
     Mes_Pico = meses_lab[Mes[which.max(SantaCruz_Punto)]],
     Casos_Mes_Pico = max(SantaCruz_Punto),
-    Intervalo_Low95_Total = sum(SantaCruz_Low95),
-    Intervalo_High95_Total = sum(SantaCruz_High95),
+    Intervalo_Low95_Total = round(unname(quantile(ann_sim_sc[[as.character(first(Año))]], 0.025))),
+    Intervalo_High95_Total = round(unname(quantile(ann_sim_sc[[as.character(first(Año))]], 0.975))),
     Total_Anual_SARIMAX = round(sum(SantaCruz_Punto) * 1.05), # Estimación referencial
     .groups = "drop"
   )

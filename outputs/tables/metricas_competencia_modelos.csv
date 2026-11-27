@@ -1,9 +1,11 @@
-"Serie","Modelo","RMSE","MAE","MAPE_pct"
-"Nacional","1. Regresión Lineal (tslm)",10832.36,5458.89,42.49
-"Nacional","3. SARIMA (Box-Cox)",11821.97,6545.49,63.95
-"Nacional","2. Holt-Winters (Log-Aditivo)",11848.26,6044.64,78.02
-"Nacional","4. SARIMAX Climático (INE)",12672.28,6944.92,60.36
-"Santa Cruz","1. Regresión Lineal (tslm)",8343.21,4170.19,51.54
-"Santa Cruz","2. Holt-Winters (Log-Aditivo)",9461.68,4707.29,63.21
-"Santa Cruz","3. SARIMA (Box-Cox)",9607.63,5268.75,84.81
-"Santa Cruz","4. SARIMAX Climático (INE)",9790.73,5378.65,81.81
+"Serie","Modelo","RMSE","MAE","MAPE_pct","LjungBox_p","AICc"
+"Nacional","1. Regresión Lineal (tslm)",10832.36,5458.89,42.49,"0","2172"
+"Nacional","3. SARIMA (Box-Cox)",11821.97,6545.49,63.95,"0.2202","-221.3"
+"Nacional","2. Holt-Winters (Log-Aditivo)",11848.26,6044.64,78.02,"N/A","N/A"
+"Nacional","4. SARIMAX Climático (INE)",12672.28,6944.92,60.36,"0.4111","-255.5"
+"Nacional","0. Línea Base (Seasonal Naive)",12959.58,6929.5,57.46,"0","N/A"
+"Santa Cruz","1. Regresión Lineal (tslm)",8343.21,4170.19,51.54,"0","2119.3"
+"Santa Cruz","2. Holt-Winters (Log-Aditivo)",9461.68,4707.29,63.21,"N/A","N/A"
+"Santa Cruz","3. SARIMA (Box-Cox)",9607.63,5268.75,84.81,"0.9599","-87.5"
+"Santa Cruz","4. SARIMAX Climático (INE)",9790.73,5378.65,81.81,"0.9184","-108.9"
+"Santa Cruz","0. Línea Base (Seasonal Naive)",9892.77,5215.38,70.41,"0","N/A"

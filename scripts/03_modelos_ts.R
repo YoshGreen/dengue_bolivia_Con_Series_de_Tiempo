@@ -62,8 +62,8 @@ xreg_test_nat  <- xreg_nat_all[(n_train + 1):n_total, ]
 xreg_train_sc  <- xreg_sc_all[1:n_train, ]
 xreg_test_sc   <- xreg_sc_all[(n_train + 1):n_total, ]
 
-# Función de cálculo de métricas de precisión
-calc_metrics <- function(actual, predicted, model_name, serie_name) {
+# Función de cálculo de métricas de precisión y diagnóstico
+calc_metrics <- function(actual, predicted, model_name, serie_name, model_obj = NULL) {
   actual <- as.numeric(actual)
   predicted <- pmax(as.numeric(predicted), 0) # Casos no pueden ser negativos
   
@@ -71,12 +71,29 @@ calc_metrics <- function(actual, predicted, model_name, serie_name) {
   mae  <- mean(abs(actual - predicted))
   mape <- mean(abs(actual - predicted) / pmax(actual, 1)) * 100 # Protegido contra ceros
   
+  lb_p <- NA
+  aicc_val <- NA
+  if (!is.null(model_obj)) {
+    res <- tryCatch(residuals(model_obj), error = function(e) NULL)
+    if (!is.null(res) && length(na.omit(res)) > 12) {
+      bt <- tryCatch(Box.test(na.omit(res), lag = 12, type = "Ljung-Box"), error = function(e) NULL)
+      if (!is.null(bt)) lb_p <- round(bt$p.value, 4)
+    }
+    if ("aicc" %in% names(model_obj)) {
+      aicc_val <- round(model_obj$aicc, 1)
+    } else if (inherits(model_obj, "lm")) {
+      aicc_val <- round(AIC(model_obj), 1)
+    }
+  }
+  
   data.frame(
     Serie = serie_name,
     Modelo = model_name,
     RMSE = round(rmse, 2),
     MAE = round(mae, 2),
     MAPE_pct = round(mape, 2),
+    LjungBox_p = ifelse(is.na(lb_p), "N/A", as.character(lb_p)),
+    AICc = ifelse(is.na(aicc_val), "N/A", as.character(aicc_val)),
     stringsAsFactors = FALSE
   )
 }
@@ -85,6 +102,9 @@ calc_metrics <- function(actual, predicted, model_name, serie_name) {
 # MODELADO SERIE NACIONAL
 # ==============================================================================
 cat("[1/4] Entrenando Modelos para Serie Nacional (Bolivia)...\n")
+
+# Modelo 0: Línea Base Estacional (Seasonal Naïve)
+mod0_snaive_nat <- snaive(train_ts_nat, h = n_test)
 
 # Modelo 1: Regresión Lineal de Cátedra (tslm: trend + season)
 mod1_lm_nat <- tslm(train_ts_nat ~ trend + season)
@@ -112,16 +132,20 @@ cat(sprintf("   - Modelo SARIMAX Nacional seleccionado: %s\n",
 
 # Métricas Nacional
 metrics_nat <- bind_rows(
-  calc_metrics(test_ts_nat, fc1_lm_nat$mean, "1. Regresión Lineal (tslm)", "Nacional"),
-  calc_metrics(test_ts_nat, fc2_hw_nat, "2. Holt-Winters (Log-Aditivo)", "Nacional"),
-  calc_metrics(test_ts_nat, fc3_arima_nat$mean, "3. SARIMA (Box-Cox)", "Nacional"),
-  calc_metrics(test_ts_nat, fc4_sarimax_nat$mean, "4. SARIMAX Climático (INE)", "Nacional")
+  calc_metrics(test_ts_nat, mod0_snaive_nat$mean, "0. Línea Base (Seasonal Naive)", "Nacional", mod0_snaive_nat),
+  calc_metrics(test_ts_nat, fc1_lm_nat$mean, "1. Regresión Lineal (tslm)", "Nacional", mod1_lm_nat),
+  calc_metrics(test_ts_nat, fc2_hw_nat, "2. Holt-Winters (Log-Aditivo)", "Nacional", NULL),
+  calc_metrics(test_ts_nat, fc3_arima_nat$mean, "3. SARIMA (Box-Cox)", "Nacional", mod3_arima_nat),
+  calc_metrics(test_ts_nat, fc4_sarimax_nat$mean, "4. SARIMAX Climático (INE)", "Nacional", mod4_sarimax_nat)
 ) %>% arrange(RMSE)
 
 # ==============================================================================
 # MODELADO SERIE REGIONAL FOCO (SANTA CRUZ)
 # ==============================================================================
 cat("\n[2/4] Entrenando Modelos para Serie Regional Foco (Santa Cruz)...\n")
+
+# Modelo 0: Línea Base Estacional
+mod0_snaive_sc <- snaive(train_ts_sc, h = n_test)
 
 # Modelo 1: Regresión Lineal
 mod1_lm_sc <- tslm(train_ts_sc ~ trend + season)
@@ -140,10 +164,11 @@ mod4_sarimax_sc <- auto.arima(train_ts_sc, xreg = xreg_train_sc, seasonal = TRUE
 fc4_sarimax_sc  <- forecast(mod4_sarimax_sc, xreg = xreg_test_sc)
 
 metrics_sc <- bind_rows(
-  calc_metrics(test_ts_sc, fc1_lm_sc$mean, "1. Regresión Lineal (tslm)", "Santa Cruz"),
-  calc_metrics(test_ts_sc, fc2_hw_sc, "2. Holt-Winters (Log-Aditivo)", "Santa Cruz"),
-  calc_metrics(test_ts_sc, fc3_arima_sc$mean, "3. SARIMA (Box-Cox)", "Santa Cruz"),
-  calc_metrics(test_ts_sc, fc4_sarimax_sc$mean, "4. SARIMAX Climático (INE)", "Santa Cruz")
+  calc_metrics(test_ts_sc, mod0_snaive_sc$mean, "0. Línea Base (Seasonal Naive)", "Santa Cruz", mod0_snaive_sc),
+  calc_metrics(test_ts_sc, fc1_lm_sc$mean, "1. Regresión Lineal (tslm)", "Santa Cruz", mod1_lm_sc),
+  calc_metrics(test_ts_sc, fc2_hw_sc, "2. Holt-Winters (Log-Aditivo)", "Santa Cruz", NULL),
+  calc_metrics(test_ts_sc, fc3_arima_sc$mean, "3. SARIMA (Box-Cox)", "Santa Cruz", mod3_arima_sc),
+  calc_metrics(test_ts_sc, fc4_sarimax_sc$mean, "4. SARIMAX Climático (INE)", "Santa Cruz", mod4_sarimax_sc)
 ) %>% arrange(RMSE)
 
 # Consolidar tabla de métricas
@@ -163,29 +188,31 @@ cat("\n[3/4] Generando visualizaciones de competencia Real vs Modelos...\n")
 
 test_dates <- seq(as.Date("2023-01-01"), as.Date("2024-12-01"), by = "month")
 df_comp_nat <- data.frame(
-  Fecha = rep(test_dates, 5),
+  Fecha = rep(test_dates, 6),
   Casos = c(
     as.numeric(test_ts_nat),
+    pmax(as.numeric(mod0_snaive_nat$mean), 0),
     pmax(as.numeric(fc1_lm_nat$mean), 0),
     pmax(as.numeric(fc2_hw_nat), 0),
     pmax(as.numeric(fc3_arima_nat$mean), 0),
     pmax(as.numeric(fc4_sarimax_nat$mean), 0)
   ),
-  Modelo = rep(c("Observado Real", "1. Regresión Lineal", "2. Holt-Winters", "3. SARIMA (Box-Cox)", "4. SARIMAX Climático"), each = n_test),
+  Modelo = rep(c("Observado Real", "0. Línea Base (Seasonal Naive)", "1. Regresión Lineal", "2. Holt-Winters", "3. SARIMA (Box-Cox)", "4. SARIMAX Climático"), each = n_test),
   Serie = "Nacional",
   stringsAsFactors = FALSE
 )
 
 df_comp_sc <- data.frame(
-  Fecha = rep(test_dates, 5),
+  Fecha = rep(test_dates, 6),
   Casos = c(
     as.numeric(test_ts_sc),
+    pmax(as.numeric(mod0_snaive_sc$mean), 0),
     pmax(as.numeric(fc1_lm_sc$mean), 0),
     pmax(as.numeric(fc2_hw_sc), 0),
     pmax(as.numeric(fc3_arima_sc$mean), 0),
     pmax(as.numeric(fc4_sarimax_sc$mean), 0)
   ),
-  Modelo = rep(c("Observado Real", "1. Regresión Lineal", "2. Holt-Winters", "3. SARIMA (Box-Cox)", "4. SARIMAX Climático"), each = n_test),
+  Modelo = rep(c("Observado Real", "0. Línea Base (Seasonal Naive)", "1. Regresión Lineal", "2. Holt-Winters", "3. SARIMA (Box-Cox)", "4. SARIMAX Climático"), each = n_test),
   Serie = "Santa Cruz",
   stringsAsFactors = FALSE
 )
