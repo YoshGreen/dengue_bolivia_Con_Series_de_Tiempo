@@ -21,6 +21,12 @@ report/*.toc
 report/*.synctex.gz
 report/*.fdb_latexmk
 report/*.fls
+report/*.lof
+report/*.lot
+
+# Logs
+debug.log
+*.log
 
 # OS & Editors
 .DS_Store

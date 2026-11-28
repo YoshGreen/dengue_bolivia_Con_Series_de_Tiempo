@@ -3,4 +3,3 @@
 "filtered_data_PAHO_1795723145762.csv","OpenDengue / OPS-PLISA","Epidemiológico",5674,"Semanal / Anual","Admin0 y Admin1","1980 - 2024","Casos Notificados (Totales)","CRITICA (Extiende a 2023 cierre y 2024)"
 "BOLIVIA - TEMPERATURA MEDIA POR CIUDADES, SEGÚN AÑO Y MES, 1990 - 2026.xlsx","INE / SENAMHI","Meteorológico",524,"Mensual","10 Ciudades Capitales","1990 - 2026 (Oct)","Grados Celsius (°C)","CRITICA (Covariable SARIMAX hasta 2026)"
 "BOLIVIA - PRECIPITACIÓN ACUMULADA POR CIUDADES, SEGÚN AÑO Y MES, 1990 - 2026.xlsx","INE / SENAMHI","Meteorológico",524,"Mensual","10 Ciudades Capitales","1990 - 2026 (Oct)","Milímetros (mm)","CRITICA (Covariable SARIMAX hasta 2026)"
-"open-meteo-52.55N13.41E38m.csv","Open-Meteo (Demo coords)","Meteorológico Foráneo",364,"Horario","Berlín, Alemania (52.55N, 13.41E)","N/A","°C","DESCARTADO (Ubicación no corresponde a Bolivia)"

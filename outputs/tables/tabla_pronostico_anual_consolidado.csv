@@ -1,7 +1,7 @@
 "Año","Serie","Total_Anual_Estimado","Promedio_Mensual","Mes_Pico","Casos_Mes_Pico","Intervalo_Low95_Total","Intervalo_High95_Total","Total_Anual_SARIMAX"
-2025,"Bolivia (Total Nacional)",35790,2982,"Marzo",7304,11088,88084,47180
-2026,"Bolivia (Total Nacional)",46648,3887,"Marzo",9986,7653,164464,60932
-2027,"Bolivia (Total Nacional)",48432,4036,"Marzo",10539,8113,183633,69031
-2025,"Santa Cruz (Foco Regional)",29821,2485,"Marzo",6785,5566,140285,31312
-2026,"Santa Cruz (Foco Regional)",22418,1868,"Marzo",4796,2232,170534,23539
-2027,"Santa Cruz (Foco Regional)",22235,1853,"Marzo",4747,2011,136352,23347
+2025,"Bolivia (Total Nacional)",30454,2538,"Marzo",6315,9027,80677,46680
+2026,"Bolivia (Total Nacional)",36753,3063,"Marzo",7971,6738,118590,66102
+2027,"Bolivia (Total Nacional)",41000,3417,"Marzo",8762,7765,152535,80126
+2025,"Santa Cruz (Foco Regional)",8998,750,"Diciembre",1356,1445,43699,10686
+2026,"Santa Cruz (Foco Regional)",25772,2148,"Marzo",5065,3368,139812,10819
+2027,"Santa Cruz (Foco Regional)",22348,1862,"Febrero",4488,2453,147387,10839

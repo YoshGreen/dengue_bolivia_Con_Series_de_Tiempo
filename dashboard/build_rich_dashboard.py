@@ -68,7 +68,7 @@ def build():
             'zona_epidemia': round(max_v, 1)
         })
 
-    # 4. Escenario de Megabrote Cíclico (Reemergencia 2027)
+    # Simulación manual e hipotética para explorar riesgo; no es una salida del SARIMA.
     fc_megabrote_vals = []
     for idx, row in df_fc.iterrows():
         yr = int(row['Año'])
@@ -185,13 +185,13 @@ def build():
         },
         'Santa Cruz': {
             'nombre': 'Santa Cruz', 'capital': 'Santa Cruz de la Sierra', 'poblacion': 3425399,
-            'historico_casos': 245463, 'porcentaje_nacional': 62.02, 'incidencia_acumulada_100k': 7166.0, 'tier': 1,
+            'historico_casos': 282255, 'porcentaje_nacional': 62.02, 'incidencia_acumulada_100k': 7166.0, 'tier': 1,
             'clasificacion_eco': 'Llanos Tropicales Orientales / Cuenca del Plata',
             'vector_status': 'Hiperendemia urbana y rural continua con circulación DENV 1, 2 y 3',
             'modelo_optimo': 'SARIMA(1,0,2)(0,1,1)[12] Log-Estabilizado (Ajuste Regional)',
             'rmse_test': 9607.63, 'mae_test': 5268.75, 'alerta_2026': 'Alerta Roja / Hiperendemia',
             'color_riesgo': '#c4452f',
-            'descripcion_transmision': 'Epicentro que concentra el 62.02% de los casos nacionales con una incidencia de 7,166 por 100k habitantes. Aceleración explosiva estival.'
+            'descripcion_transmision': 'Concentra 282,255 de 455,129 casos (62.02%); incluye 36,792 casos estimados para oct-2023 a dic-2024 con proporción histórica, no observaciones departamentales directas.'
         },
         'Beni': {
             'nombre': 'Beni', 'capital': 'Trinidad', 'poblacion': 516338,
@@ -424,26 +424,14 @@ def build():
             }
         }
 
-    # 8. Curva Dual-Axis de Referencia (exactamente idéntica a la imagen subida)
+    # 8. Comparación mensual de casos notificados: total nacional y Santa Cruz
     dual_axis_reference = {
-        'titulo': 'Semanas Epidemiológicas',
-        'eje_x_label': 'Semana Epidemiológica (SE)',
-        'eje_y1_label': 'Muertes Reportadas / Casos Graves',
-        'eje_y2_label': 'Tasa de Letalidad (CFR)',
-        'semanas': list(range(1, 54)),
-        'barras_muertes': [
-            60, 85, 110, 160, 170, 225, 240, 285, 325, 435, 470, 550, 475, 450, 480, 470, 375, 370, 420, 310, 
-            280, 180, 110, 100, 70, 65, 80, 55, 50, 30, 25, 40, 45, 30, 25, 100, 70, 30, 10, 5, 
-            20, 5, 3, 30, 10, 55, 50, 45, 125, 50, 40, 35, 25
-        ],
-        'curva_letalidad': [
-            0.050, 0.058, 0.054, 0.060, 0.052, 0.058, 0.050, 0.048, 0.052, 0.066, 0.068, 0.071, 0.072, 0.060, 0.065, 0.070, 
-            0.063, 0.068, 0.078, 0.065, 0.077, 0.074, 0.054, 0.052, 0.042, 0.050, 0.076, 0.061, 0.059, 0.047, 
-            0.036, 0.055, 0.058, 0.044, 0.032, 0.132, 0.087, 0.046, 0.018, 0.030, 0.012, 0.011, 0.058, 0.018, 
-            0.084, 0.079, 0.072, 0.194, 0.085, 0.113, 0.080, 0.065, 0.045
-        ],
-        'color_barras': '#386cb0',
-        'color_linea': '#f28e2b'
+        'titulo': 'Casos mensuales notificados: Bolivia y Santa Cruz',
+        'eje_x_label': 'Mes',
+        'eje_y1_label': 'Casos notificados',
+        'fechas': df_obs['year_month'].tolist(),
+        'nacional': df_obs['cases_nacional'].astype(int).tolist(),
+        'santa_cruz': df_obs['cases_santacruz'].astype(int).tolist()
     }
 
     # Reestructuración de tabla anual a formato ancho consistente (evita NaNs)
@@ -483,6 +471,7 @@ def build():
         'fc_sc': df_fc['SantaCruz_Punto'].tolist(),
         'fc_sarimax': df_fc['Nacional_SARIMAX'].tolist(),
         'fc_megabrote_2027': fc_megabrote_vals,
+        'fc_megabrote_label': 'Simulación Hipotética de Riesgo Epidemiológico (Ciclo Trienal)',
         'canal_endemico': canal_endemico,
         'test_backtesting': test_comp,
         'boletines': {

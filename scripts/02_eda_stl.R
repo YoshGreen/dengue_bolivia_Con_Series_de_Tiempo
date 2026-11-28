@@ -43,11 +43,13 @@ cat(sprintf("Registros cargados para series temporales: %d meses (%s a %s)\n",
 # 1. CREACIÓN DE OBJETOS ts (frequency = 12)
 # ------------------------------------------------------------------------------
 ts_nacional <- ts(df_ts_data$cases_nacional, start = c(2014, 1), frequency = 12)
-ts_santacruz <- ts(df_ts_data$cases_santacruz, start = c(2014, 1), frequency = 12)
+# Santa Cruz: únicamente los 117 meses estrictamente observados (2014-01 a 2023-09)
+df_sc_obs <- df_ts_data %>% filter(!is.na(cases_santacruz))
+ts_santacruz <- ts(df_sc_obs$cases_santacruz, start = c(2014, 1), frequency = 12)
 
 # Variables climáticas sincronizadas
-ts_temp_sc <- ts(df_ts_data$temp_santacruz, start = c(2014, 1), frequency = 12)
-ts_prep_sc <- ts(df_ts_data$prep_santacruz, start = c(2014, 1), frequency = 12)
+ts_temp_sc <- ts(df_sc_obs$temp_santacruz, start = c(2014, 1), frequency = 12)
+ts_prep_sc <- ts(df_sc_obs$prep_santacruz, start = c(2014, 1), frequency = 12)
 ts_temp_nat <- ts(df_ts_data$temp_nacional, start = c(2014, 1), frequency = 12)
 ts_prep_nat <- ts(df_ts_data$prep_nacional, start = c(2014, 1), frequency = 12)
 ts_ndvi <- ts(df_ts_data$ndvi_mean, start = c(2014, 1), frequency = 12)
@@ -62,33 +64,49 @@ df_plot_ts <- df_ts_data %>%
   mutate(date = as.Date(paste0(year_month, "-01"))) %>%
   pivot_longer(cols = c(cases_nacional, cases_santacruz),
                names_to = "serie", values_to = "casos") %>%
+  filter(!is.na(casos)) %>%
   mutate(
-    serie_label = if_else(serie == "cases_nacional", "Bolivia (Total Nacional)", "Santa Cruz (Foco Regional - 62%)")
+    serie_label = if_else(
+      serie == "cases_nacional",
+      "Bolivia (Total Nacional, 2014-01 a 2024-12)",
+      "Santa Cruz (Observado Zenodo, 2014-01 a 2023-09)"
+    )
   )
 
 p1 <- ggplot(df_plot_ts, aes(x = date, y = casos, color = serie_label)) +
-  geom_line(linewidth = 1.1) +
-  geom_point(size = 1.8, alpha = 0.8) +
-  scale_color_manual(values = c("Bolivia (Total Nacional)" = "#d95f02", "Santa Cruz (Foco Regional - 62%)" = "#1b9e77")) +
+  annotate("rect",
+           xmin = as.Date("2023-10-01"), xmax = as.Date("2024-12-01"),
+           ymin = -Inf, ymax = Inf, fill = "#e7298a", alpha = 0.08) +
+  geom_vline(xintercept = as.Date("2023-10-01"), linetype = "dotted", color = "gray40", linewidth = 0.7) +
+  annotate("text", x = as.Date("2024-05-01"), y = max(df_plot_ts$casos, na.rm = TRUE) * 0.88,
+           label = "Sin desagregación\ndepartamental pública\n(corte Zenodo SE 38/2023)",
+           size = 3.0, color = "#980043", fontface = "italic") +
+  geom_line(linewidth = 1.05) +
+  geom_point(size = 1.6, alpha = 0.8) +
+  scale_color_manual(values = c(
+    "Bolivia (Total Nacional, 2014-01 a 2024-12)" = "#d95f02",
+    "Santa Cruz (Observado Zenodo, 2014-01 a 2023-09)" = "#1b9e77"
+  )) +
   scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
   scale_y_continuous(labels = scales::comma) +
   theme_minimal(base_size = 13) +
   theme(
     legend.position = "top",
     legend.title = element_blank(),
+    legend.text = element_text(size = 10),
     panel.grid.minor = element_blank(),
-    plot.title = element_text(face = "bold", size = 15),
-    plot.subtitle = element_text(color = "gray30")
+    plot.title = element_text(face = "bold", size = 14.5),
+    plot.subtitle = element_text(color = "gray30", size = 10.5)
   ) +
   labs(
     title = "Evolución Histórica Mensual de Casos Notificados de Dengue en Bolivia",
-    subtitle = "Serie Temporal Unificada Zenodo (2014-2023) + OpenDengue (2023-2024) | N = 132 meses",
+    subtitle = "Calendario MMWR/OPS prorrateado (k/7) | Nacional: 132 meses | Santa Cruz: 117 meses observados",
     x = "Año Calendario",
     y = "Casos Mensuales Notificados",
-    caption = "Fuentes: Cabrera et al. (Zenodo 10.5281/zenodo.11120930), OpenDengue V1.3 y OPS-PLISA"
+    caption = "Fuentes: Cabrera et al. (Zenodo 10.5281/zenodo.11120930) y OpenDengue V1.3 / OPS-PLISA."
   )
 
-ggsave(file.path(fig_dir, "01_serie_historica_dengue.png"), plot = p1, width = 11, height = 5.5, dpi = 300)
+ggsave(file.path(fig_dir, "01_serie_historica_dengue.png"), plot = p1, width = 11.5, height = 5.8, dpi = 300)
 
 
 # ------------------------------------------------------------------------------
@@ -105,7 +123,7 @@ plot(stl_nat, main = "Descomposición STL - Dengue Nacional Bolivia (2014-2024)"
 dev.off()
 
 png(file.path(fig_dir, "03_descomposicion_stl_santacruz.png"), width = 2800, height = 2000, res = 300)
-plot(stl_sc, main = "Descomposición STL - Dengue Santa Cruz (2014-2024)",
+plot(stl_sc, main = "Descomposición STL - Dengue Santa Cruz (Observado 2014-01 a 2023-09)",
      col = "#1b9e77", lwd = 1.5)
 dev.off()
 

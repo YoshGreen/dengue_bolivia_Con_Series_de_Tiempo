@@ -616,7 +616,7 @@ def generate():
       </button>
       <button class="nav-item" data-target="sec-dualaxis">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-        <span>2. Gráfica Dual-Axis (OPS)</span>
+        <span>2. Bolivia vs. Santa Cruz</span>
       </button>
       <button class="nav-item" data-target="sec-mapa">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
@@ -670,30 +670,30 @@ def generate():
         <div class="header-pills">
           <span class="pill">Horizonte: 2025–2027</span>
           <span class="pill">Corte Test: Últimos 24 meses (2023–2024)</span>
-          <span class="pill">Modelo Óptimo: SARIMA Log-Estabilizado</span>
+          <span class="pill">Modelo seleccionado para proyección: SARIMA Box-Cox</span>
         </div>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card bad">
           <div class="kpi-label">Casos Históricos Notificados</div>
-          <div class="kpi-val" id="kpiHistCases">455,129</div>
-          <div class="kpi-sub">Total 2014–2024 consolidado (395,805 hasta 2023)</div>
+          <div class="kpi-val" id="kpiHistCases">455,127</div>
+          <div class="kpi-sub">Calendario MMWR/OPS prorrateado (k/7), ene 2014–dic 2024 (N=132 meses)</div>
         </div>
         <div class="kpi-card warn">
-          <div class="kpi-label">Epicentro Santa Cruz</div>
+          <div class="kpi-label">Epicentro Santa Cruz (Observado)</div>
           <div class="kpi-val" id="kpiScShare">62.02%</div>
-          <div class="kpi-sub">245,463 casos notificados (7,166 por 100k hab.)</div>
+          <div class="kpi-sub">245,461 casos observados (ene 2014–sep 2023; oct 2023–dic 2024 sin desagregación)</div>
         </div>
         <div class="kpi-card blue">
           <div class="kpi-label">Pronóstico Anual 2025</div>
-          <div class="kpi-val" id="kpiFc2025">35,790</div>
-          <div class="kpi-sub">IC 95%: 11,088 – 88,084 (Simulación Bootstrap)</div>
+          <div class="kpi-val" id="kpiFc2025">30,454</div>
+          <div class="kpi-sub">IC 95%: 9,027 – 80,677 (Simulación Bootstrap, biasadj=TRUE)</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Proyección Anual 2026</div>
-          <div class="kpi-val" id="kpiFc2027">46,648</div>
-          <div class="kpi-sub">Reactivación confirmada (45,311 casos OPS a SE 16)</div>
+          <div class="kpi-val" id="kpiFc2027">36,753</div>
+          <div class="kpi-sub">IC 95%: 6,738 – 118,590 · Corte del modelo a diciembre de 2024</div>
         </div>
       </div>
 
@@ -722,6 +722,8 @@ def generate():
             </tbody>
           </table>
         </div>
+        <p class="card-subtitle" style="margin-top:12px;">Comparación descriptiva por departamento. La base disponible no identifica el municipio o localidad de cada caso; estos datos no permiten atribuir focos a ciudades específicas.</p>
+        <div id="deptRankingPlot" style="width:100%;height:390px;margin-top:12px;"></div>
       </div>
     </section>
 
@@ -729,51 +731,27 @@ def generate():
     <section id="sec-dualaxis" class="view-section">
       <div class="page-header">
         <div>
-          <h1 class="page-title">Curva Epidemiológica y Letalidad Hospitalaria (Dual-Axis)</h1>
-          <p class="page-desc">Visualización estandarizada de vigilancia epidemiológica para el brote histórico (Semanas 1 a 52): barras verticales en eje primario izquierdo contrastadas contra la curva de tasa de letalidad hospitalaria (CFR %) en eje secundario derecho con marcadores circulares.</p>
+          <h1 class="page-title">Bolivia y Santa Cruz: comparación epidemiológica</h1>
+          <p class="page-desc">Comparación mensual de casos notificados en Bolivia y Santa Cruz durante el periodo observado 2014–2024. Santa Cruz forma parte del total nacional; las curvas se muestran juntas para comparar su sincronización, no para sumar ambas series.</p>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title" id="dualAxisChartTitle">Vigilancia Semanal de Casos Graves y Defunciones Hospitalarias</h2>
-            <div class="card-subtitle">Eje izquierdo: Casos Graves / Defunciones Reportadas · Eje derecho: Tasa de Letalidad Hospitalaria Específica (0.00 – 0.20)</div>
+            <h2 class="card-title" id="dualAxisChartTitle">Casos notificados: Bolivia y Santa Cruz</h2>
+            <div class="card-subtitle">Ambas series usan la misma unidad (casos mensuales notificados). Santa Cruz está incluida en el total nacional.</div>
           </div>
           <div class="btn-group">
-            <button class="ctrl-btn active" data-dual-mode="reference">Boletín Oficial (Imagen)</button>
-            <button class="ctrl-btn" data-dual-mode="weekly_2023">Brote 2023 (Megabrote)</button>
-            <button class="ctrl-btn" data-dual-mode="weekly_promedio">Promedio Histórico SE</button>
-            <button class="ctrl-btn" data-dual-mode="monthly_timeline">Línea Mensual Continua</button>
+            <button class="ctrl-btn active" data-dual-mode="reference">Serie observada (2014–2024)</button>
           </div>
         </div>
 
-        <!-- Metric Switcher -->
-        <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">
-          <span style="font-size:12px;font-weight:700;color:var(--mut);">Métrica Primaria (Barras):</span>
-          <div class="btn-group">
-            <button class="ctrl-btn active" id="btnDualMetricMuertes">Muertes / Casos Graves</button>
-            <button class="ctrl-btn" id="btnDualMetricCasos">Casos Totales Notificados</button>
-          </div>
-          <span style="font-size:12px;font-weight:700;color:var(--mut);margin-left:12px;">Departamento:</span>
-          <span id="dualAxisDeptLabel" style="font-size:12px;font-weight:700;color:var(--g);background:var(--tag-bg);padding:4px 8px;border-radius:4px;">Bolivia (Total Nacional)</span>
-        </div>
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap;"><span style="font-size:12px;font-weight:700;color:var(--mut);">Frecuencia: mensual · unidad: casos notificados</span></div>
 
         <div id="dualAxisPlot" style="width:100%;height:450px;"></div>
 
-        <div class="dual-axis-legend">
-          <div class="legend-item">
-            <span class="legend-box orange"></span>
-            <span>Letalidad (Eje secundario derecho con marcadores circulares)</span>
-          </div>
-          <div class="legend-item">
-            <span class="legend-box blue"></span>
-            <span id="legendBarsLabel">Muertes reportadas (Barras verticales azules)</span>
-          </div>
-          <div style="margin-left:auto;font-size:11px;color:var(--mut);">
-            * El repunte de letalidad en semanas de baja incidencia (SE 35-50) refleja el sesgo por menor denominador notificado.
-          </div>
-        </div>
+        <div class="dual-axis-legend"><div class="legend-item">Bolivia (total nacional) y Santa Cruz (epicentro regional), misma escala.</div></div>
       </div>
     </section>
 
@@ -860,7 +838,7 @@ def generate():
       <div class="page-header">
         <div>
           <h1 class="page-title">Pronóstico Multianual & Series de Tiempo</h1>
-          <p class="page-desc">Proyecciones mensuales (2025–2027) con intervalos de confianza al 95%, comparación con modelos exógenos climáticos (SARIMAX), escenario de reemergencia cíclica (2027) y calibración con datos reales de boletines epidemiológicos.</p>
+          <p class="page-desc">Pronóstico SARIMA Box-Cox generado con corte en diciembre de 2024: horizonte 2025–2027. El histórico observado y la proyección se identifican por separado. Los escenarios de riesgo son simulaciones hipotéticas, no salidas del modelo.</p>
         </div>
         <div class="header-pills">
           <span class="pill" id="forecastDeptPill">Ámbito: Bolivia</span>
@@ -872,7 +850,7 @@ def generate():
         <div class="card-header">
           <div>
             <h2 class="card-title">Trayectoria Histórica y Modelos de Proyección</h2>
-            <div class="card-subtitle">Datos observados (2014–2024) y proyecciones (2025–2027)</div>
+            <div class="card-subtitle">Observado: enero de 2014–diciembre de 2024 (N=132). Pronóstico SARIMA Box-Cox: 2025–2027, generado con corte a diciembre de 2024.</div>
           </div>
         </div>
 
@@ -889,19 +867,21 @@ def generate():
             <span>Modelo SARIMAX (Clima INE)</span>
           </label>
           <label class="toggle-label">
-            <input type="checkbox" id="chkShowMegabrote" checked>
-            <span>Escenario Megabrote Cíclico 2027</span>
+            <input type="checkbox" id="chkShowMegabrote">
+            <span>Simulación Hipotética de Riesgo Epidemiológico (Ciclo Trienal, 2027)</span>
           </label>
           <label class="toggle-label">
             <input type="checkbox" id="chkShowCanal" checked>
             <span>Canal Endémico OPS (Zona Alerta)</span>
           </label>
           <label class="toggle-label">
-            <input type="checkbox" id="chkShowBoletines" checked>
-            <span>Calibración Boletines 2025–2026</span>
+            <input type="checkbox" id="chkShowBoletines">
+            <span>Boletines 2025–2026 (casos confirmados; escala distinta)</span>
           </label>
         </div>
       </div>
+
+      <div class="callout" style="margin-top:-8px;margin-bottom:18px;">La simulación hipotética de riesgo no es una salida automática del SARIMA. Los boletines cuentan casos confirmados por laboratorio; su factor de expansión a casos notificados no se aplica en este tablero porque requiere una fuente y calibración comparables.</div>
 
       <div class="card">
         <div class="card-header">
@@ -928,31 +908,34 @@ def generate():
             </tbody>
           </table>
         </div>
+        <div style="margin-top:12px;font-size:12px;color:var(--mut);line-height:1.55;background:var(--tag-bg);padding:10px 14px;border-radius:6px;border-left:3px solid #1b9a52;">
+          <strong>Nota metodológica sobre Santa Cruz (117 meses observados):</strong> Se eliminó la imputación fija del 62.02% para octubre de 2023–diciembre de 2024. El modelo SARIMA regional se entrena exclusivamente con los 117 meses observados en Zenodo (2014-01 a 2023-09; 245,461 casos) y proyecta hacia 2025–2027 con ajuste de sesgo (<code>biasadj = TRUE</code>).
+        </div>
       </div>
 
       <!-- VALIDACIÓN PROSPECTIVA EX-POST 2025-2026 -->
       <div class="card" style="border-left: 4px solid var(--g2);">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Validación Prospectiva Ex-Post (2025–2026: OPS vs. Pronóstico)</h2>
-            <div class="card-subtitle">Contraste prospectivo ciego de las proyecciones del modelo contra los datos observados oficiales reportados por la OPS / PLISA</div>
+            <h2 class="card-title">Boletines observados y pronóstico original (corte 2024)</h2>
+            <div class="card-subtitle">Contexto de vigilancia; los conteos confirmados por laboratorio y los casos notificados totales son escalas distintas</div>
           </div>
-          <span class="pill" style="color:var(--g2);border-color:var(--g2);font-weight:700;">Validación Ex-Post</span>
+          <span class="pill" style="color:var(--g2);border-color:var(--g2);font-weight:700;">Comparación descriptiva</span>
         </div>
         <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));margin-bottom:16px;">
           <div class="kpi-card">
-            <div class="kpi-label">Año 2025 (Cierre Observado OPS vs Modelo)</div>
-            <div style="font-size:18px;font-weight:800;color:var(--tx);margin:6px 0;">35,790 Est. vs ~33,000 Real</div>
-            <div class="kpi-sub">Reporte oficial OPS a SE 33: 29,375 casos notificados. El valor real observado se ubicó con alta precisión dentro del intervalo de confianza proyectado al 95% (11,088 – 88,084).</div>
+            <div class="kpi-label">2025: boletín a SE 53 vs pronóstico anual</div>
+            <div style="font-size:18px;font-weight:800;color:var(--tx);margin:6px 0;">Pronóstico anual: 30,454 casos notificados</div>
+            <div class="kpi-sub">Los boletines incluidos reportan casos confirmados por laboratorio. Sus conteos y fechas de corte se mantienen separados y no se interpretan como total anual notificado.</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Año 2026 (Monitoreo Observado OPS vs Modelo)</div>
-            <div style="font-size:18px;font-weight:800;color:var(--tx);margin:6px 0;">46,648 Est. vs 45,311 Real (SE 16)</div>
-            <div class="kpi-sub">A la semana 16 de 2026, la OPS registró 45,311 casos en Bolivia, validando la proyección del modelo que anticipaba una reactivación epidémica y descartando un reposo interepidémico prolongado.</div>
+            <div class="kpi-label">2026: boletín parcial a SE 22 vs pronóstico anual</div>
+            <div style="font-size:18px;font-weight:800;color:var(--tx);margin:6px 0;">Proyección: 36,753 casos notificados</div>
+            <div class="kpi-sub">Los registros de boletines del proyecto llegan a SE 22 de 2026 e informan casos confirmados. No se comparan como total anual observado con el pronóstico de casos notificados.</div>
           </div>
         </div>
         <div style="font-size:12px;color:var(--mut);line-height:1.6;background:var(--card);padding:10px 14px;border-radius:6px;border:1px solid var(--ln);">
-          <strong>Nota Metodológica de Notificación:</strong> La serie de la OPS agrega casos sospechosos, probables y confirmados por laboratorio. La correspondencia entre el intervalo empírico proyectado y la notificación real prospectiva demuestra la robustez del modelo para la planificación preventiva en salud pública.
+          <strong>Nota metodológica:</strong> las cifras de los boletines son conteos confirmados por laboratorio; la serie del modelo es de casos notificados totales. El horizonte 2025–2027 se calculó con corte a diciembre de 2024. La presente comparación descriptiva no demuestra precisión predictiva.
         </div>
       </div>
     </section>
@@ -962,15 +945,15 @@ def generate():
       <div class="page-header">
         <div>
           <h1 class="page-title">Competencia de Modelos & Validación Temporal</h1>
-          <p class="page-desc">Evaluación estricta fuera de muestra (out-of-sample) sobre los últimos 24 meses completos (2023–2024). Se penaliza el sobreajuste y se prohíbe el particionamiento aleatorio.</p>
+          <p class="page-desc">Entrenamiento enero de 2014–diciembre de 2022 (108 meses). Validación cronológica fuera de muestra: Bolivia nacional en 24 meses (2023-01 a 2024-12) y Santa Cruz en 9 meses observados (2023-01 a 2023-09, antes del tramo estimado). El pronóstico 2025–2027 se produjo con corte en diciembre de 2024.</p>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Métricas de Desempeño en Conjunto de Prueba (Test 24 Meses: 2023–2024)</h2>
-            <div class="card-subtitle">Comparación rigurosa de Línea Base Estacional, Regresión Lineal, Holt-Winters, SARIMA Automático y SARIMAX Climático</div>
+            <h2 class="card-title">Métricas de Desempeño en Conjunto de Prueba (Test Cronológico)</h2>
+            <div class="card-subtitle">Bolivia: 24 meses (2023–2024) | Santa Cruz: 9 meses observados (ene–sep 2023). No comparables directamente entre sí.</div>
           </div>
         </div>
         <div class="table-wrap">
@@ -978,6 +961,7 @@ def generate():
             <thead>
               <tr>
                 <th>Serie / Foco</th>
+                <th>Periodo de prueba</th>
                 <th>Modelo</th>
                 <th>RMSE (Test)</th>
                 <th>MAE (Test)</th>
@@ -1009,9 +993,8 @@ def generate():
 
         <div class="callout" id="backtestCriticalAnalysis" style="margin-top:16px;line-height:1.6;">
           <strong>Evaluación Fuera de Muestra (Bolivia Nacional):</strong>
-          El pico epidémico nacional de febrero 2023 reportó <strong>41.128 casos observados</strong>.
-          La Regresión Lineal (tslm) presentó menor RMSE de test (10.832,36) por sobreajustar la tendencia lineal, pero sus residuos sufren de autocorrelación serial severa (Ljung-Box p &lt; 0.001, hipótesis nula de ruido blanco rechazada).
-          El modelo <strong>SARIMA Box-Cox</strong> (RMSE 11.821,97) demostró ser el único con residuos que satisfacen la condición de ruido blanco (Ljung-Box <strong>p = 0.2202 &gt; 0.05</strong>) y el menor AICc (-221.3 frente a 2.172 de tslm), superando a la Línea Base Estacional (RMSE 12.959,58).
+          El test cronológico cubre 2023–2024; el histórico de modelado abarca enero de 2014 a diciembre de 2024 (N=132 meses observados).
+          La Regresión Lineal (tslm) obtuvo el menor RMSE puntual (10.832,36), pero sus residuos están severamente autocorrelacionados (Ljung–Box p &lt; 10<sup>−8</sup>), por lo que deja estructura temporal sin explicar. SARIMA Box-Cox tuvo RMSE mayor (11.821,97), pero estabiliza la heterocedasticidad y sus residuos son compatibles con ruido blanco (Ljung–Box p=0,2202). Se selecciona para inferencia y proyección por sus diagnósticos residuales y parsimonia; no por ser el ganador del RMSE.
         </div>
       </div>
     </section>
@@ -1130,6 +1113,14 @@ let isDark = false;
 
 // --- INICIALIZACIÓN ---
 document.addEventListener('DOMContentLoaded', () => {{
+  // Rellenar tablas primero: si una librería de gráficos falla, los datos siguen visibles.
+  renderQuickDeptTable();
+  renderDepartmentRanking();
+  renderAnualTable();
+  renderMetricsTable();
+  renderBitacoraTable();
+  renderAuditTable();
+
   initNavigation();
   initThemeToggle();
   initDeptSelector();
@@ -1139,15 +1130,10 @@ document.addEventListener('DOMContentLoaded', () => {{
   initBacktestControls();
   
   // Renderizar vistas iniciales
-  renderQuickDeptTable();
   renderDualAxisChart(currentDept, currentDualMode, currentDualMetric);
   renderDepartmentDetail(currentDept);
   renderTimeSeriesChart(currentDept);
-  renderAnualTable();
-  renderMetricsTable();
   renderBacktestingChart(currentBacktestSerie);
-  renderBitacoraTable();
-  renderAuditTable();
 }});
 
 // --- CONTROL DE NAVEGACIÓN LATERAL ---
@@ -1184,10 +1170,13 @@ function initNavigation() {{
 function initThemeToggle() {{
   const btn = document.getElementById('themeToggleBtn');
   const label = document.getElementById('themeToggleLabel');
+  isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  label.textContent = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
   btn.addEventListener('click', () => {{
     isDark = !isDark;
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    label.textContent = isDark ? 'Modo Claro' : 'Modo Oscuro';
+    label.textContent = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
     renderDualAxisChart(currentDept, currentDualMode, currentDualMetric);
     renderTimeSeriesChart(currentDept);
     renderBacktestingChart(currentBacktestSerie);
@@ -1215,7 +1204,8 @@ function selectDepartment(deptName) {{
   currentDept = deptName;
   
   document.getElementById('sidebarDeptSelect').value = deptName;
-  document.getElementById('dualAxisDeptLabel').textContent = deptName;
+  const dualAxisDeptLabel = document.getElementById('dualAxisDeptLabel');
+  if (dualAxisDeptLabel) dualAxisDeptLabel.textContent = deptName;
   document.getElementById('forecastDeptPill').textContent = 'Ámbito: ' + deptName;
   
   document.querySelectorAll('.dept-path').forEach(p => {{
@@ -1302,30 +1292,38 @@ function initDualAxisControls() {{
     }});
   }});
 
-  const btnMuertes = document.getElementById('btnDualMetricMuertes');
-  const btnCasos = document.getElementById('btnDualMetricCasos');
-
-  btnMuertes.addEventListener('click', () => {{
-    btnMuertes.classList.add('active');
-    btnCasos.classList.remove('active');
-    currentDualMetric = 'muertes';
-    document.getElementById('legendBarsLabel').textContent = 'Muertes reportadas (Barras verticales azules)';
-    renderDualAxisChart(currentDept, currentDualMode, currentDualMetric);
-  }});
-
-  btnCasos.addEventListener('click', () => {{
-    btnCasos.classList.add('active');
-    btnMuertes.classList.remove('active');
-    currentDualMetric = 'casos';
-    document.getElementById('legendBarsLabel').textContent = 'Casos notificados (Barras verticales azules)';
-    renderDualAxisChart(currentDept, currentDualMode, currentDualMetric);
-  }});
 }}
 
 // --- RENDERIZADOR GRAFICA DUAL-AXIS (ESTILO OPS / BOLETÍN) ---
 function renderDualAxisChart(deptKey, viewMode, metricMode) {{
   const container = document.getElementById('dualAxisPlot');
   if (!container) return;
+
+  const ref = BUNDLE.dual_axis_reference;
+  if (typeof Plotly === 'undefined' || !ref || !ref.fechas) return;
+  const lineLayout = {{
+    title: {{ text: 'Bolivia (total nacional) y Santa Cruz (epicentro regional)', font: {{ family: 'Fraunces, serif', size: 16, color: isDark ? '#e2f0e6' : '#132a1c' }} }},
+    xaxis: {{ title: 'Mes', showgrid: false, tickfont: {{ color: isDark ? '#8cb099' : '#587161' }} }},
+    yaxis: {{ title: 'Casos mensuales notificados', rangemode: 'tozero', showgrid: true, gridcolor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)' }},
+    legend: {{ orientation: 'h', y: -0.22 }}, margin: {{ t: 40, r: 25, l: 65, b: 75 }},
+    shapes: [{{
+      type: 'rect', xref: 'x', yref: 'paper',
+      x0: '2023-10', x1: '2024-12', y0: 0, y1: 1,
+      fillcolor: 'rgba(231, 41, 138, 0.08)', line: {{ width: 0 }}
+    }}],
+    paper_bgcolor: 'transparent', plot_bgcolor: 'transparent', autosize: true
+  }};
+  const splitIdx = ref.fechas.findIndex(d => d >= '2023-10');
+  const nationalTrace = {{ x: ref.fechas, y: ref.nacional, type: 'scatter', mode: 'lines', name: 'Bolivia (total nacional)', line: {{ color: '#386cb0', width: 2.5 }} }};
+  if (splitIdx > 0) {{
+    const scObsTrace = {{ x: ref.fechas.slice(0, splitIdx), y: ref.santa_cruz.slice(0, splitIdx), type: 'scatter', mode: 'lines', name: 'Santa Cruz (observado Zenodo)', line: {{ color: '#f28e2b', width: 2.5 }} }};
+    const scEstTrace = {{ x: ref.fechas.slice(splitIdx - 1), y: ref.santa_cruz.slice(splitIdx - 1), type: 'scatter', mode: 'lines', name: 'Santa Cruz (estimado 62.02%, oct 2023–dic 2024)', line: {{ color: '#e7298a', width: 2.3, dash: 'dash' }} }};
+    Plotly.newPlot(container, [nationalTrace, scObsTrace, scEstTrace], lineLayout, {{ responsive: true, displayModeBar: false }});
+  }} else {{
+    const santaCruzTrace = {{ x: ref.fechas, y: ref.santa_cruz, type: 'scatter', mode: 'lines', name: 'Santa Cruz', line: {{ color: '#f28e2b', width: 2.5 }} }};
+    Plotly.newPlot(container, [nationalTrace, santaCruzTrace], lineLayout, {{ responsive: true, displayModeBar: false }});
+  }}
+  return;
 
   let xData = [];
   let yBars = [];
@@ -1467,7 +1465,7 @@ function initForecastControls() {{
 
 function renderTimeSeriesChart(deptKey) {{
   const container = document.getElementById('timeSeriesPlot');
-  if (!container) return;
+  if (!container || typeof Plotly === 'undefined') return;
 
   const dData = BUNDLE.departmental_series[deptKey] || BUNDLE.departmental_series['Bolivia'];
   const isNational = deptKey === 'Bolivia';
@@ -1481,15 +1479,35 @@ function renderTimeSeriesChart(deptKey) {{
 
   const traces = [];
 
-  // 1. Serie Histórica Observada (2014-2024)
-  traces.push({{
-    x: dData.monthly.dates,
-    y: dData.monthly.cases,
-    type: 'scatter',
-    mode: 'lines',
-    name: `Observado (${{deptKey}})`,
-    line: {{ color: '#1b9a52', width: 2.2 }}
-  }});
+  // 1. Serie Histórica (distinguiendo tramo regional estimado 2023-10 a 2024-12)
+  const histSplitIdx = dData.monthly.dates.findIndex(d => d >= '2023-10');
+  if (!isNational && histSplitIdx > 0) {{
+    traces.push({{
+      x: dData.monthly.dates.slice(0, histSplitIdx),
+      y: dData.monthly.cases.slice(0, histSplitIdx),
+      type: 'scatter',
+      mode: 'lines',
+      name: `Observado Zenodo (${{deptKey}}, hasta 2023-09)`,
+      line: {{ color: '#1b9a52', width: 2.2 }}
+    }});
+    traces.push({{
+      x: dData.monthly.dates.slice(histSplitIdx - 1),
+      y: dData.monthly.cases.slice(histSplitIdx - 1),
+      type: 'scatter',
+      mode: 'lines',
+      name: `Estimado proporcional (${{deptKey}}, 2023-10 a 2024-12)`,
+      line: {{ color: '#e7298a', width: 2.2, dash: 'dash' }}
+    }});
+  }} else {{
+    traces.push({{
+      x: dData.monthly.dates,
+      y: dData.monthly.cases,
+      type: 'scatter',
+      mode: 'lines',
+      name: `Observado (${{deptKey}})`,
+      line: {{ color: '#1b9a52', width: 2.2 }}
+    }});
+  }}
 
   // 2. Intervalo de Confianza (95%)
   if (showCI) {{
@@ -1544,7 +1562,7 @@ function renderTimeSeriesChart(deptKey) {{
       y: dData.monthly.fc_megabrote,
       type: 'scatter',
       mode: 'lines',
-      name: 'Megabrote Cíclico (2027)',
+      name: 'Simulación hipotética de riesgo epidemiológico (ciclo trienal; 2027)',
       line: {{ color: '#c4452f', width: 2.5, dash: 'dashdot' }}
     }});
   }}
@@ -1577,15 +1595,15 @@ function renderTimeSeriesChart(deptKey) {{
       '2026-01','2026-02','2026-03','2026-04','2026-05'
     ];
     const bolVals = [
-      ...BUNDLE.boletines.meses_confirmados_2025.map(v => v * BUNDLE.boletines.factor_expansion_notificados),
-      ...BUNDLE.boletines.meses_confirmados_2026.slice(0, 5).map(v => v * BUNDLE.boletines.factor_expansion_notificados)
+      ...BUNDLE.boletines.meses_confirmados_2025,
+      ...BUNDLE.boletines.meses_confirmados_2026.slice(0, 5)
     ];
     traces.push({{
       x: bolDates,
       y: bolVals,
       type: 'scatter',
       mode: 'markers',
-      name: 'Boletines Oficiales (Confirmados × Factor)',
+      name: 'Boletines: casos confirmados de laboratorio (escala distinta)',
       marker: {{ color: '#d98a1c', size: 6, symbol: 'diamond' }}
     }});
   }}
@@ -1650,6 +1668,25 @@ function renderQuickDeptTable() {{
   }}
 }}
 
+function renderDepartmentRanking() {{
+  const container = document.getElementById('deptRankingPlot');
+  if (!container || typeof Plotly === 'undefined' || !BUNDLE.departmental_series) return;
+  const rows = Object.entries(BUNDLE.departmental_series)
+    .filter(([name]) => name !== 'Bolivia')
+    .map(([name, item]) => ({{ name, cases: (item.monthly?.cases || []).reduce((sum, value) => sum + (Number(value) || 0), 0) }}))
+    .sort((a, b) => b.cases - a.cases);
+  Plotly.newPlot(container, [{{
+    x: rows.map(row => row.cases), y: rows.map(row => row.name),
+    type: 'bar', orientation: 'h', marker: {{ color: '#1b9a52' }},
+    hovertemplate: '%{{y}}: %{{x:,.0f}} casos<extra></extra>'
+  }}], {{
+    title: {{ text: 'Casos notificados acumulados por departamento (2014–2024)' }},
+    xaxis: {{ title: 'Casos notificados', rangemode: 'tozero' }},
+    yaxis: {{ autorange: 'reversed' }}, margin: {{ l: 110, r: 24, t: 50, b: 55 }},
+    paper_bgcolor: 'transparent', plot_bgcolor: 'transparent', autosize: true
+  }}, {{ responsive: true, displayModeBar: false }});
+}}
+
 // --- TABLA DE PRONÓSTICOS ANUALES ---
 function renderAnualTable() {{
   const tbody = document.getElementById('anualTableBody');
@@ -1691,13 +1728,13 @@ function renderMetricsTable() {{
 
     if (isSarima) {{
       tr.classList.add('winner-row');
-      badgeText = 'Ganador Estocástico';
+      badgeText = 'Seleccionado para proyección';
       badgeStyle = 'color:var(--g2);border-color:var(--g);font-weight:700;';
-      diagText = 'Residuos Ruido Blanco (p > 0.05) y menor AICc';
+      diagText = 'Varianza estabilizada; residuos compatibles con ruido blanco';
     }} else if (isLm) {{
       badgeText = 'Menor Error Empírico';
       badgeStyle = 'color:#d98a1c;border-color:#d98a1c;';
-      diagText = 'Residuos Autocorrelacionados (Ljung-Box p < 0.001)';
+      diagText = 'Menor RMSE puntual; autocorrelación residual severa (p < 10⁻⁸)';
     }} else if (isBaseline) {{
       badgeText = 'Línea Base Estacional';
       badgeStyle = 'color:var(--mut);border-color:var(--ln);';
@@ -1708,6 +1745,7 @@ function renderMetricsTable() {{
 
     tr.innerHTML = `
       <td>${{row.Serie}}</td>
+      <td>${{row.Periodo_Test || (row.Serie === 'Santa Cruz' ? '2023-01 a 2023-09 (observado)' : '2023-01 a 2024-12')}}</td>
       <td><strong>${{row.Modelo}}</strong></td>
       <td>${{Number(row.RMSE_test || row.RMSE).toLocaleString('es-BO', {{minimumFractionDigits:2, maximumFractionDigits:2}})}}</td>
       <td>${{Number(row.MAE_test || row.MAE).toLocaleString('es-BO', {{minimumFractionDigits:2, maximumFractionDigits:2}})}}</td>
@@ -1742,7 +1780,7 @@ function initBacktestControls() {{
 
 function renderBacktestingChart(serie = currentBacktestSerie) {{
   const container = document.getElementById('backtestingPlot');
-  if (!container || !BUNDLE.test_backtesting) return;
+  if (!container || typeof Plotly === 'undefined' || !BUNDLE.test_backtesting) return;
 
   currentBacktestSerie = serie;
   const data = BUNDLE.test_backtesting[serie] || BUNDLE.test_backtesting['Nacional'];
@@ -1828,18 +1866,13 @@ function renderBacktestingChart(serie = currentBacktestSerie) {{
   if (analysisEl) {{
     if (serie === 'Santa Cruz') {{
       analysisEl.innerHTML = `
-        <strong>Evaluación Fuera de Muestra (Santa Cruz):</strong>
-        El megabrote de febrero 2023 alcanzó un récord de <strong>32.350 casos mensuales observados</strong>.
-        Ningún modelo univariado clásico anticipó una cresta de tal magnitud debido al carácter biológico aperiódico de la introducción de nuevos serotipos virales.
-        La Regresión Lineal (tslm) obtuvo menor RMSE empírico (8.343,21) al forzar una pendiente alcista, pero viola la hipótesis de independencia serial (Ljung-Box p &lt; 0.001).
-        En contraste, <strong>SARIMA Box-Cox</strong> (RMSE 9.607,63) es el único modelo que valida residuos tipo ruido blanco (Ljung-Box <strong>p = 0.9599 &gt; 0.05</strong>) y minimiza el AICc (-87.5), siendo el método científicamente adecuado para extrapolar escenarios multianuales.
+        <strong>Evaluación fuera de muestra (Santa Cruz):</strong>
+        El test corresponde a enero de 2023–diciembre de 2024. La regresión lineal obtuvo menor RMSE puntual (8.343,21), pero presenta autocorrelación residual severa (Ljung–Box p &lt; 10⁻⁸). <strong>SARIMA Box-Cox</strong> (RMSE 9.607,63; Ljung–Box p=0,9599) se selecciona para inferencia y proyección por estabilizar la varianza y dejar residuos compatibles con ruido blanco; no es el ganador del RMSE.
       `;
     }} else {{
       analysisEl.innerHTML = `
-        <strong>Evaluación Fuera de Muestra (Bolivia Nacional):</strong>
-        El pico epidémico nacional de febrero 2023 reportó <strong>41.128 casos observados</strong>.
-        La Regresión Lineal (tslm) presentó menor RMSE de test (10.832,36) por sobreajustar la tendencia lineal, pero sus residuos sufren de autocorrelación serial severa (Ljung-Box p &lt; 0.001, hipótesis nula de ruido blanco rechazada).
-        El modelo <strong>SARIMA Box-Cox</strong> (RMSE 11.821,97) demostró ser el único con residuos que satisfacen la condición de ruido blanco (Ljung-Box <strong>p = 0.2202 &gt; 0.05</strong>) y el menor AICc (-221.3 frente a 2.172 de tslm), superando a la Línea Base Estacional (RMSE 12.959,58).
+        <strong>Evaluación fuera de muestra (Bolivia):</strong>
+        El test cronológico cubre enero de 2023–diciembre de 2024. La regresión lineal obtuvo el menor RMSE puntual (10.832,36), pero sus residuos presentan autocorrelación severa (Ljung–Box p &lt; 10⁻⁸). <strong>SARIMA Box-Cox</strong> (RMSE 11.821,97; Ljung–Box p=0,2202) se selecciona para inferencia y proyección porque estabiliza la heterocedasticidad y deja residuos compatibles con ruido blanco; no se afirma que tenga el menor error puntual.
       `;
     }}
   }}

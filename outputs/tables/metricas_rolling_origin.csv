@@ -1,0 +1,11 @@
+"Serie","Modelo","Pliegues","RMSE_Promedio","MAE_Promedio","MAPE_Promedio_pct"
+"Nacional","3. SARIMA (Box-Cox)",5,7541.58,4367.45,135.97
+"Nacional","4. SARIMAX Climático (INE)",5,7810.82,4728.87,100.17
+"Nacional","1. Regresión Lineal (tslm)",5,8649.4,5673.6,258.16
+"Nacional","2. Holt-Winters (Log-Aditivo)",5,10654.83,6997.85,502.26
+"Nacional","0. Línea Base (Seasonal Naive)",5,12873.12,7496.68,232.8
+"Santa Cruz","4. SARIMAX Climático (INE)",4,6868.89,3918.64,221.53
+"Santa Cruz","3. SARIMA (Box-Cox)",4,6888.78,3881.24,253.48
+"Santa Cruz","1. Regresión Lineal (tslm)",4,7665.85,4689.32,929.22
+"Santa Cruz","0. Línea Base (Seasonal Naive)",4,9712.52,5377.54,996.87
+"Santa Cruz","2. Holt-Winters (Log-Aditivo)",4,17506.76,10911.39,5893.82

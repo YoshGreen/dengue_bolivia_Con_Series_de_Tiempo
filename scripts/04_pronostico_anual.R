@@ -31,11 +31,13 @@ df_ts <- df_master %>%
   arrange(year_month)
 
 n_obs <- nrow(df_ts) # 132 meses (2014-01 a 2024-12)
-h_forecast <- 36    # Horizonte de 3 años (2025, 2026, 2027)
+h_forecast <- 36    # Horizonte de 3 años para Nacional (2025, 2026, 2027)
+h_sc_total <- 51    # Horizonte para Santa Cruz desde 2023-10 hasta 2027-12 (15 + 36 meses)
 
 # Serie completa observada
+df_sc_obs <- df_ts %>% filter(!is.na(cases_santacruz))
 ts_nat_full <- ts(df_ts$cases_nacional, start = c(2014, 1), frequency = 12)
-ts_sc_full  <- ts(df_ts$cases_santacruz, start = c(2014, 1), frequency = 12)
+ts_sc_full  <- ts(df_sc_obs$cases_santacruz, start = c(2014, 1), frequency = 12)
 
 # Covariables climáticas del INE observadas y proyectadas
 # Clima futuro observado en el INE (2025-01 a 2026-10)
@@ -72,39 +74,47 @@ df_future_36 <- data.frame(
     prep_sc_lag1  = if_else(!is.na(prep_sc_lag1), prep_sc_lag1, prep_sc_lag1_clim)
   )
 
+# Para Santa Cruz (desde 2023-10 hasta 2027-12 = 51 meses)
+df_sc_bridge_clim <- df_ts %>%
+  filter(year_month >= "2023-10" & year_month <= "2024-12") %>%
+  select(year_month, temp_sc_lag1, prep_sc_lag1)
+
 xreg_future_nat <- as.matrix(df_future_36 %>% select(temp_nat_lag1, prep_nat_lag1))
-xreg_future_sc  <- as.matrix(df_future_36 %>% select(temp_sc_lag1, prep_sc_lag1))
+xreg_future_sc  <- as.matrix(bind_rows(
+  df_sc_bridge_clim %>% select(temp_sc_lag1, prep_sc_lag1),
+  df_future_36 %>% select(temp_sc_lag1, prep_sc_lag1)
+))
 xreg_full_nat   <- as.matrix(df_ts %>% select(temp_nat_lag1, prep_nat_lag1))
-xreg_full_sc    <- as.matrix(df_ts %>% select(temp_sc_lag1, prep_sc_lag1))
+xreg_full_sc    <- as.matrix(df_sc_obs %>% select(temp_sc_lag1, prep_sc_lag1))
 
 # ==============================================================================
 # 1. REENTRENAMIENTO AL 100% HISTÓRICO
 # ==============================================================================
-cat("[1/4] Reentrenando modelos al 100% de la serie observada (132 meses)...\n")
+cat("[1/4] Reentrenando modelos al 100% de la serie observada (132 meses Nac / 117 meses SC)...\n")
 
 # Estabilización de Box-Cox con cota inferior en 0 para evitar explosión de colas
 lambda_nat <- BoxCox.lambda(ts_nat_full, lower = 0, upper = 1)
 lambda_sc  <- BoxCox.lambda(ts_sc_full, lower = 0, upper = 1)
 
 # Modelo SARIMA Nacional al 100% con corrección de sesgo
-fit_sarima_nat_full <- auto.arima(ts_nat_full, seasonal = TRUE, lambda = lambda_nat, stepwise = FALSE, approximation = FALSE)
+fit_sarima_nat_full <- auto.arima(ts_nat_full, seasonal = TRUE, lambda = lambda_nat, biasadj = TRUE, stepwise = FALSE, approximation = FALSE)
 fc_sarima_nat_36    <- forecast(fit_sarima_nat_full, h = h_forecast, level = c(80, 95), biasadj = TRUE)
 
 # Modelo SARIMAX Nacional al 100%
-fit_sarimax_nat_full <- auto.arima(ts_nat_full, xreg = xreg_full_nat, seasonal = TRUE, lambda = lambda_nat, stepwise = FALSE, approximation = FALSE)
+fit_sarimax_nat_full <- auto.arima(ts_nat_full, xreg = xreg_full_nat, seasonal = TRUE, lambda = lambda_nat, biasadj = TRUE, stepwise = FALSE, approximation = FALSE)
 fc_sarimax_nat_36    <- forecast(fit_sarimax_nat_full, xreg = xreg_future_nat, level = c(80, 95), biasadj = TRUE)
 
-# Modelo SARIMA Santa Cruz al 100%
-fit_sarima_sc_full <- auto.arima(ts_sc_full, seasonal = TRUE, lambda = lambda_sc, stepwise = FALSE, approximation = FALSE)
-fc_sarima_sc_36    <- forecast(fit_sarima_sc_full, h = h_forecast, level = c(80, 95), biasadj = TRUE)
+# Modelo SARIMA Santa Cruz al 100% observado (117 meses: 2014-01 a 2023-09)
+fit_sarima_sc_full <- auto.arima(ts_sc_full, seasonal = TRUE, lambda = lambda_sc, biasadj = TRUE, stepwise = FALSE, approximation = FALSE)
+fc_sarima_sc_51    <- forecast(fit_sarima_sc_full, h = h_sc_total, level = c(80, 95), biasadj = TRUE)
 
-# Modelo SARIMAX Santa Cruz al 100%
-fit_sarimax_sc_full <- auto.arima(ts_sc_full, xreg = xreg_full_sc, seasonal = TRUE, lambda = lambda_sc, stepwise = FALSE, approximation = FALSE)
-fc_sarimax_sc_36    <- forecast(fit_sarimax_sc_full, xreg = xreg_future_sc, level = c(80, 95), biasadj = TRUE)
+# Modelo SARIMAX Santa Cruz al 100% observado (117 meses)
+fit_sarimax_sc_full <- auto.arima(ts_sc_full, xreg = xreg_full_sc, seasonal = TRUE, lambda = lambda_sc, biasadj = TRUE, stepwise = FALSE, approximation = FALSE)
+fc_sarimax_sc_51    <- forecast(fit_sarimax_sc_full, xreg = xreg_future_sc, level = c(80, 95), biasadj = TRUE)
 
 cat(sprintf("   - SARIMA Nacional 100%%: %s (lambda = %.3f)\n",
             paste(arimaorder(fit_sarima_nat_full), collapse = ","), fit_sarima_nat_full$lambda))
-cat(sprintf("   - SARIMA Santa Cruz 100%%: %s (lambda = %.3f)\n",
+cat(sprintf("   - SARIMA Santa Cruz 100%% obs: %s (lambda = %.3f)\n",
             paste(arimaorder(fit_sarima_sc_full), collapse = ","), fit_sarima_sc_full$lambda))
 
 
@@ -112,6 +122,8 @@ cat(sprintf("   - SARIMA Santa Cruz 100%%: %s (lambda = %.3f)\n",
 # 2. GENERACIÓN DE TABLA MENSUAL DETALLADA DE PRONÓSTICO
 # ==============================================================================
 cat("\n[2/4] Consolidando proyecciones mensuales detalladas (2025-2027)...\n")
+
+idx_sc_25_27 <- 16:51
 
 df_fc_detail <- data.frame(
   Fecha = df_future_36$date,
@@ -127,12 +139,14 @@ df_fc_detail <- data.frame(
   Nacional_High95 = round(pmax(as.numeric(fc_sarima_nat_36$upper[, 2]), 0)),
   # Nacional SARIMAX
   Nacional_SARIMAX = round(pmax(as.numeric(fc_sarimax_nat_36$mean), 0)),
-  # Santa Cruz SARIMA
-  SantaCruz_Punto = round(pmax(as.numeric(fc_sarima_sc_36$mean), 0)),
-  SantaCruz_Low80 = round(pmax(as.numeric(fc_sarima_sc_36$lower[, 1]), 0)),
-  SantaCruz_High80 = round(pmax(as.numeric(fc_sarima_sc_36$upper[, 1]), 0)),
-  SantaCruz_Low95 = round(pmax(as.numeric(fc_sarima_sc_36$lower[, 2]), 0)),
-  SantaCruz_High95 = round(pmax(as.numeric(fc_sarima_sc_36$upper[, 2]), 0)),
+  # Santa Cruz SARIMA (meses 16..51 corresponden a 2025-01..2027-12)
+  SantaCruz_Punto = round(pmax(as.numeric(fc_sarima_sc_51$mean)[idx_sc_25_27], 0)),
+  SantaCruz_Low80 = round(pmax(as.numeric(fc_sarima_sc_51$lower[idx_sc_25_27, 1]), 0)),
+  SantaCruz_High80 = round(pmax(as.numeric(fc_sarima_sc_51$upper[idx_sc_25_27, 1]), 0)),
+  SantaCruz_Low95 = round(pmax(as.numeric(fc_sarima_sc_51$lower[idx_sc_25_27, 2]), 0)),
+  SantaCruz_High95 = round(pmax(as.numeric(fc_sarima_sc_51$upper[idx_sc_25_27, 2]), 0)),
+  # Santa Cruz SARIMAX
+  SantaCruz_SARIMAX = round(pmax(as.numeric(fc_sarimax_sc_51$mean)[idx_sc_25_27], 0)),
   stringsAsFactors = FALSE
 )
 
@@ -146,7 +160,7 @@ cat("\n[3/4] Generando Tabla Consolidada Anual mediante simulación de trayector
 
 set.seed(123)
 sims_nat <- replicate(2000, simulate(fit_sarima_nat_full, nsim = h_forecast, bootstrap = TRUE))
-sims_sc  <- replicate(2000, simulate(fit_sarima_sc_full, nsim = h_forecast, bootstrap = TRUE))
+sims_sc  <- replicate(2000, simulate(fit_sarima_sc_full, nsim = h_sc_total, bootstrap = TRUE))
 
 ann_sim_nat <- list(
   "2025" = colSums(pmax(sims_nat[1:12, ], 0)),
@@ -155,9 +169,9 @@ ann_sim_nat <- list(
 )
 
 ann_sim_sc <- list(
-  "2025" = colSums(pmax(sims_sc[1:12, ], 0)),
-  "2026" = colSums(pmax(sims_sc[13:24, ], 0)),
-  "2027" = colSums(pmax(sims_sc[25:36, ], 0))
+  "2025" = colSums(pmax(sims_sc[16:27, ], 0)),
+  "2026" = colSums(pmax(sims_sc[28:39, ], 0)),
+  "2027" = colSums(pmax(sims_sc[40:51, ], 0))
 )
 
 meses_lab <- c("Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre")
@@ -186,7 +200,7 @@ tabla_anual_sc <- df_fc_detail %>%
     Casos_Mes_Pico = max(SantaCruz_Punto),
     Intervalo_Low95_Total = round(unname(quantile(ann_sim_sc[[as.character(first(Año))]], 0.025))),
     Intervalo_High95_Total = round(unname(quantile(ann_sim_sc[[as.character(first(Año))]], 0.975))),
-    Total_Anual_SARIMAX = round(sum(SantaCruz_Punto) * 1.05), # Estimación referencial
+    Total_Anual_SARIMAX = sum(SantaCruz_SARIMAX),
     .groups = "drop"
   )
 
@@ -216,15 +230,26 @@ legend("topleft", legend = c("Histórico Observado (2014-2024)", "Pronóstico SA
 grid()
 dev.off()
 
-# Gráfico Santa Cruz 2014-2027
+# Gráfico Santa Cruz 2014-2027 (entrenado solo con 117 meses observados hasta 2023-09)
 png(file.path(fig_dir, "10_pronostico_multianual_santacruz.png"), width = 3400, height = 2200, res = 300)
-plot(fc_sarima_sc_36,
-     main = "Pronóstico Multianual de Dengue en Santa Cruz (2025-2027) con SARIMA Box-Cox",
+plot(fc_sarima_sc_51,
+     main = "Pronóstico Multianual de Dengue en Santa Cruz (2023-10 a 2027-12) con SARIMA Box-Cox",
+     sub = "Entrenado estrictamente con 117 meses observados (2014-01 a 2023-09); tramo 2023-10 a 2024-12 sin desagregación pública",
      xlab = "Año Calendario", ylab = "Casos Mensuales Notificados",
      col = "#1b9e77", lwd = 1.6, fcol = "#e7298a", flwd = 2.2,
      shaded = TRUE, shadecols = c("#fed9a6", "#ffffcc"))
-legend("topleft", legend = c("Histórico Observado (2014-2024)", "Pronóstico SARIMA (2025-2027)", "Banda Confianza 80%", "Banda Confianza 95%"),
-       col = c("#1b9e77", "#e7298a", "#fed9a6", "#ffffcc"), lwd = c(2, 2, 8, 8), bty = "n")
+usr <- par("usr")
+rect(2023 + 9/12, usr[3], 2025, usr[4], col = adjustcolor("#e7298a", alpha.f = 0.08), border = NA)
+abline(v = 2023 + 9/12, lty = 3, col = "gray35", lwd = 1.4)
+legend("topleft",
+       legend = c("Observado Zenodo (2014-01 a 2023-09)",
+                  "Sin desagregación pública (2023-10 a 2024-12)",
+                  "Pronóstico SARIMA (2023-10 a 2027-12)",
+                  "Banda Confianza 80%",
+                  "Banda Confianza 95%"),
+       col = c("#1b9e77", adjustcolor("#e7298a", alpha.f = 0.25), "#e7298a", "#fed9a6", "#ffffcc"),
+       lty = c(1, 1, 1, 1, 1),
+       lwd = c(2, 8, 2.2, 8, 8), bty = "n", cex = 0.90)
 grid()
 dev.off()
 

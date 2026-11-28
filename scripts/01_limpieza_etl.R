@@ -28,15 +28,13 @@ tables_dir <- file.path("outputs", "tables")
 dir.create(proc_dir, showWarnings = FALSE, recursive = TRUE)
 dir.create(tables_dir, showWarnings = FALSE, recursive = TRUE)
 
-# Función auxiliar: Asignar semana epidemiológica al mes calendario correspondiente dentro de su año
-week_to_month_date <- function(year, se) {
+# Función auxiliar: Domingo inicial de la semana epidemiológica oficial MMWR/OPS (domingo-sábado)
+# SE 1 es la primera semana con al menos 4 días en el año nuevo (contiene el 4 de enero).
+mmwr_week_start <- function(year, se) {
   jan4 <- as.Date(paste0(year, "-01-04"))
-  wday_jan4 <- as.integer(format(jan4, "%u")) # 1=Lunes, 7=Domingo
-  mon1 <- jan4 - (wday_jan4 - 1)
-  raw_date <- mon1 + (se - 1) * 7
-  # Acotar estrictamente dentro del año epidemiológico correspondiente
-  bounded_date <- pmax(raw_date, as.Date(paste0(year, "-01-01")))
-  pmin(bounded_date, as.Date(paste0(year, "-12-31")))
+  wday_jan4 <- as.integer(format(jan4, "%w")) # 0=Domingo, 1=Lunes, ..., 6=Sábado
+  sun1 <- jan4 - wday_jan4
+  sun1 + (se - 1) * 7
 }
 
 # ------------------------------------------------------------------------------
@@ -93,35 +91,42 @@ df_z <- df_z %>%
   ) %>%
   ungroup()
 
-# Mapear semanas a fechas calendario y extraer año-mes acotado
-df_z <- df_z %>%
+# Prorratear cada semana MMWR según los días (k/7) que caen en cada mes calendario
+# Acotado al rango observado de Zenodo [2014-01-01, 2023-09-30] para conservar la masa total
+df_z_daily <- df_z %>%
+  mutate(week_start = mmwr_week_start(year, se)) %>%
+  tidyr::uncount(7, .id = "day_offset") %>%
   mutate(
-    ref_date = week_to_month_date(year, se),
-    year_month = format(ref_date, "%Y-%m"),
-    year_cal = as.integer(format(ref_date, "%Y")),
-    month_cal = as.integer(format(ref_date, "%m"))
+    raw_day = week_start + (day_offset - 1),
+    cal_day = pmax(pmin(raw_day, as.Date("2023-09-30")), as.Date("2014-01-01")),
+    year_month = format(cal_day, "%Y-%m"),
+    year_cal = as.integer(format(cal_day, "%Y")),
+    month_cal = as.integer(format(cal_day, "%m")),
+    cases_day = cases / 7.0,
+    precip_day = Precipitación / 7.0
   )
 
-# Agregación mensual de Zenodo
-zenodo_monthly_dept <- df_z %>%
+# Agregación mensual prorrateada de Zenodo (conservación exacta de masa)
+zenodo_monthly_dept <- df_z_daily %>%
   group_by(year_month, year_cal, month_cal, department) %>%
   summarise(
-    cases = sum(cases, na.rm = TRUE),
+    cases = round(sum(cases_day, na.rm = TRUE)),
+    cases_raw_frac = sum(cases_day, na.rm = TRUE),
     temp_max = mean(Temperatura_Máxima, na.rm = TRUE),
     temp_min = mean(Temperatura_Mínima, na.rm = TRUE),
-    precip = sum(Precipitación, na.rm = TRUE),
+    precip = sum(precip_day, na.rm = TRUE),
     ndvi = mean(NDVI, na.rm = TRUE),
     nino34 = mean(NINO_3_4, na.rm = TRUE),
     .groups = "drop"
   )
 
 # Total Nacional mensual de Zenodo (2014-01 a 2023-09)
-zenodo_monthly_nat <- zenodo_monthly_dept %>%
+zenodo_monthly_nat <- df_z_daily %>%
   group_by(year_month, year_cal, month_cal) %>%
   summarise(
-    cases_nacional = sum(cases, na.rm = TRUE),
-    ndvi_mean = mean(ndvi, na.rm = TRUE),
-    nino34_mean = mean(nino34, na.rm = TRUE),
+    cases_nacional = round(sum(cases_day, na.rm = TRUE)),
+    ndvi_mean = mean(NDVI, na.rm = TRUE),
+    nino34_mean = mean(NINO_3_4, na.rm = TRUE),
     .groups = "drop"
   )
 
@@ -142,31 +147,37 @@ cat("\n[2/4] Extrayendo y fusionando extensión temporal desde OpenDengue...\n")
 paho_path <- file.path(raw_dir, "filtered_data_PAHO_1795723145762.csv")
 df_paho <- read.csv(paho_path, stringsAsFactors = FALSE)
 
-# Filtrar nacional semanal de OpenDengue
+# Filtrar nacional semanal de OpenDengue y prorratear por días (k/7)
 paho_nat_week <- df_paho %>%
   filter(T_res == "Week", S_res == "Admin0") %>%
   mutate(
     start_date = as.Date(calendar_start_date),
-    year_cal = as.integer(substr(calendar_start_date, 1, 4)),
-    year_month = format(start_date, "%Y-%m"),
-    month_cal = as.integer(format(start_date, "%m")),
+    end_date = as.Date(calendar_end_date),
     dengue_total = as.numeric(dengue_total)
-  )
+  ) %>%
+  filter(end_date >= as.Date("2023-10-01") & start_date <= as.Date("2024-12-31"))
 
-# Filtrar semanas posteriores al corte de Zenodo (desde Octubre 2023 hasta Diciembre 2024)
 paho_extension <- paho_nat_week %>%
-  filter(start_date >= as.Date("2023-10-01") & start_date <= as.Date("2024-12-31")) %>%
+  tidyr::uncount(7, .id = "day_offset") %>%
+  mutate(
+    cal_day = start_date + (day_offset - 1)
+  ) %>%
+  filter(cal_day >= as.Date("2023-10-01") & cal_day <= as.Date("2024-12-31")) %>%
+  mutate(
+    year_month = format(cal_day, "%Y-%m"),
+    year_cal = as.integer(format(cal_day, "%Y")),
+    month_cal = as.integer(format(cal_day, "%m")),
+    cases_day = dengue_total / 7.0
+  ) %>%
   group_by(year_month, year_cal, month_cal) %>%
   summarise(
-    cases_nacional = sum(dengue_total, na.rm = TRUE),
+    cases_nacional = round(sum(cases_day, na.rm = TRUE)),
     .groups = "drop"
   ) %>%
-  arrange(year_month)
-
-# Santa Cruz en el periodo de extensión (proporción histórica observada del 62.02%)
-paho_extension <- paho_extension %>%
+  arrange(year_month) %>%
   mutate(
-    cases_santacruz = round(cases_nacional * 0.6202)
+    # Sin desagregación departamental pública (corte Zenodo SE 38/2023): no imputar 62.02%
+    cases_santacruz = NA_real_
   )
 
 # Imputar NDVI y Niño 3.4 para la extensión usando el promedio estacional histórico (2014-2023)
